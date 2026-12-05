@@ -1,6 +1,6 @@
-"""Плакат для ВКонтакте: Sentinel-2 (TCI), Sentinel-1 (два пролёта) и опасные зоны.
+"""Плакат для ВКонтакте: Sentinel-2 (TCI), Sentinel-1 VV (два пролёта) и опасные зоны.
 
-Собирает постер 1080×1350 px: TCI (03.12), Sentinel-1 Dual-Pol за 23.11 и 05.12,
+Собирает постер 1080×1350 px: TCI (03.12), Sentinel-1 VV в дБ за 23.11 и 05.12 с общей шкалой,
 разницу σ⁰ VV между пролётами, метки опасных зон, легенду и дисклеймер.
 Сохраняет output/vk_poster.png.
 Запуск: .venv\\Scripts\\python.exe scripts\\make_vk_poster.py
@@ -22,7 +22,6 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import kama_common as kc  # noqa: E402
-from process_layers import to_uint8  # noqa: E402
 
 FACTOR = 4
 DPI = 150
@@ -82,6 +81,15 @@ def sites_xy(cfg: dict, grid: dict) -> list:
     return [(x / 1000.0, y / 1000.0, site) for x, y, site in zip(xs, ys, cfg["key_sites"])]
 
 
+def vv_common(layers: Path, grid: dict, water: np.ndarray) -> tuple:
+    """VV обеих дат и общий диапазон в дБ (2-98 % по акватории) - для честного сравнения."""
+    vv05 = read_db(layers / "s1_vv_db_20261205.tif", grid)
+    vv23 = read_db(layers / "s1_vv_db_20261123.tif", grid)
+    values = np.concatenate([v[water & np.isfinite(v)] for v in (vv23, vv05) if v is not None])
+    lo, hi = np.percentile(values, [2, 98]) if values.size else (-30.0, -10.0)
+    return vv23, vv05, float(lo), float(hi)
+
+
 def draw_sites(ax, site_list: list, labels: bool) -> None:
     for x, y, site in site_list:
         color = LEVEL_COLORS.get(site.get("level", "info"), "#1565c0")
@@ -93,8 +101,8 @@ def draw_sites(ax, site_list: list, labels: bool) -> None:
                         zorder=7, path_effects=[pe.withStroke(linewidth=2.2, foreground="#202020")])
 
 
-def panel(ax, image, extent: list, title: str) -> None:
-    ax.imshow(image, extent=extent, origin="upper", interpolation="bilinear", zorder=1)
+def panel(ax, image, extent: list, title: str, **imshow_kw):
+    artist = ax.imshow(image, extent=extent, origin="upper", zorder=1, **imshow_kw)
     ax.set_xlim(extent[0], extent[1])
     ax.set_ylim(extent[2], extent[3])
     ax.set_xticks([])
@@ -103,32 +111,8 @@ def panel(ax, image, extent: list, title: str) -> None:
         spine.set_color("#888888")
         spine.set_linewidth(0.7)
     ax.set_title(title, loc="left", fontsize=7.4, fontweight="bold", color="#1a1a1a", pad=2.5)
+    return artist
 
-
-def dualpol_common(layers: Path, grid: dict, water: np.ndarray) -> tuple:
-    """Оба Dual-Pol RGB с общей шкалой (по обеим датам) - для честного сравнения."""
-    vv05 = read_db(layers / "s1_vv_db_20261205.tif", grid)
-    vh05 = read_db(layers / "s1_vh_db_20261205.tif", grid)
-    vv23 = read_db(layers / "s1_vv_db_20261123.tif", grid)
-    vh23 = read_db(layers / "s1_vh_db_20261123.tif", grid)
-
-    def bounds(values: list) -> tuple:
-        parts = [v[water & np.isfinite(v)] for v in values if v is not None]
-        flat = np.concatenate([p for p in parts if p.size] or [np.array([0.0, 1.0])])
-        return tuple(np.percentile(flat, [2, 98]))
-
-    co = bounds([vv05, vv23])
-    cross = bounds([vh05, vh23])
-    delta = bounds([vv05 - vh05, vv23 - vh23])
-
-    def compose(vv, vh):
-        usable = water & np.isfinite(vv) & np.isfinite(vh)
-        rgb = np.stack([to_uint8(vv, *co), to_uint8(vh, *cross), to_uint8(vv - vh, *delta)])
-        image = np.moveaxis(rgb, 0, -1).astype("float32")
-        image[~usable] = 255.0
-        return image.astype("uint8")
-
-    return compose(vv05, vh05), compose(vv23, vh23)
 
 def main() -> None:
     cfg = kc.load_config()
@@ -136,6 +120,10 @@ def main() -> None:
     ext = extent_km(grid)
     site_list = sites_xy(cfg, grid)
     layers = kc.LAYER_DIR
+    water = read_db(layers / "water_mask.tif", grid, resampling=Resampling.nearest) > 0.5
+    vv23, vv05, lo, hi = vv_common(layers, grid, water)
+    m23 = np.ma.masked_where(~water | ~np.isfinite(vv23), vv23)
+    m05 = np.ma.masked_where(~water | ~np.isfinite(vv05), vv05)
 
     fig = plt.figure(figsize=(W_IN, H_IN), dpi=DPI, facecolor="white")
     pw = 0.36
@@ -143,25 +131,31 @@ def main() -> None:
     x1, x2 = 0.06, 0.58
     y1, y2 = 0.531, 0.146
 
-    water_mask = read_db(layers / "water_mask.tif", grid, resampling=Resampling.nearest) > 0.5
-    s1_05, s1_23 = dualpol_common(layers, grid, water_mask)
-    panels = [
-        (x1, y1, read_rgba_on_white(layers / "_rgba" / "s2_tci.tif", grid), "Sentinel-2 · 03.12.2026 · TCI"),
-        (x2, y1, s1_23, "Sentinel-1 · 23.11.2026 · Dual-Pol"),
-        (x1, y2, s1_05, "Sentinel-1 · 05.12.2026 · Dual-Pol"),
-    ]
-    for x, y, image, title in panels:
-        ax = fig.add_axes([x, y, pw, ph])
-        panel(ax, image, ext, title)
-        draw_sites(ax, site_list, labels=title.startswith("Sentinel-2"))
+    ax_s2 = fig.add_axes([x1, y1, pw, ph])
+    panel(ax_s2, read_rgba_on_white(layers / "_rgba" / "s2_tci.tif", grid), ext,
+          "Sentinel-2 · 03.12.2026 · TCI", interpolation="bilinear")
+    draw_sites(ax_s2, site_list, labels=True)
+
+    ax_23 = fig.add_axes([x2, y1, pw, ph])
+    im_vv = panel(ax_23, m23, ext, "Sentinel-1 · 23.11.2026 · VV, дБ",
+                  cmap="gray", vmin=lo, vmax=hi, interpolation="bilinear")
+    draw_sites(ax_23, site_list, labels=False)
+    cax_vv = ax_23.inset_axes([0.63, 0.02, 0.34, 0.024])
+    cb = fig.colorbar(im_vv, cax=cax_vv, orientation="horizontal")
+    cb.set_ticks(np.linspace(lo, hi, 3).round(0))
+    cb.ax.tick_params(labelsize=5.0, length=0, pad=1)
+    cb.outline.set_linewidth(0.4)
+
+    ax_05 = fig.add_axes([x1, y2, pw, ph])
+    panel(ax_05, m05, ext, "Sentinel-1 · 05.12.2026 · VV, дБ",
+          cmap="gray", vmin=lo, vmax=hi, interpolation="bilinear")
+    draw_sites(ax_05, site_list, labels=False)
 
     ax4 = fig.add_axes([x2, y2, pw, ph])
-    vv05 = read_db(layers / "s1_vv_db_20261205.tif", grid)
-    vv23 = read_db(layers / "s1_vv_db_20261123.tif", grid)
     both = np.isfinite(vv05) & np.isfinite(vv23)
     diff = ndimage.median_filter(np.where(both, vv05 - vv23, 0.0), size=5)
     diff[~both] = np.nan
-    masked = np.ma.masked_where(~water_mask | ~np.isfinite(diff), diff)
+    masked = np.ma.masked_where(~water | ~np.isfinite(diff), diff)
     im = ax4.imshow(masked, extent=ext, origin="upper", cmap="RdBu_r", vmin=-6, vmax=6,
                     interpolation="bilinear", zorder=1)
     ax4.set_xlim(ext[0], ext[1])
@@ -181,7 +175,7 @@ def main() -> None:
     cbar.outline.set_linewidth(0.4)
 
     fig.text(0.06, 0.962, "КАМСКОЕ ВОДОХРАНИЛИЩЕ · ЛЕДОСТАВ", fontsize=19, fontweight="bold", color="#111111")
-    fig.text(0.06, 0.934, "Sentinel-2 (03.12.2026, TCI) · Sentinel-1 (23.11 и 05.12.2026) · опасные участки",
+    fig.text(0.06, 0.934, "Sentinel-2 (03.12.2026, TCI) · Sentinel-1 VV (23.11 и 05.12.2026) · опасные участки",
              fontsize=9.2, color="#333333")
 
     fig.text(0.06, 0.118, "Опасные участки", fontsize=7.0, fontweight="bold", color="#111111")
@@ -203,15 +197,15 @@ def main() -> None:
                   "выхода на него. Гладкий чёрный лёд и штилевая\n"
                   "полынья на радаре могут выглядеть одинаково.")
     fig.text(0.56, 0.118, disclaimer, fontsize=5.4, color="#7a1f1f", va="top", linespacing=1.55)
-    fig.text(0.56, 0.048, "Δ σ⁰ (правый нижний кадр): синее — поверхность стала\n"
-             "глаже/темнее, красное — шероховатее.", fontsize=4.9, color="#333333",
-             va="top", linespacing=1.4)
+    fig.text(0.56, 0.055, "VV, дБ: тёмное — гладкий лёд или вода, светлое — торосы.\n"
+             "Δ σ⁰: синее — поверхность стала глаже/темнее, красное — шероховатее.",
+             fontsize=4.9, color="#333333", va="top", linespacing=1.4)
     fig.text(0.06, 0.012, "Данные: Copernicus Sentinel-1/2 (ESA), NISAR (NASA), OpenStreetMap. "
              "Карта и обработка: kama-ice-monitor.", fontsize=4.8, color="#555555")
 
     out = kc.ROOT / "output" / "vk_poster.png"
     fig.savefig(out, dpi=DPI, facecolor="white")
-    print("saved", out, "size:", out.stat().st_size // 1024, "КБ")
+    print("saved", out, "size:", out.stat().st_size // 1024, "КБ", "| dB range", round(lo, 1), round(hi, 1))
 
 
 if __name__ == "__main__":
