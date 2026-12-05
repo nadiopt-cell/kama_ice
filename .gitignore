@@ -25,3 +25,6 @@ __pycache__/
 # ОС и редакторы
 .DS_Store
 Thumbs.db
+
+# Плакаты для соцсетей (не публикуем в репозитории)
+output/vk_poster*.png
