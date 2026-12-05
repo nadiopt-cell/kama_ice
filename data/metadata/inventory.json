@@ -1,0 +1,179 @@
+{
+  "target_date": "2026-12-05",
+  "generated_utc": "2026-12-05T16:12:28+00:00",
+  "warnings": [
+    "NISAR: за окно +- 6 дн. сцены на AOI нет, поиск расширен до +- 12 дн. — дата снимка отличается от целевой."
+  ],
+  "nisar": {
+    "window_days": 12,
+    "fallback_used": true,
+    "n_found": 3,
+    "items": [
+      {
+        "id": "NISAR_L2_PR_GCOV_036_122_D_059_2005_DHDH_A_20261125T160108_20261125T160144_P05036_N_F_J_001",
+        "file": "data/raw/nisar/NISAR_L2_PR_GCOV_036_122_D_059_2005_DHDH_A_20261125T160108_20261125T160144_P05036_N_F_J_001.h5",
+        "size_mb": 2135,
+        "downloaded": true,
+        "datetime_utc": "2026-11-25T16:01:08+00:00",
+        "datetime_utc_str": "25.11.2026 16:01:08 UTC",
+        "datetime_local_str": "25.11.2026 21:01 (UTC+05)",
+        "days_from_target": 9,
+        "coverage": 0.818,
+        "flight_direction": "DESCENDING",
+        "orbit": null,
+        "polarization": null,
+        "beam_mode": null
+      },
+      {
+        "id": "NISAR_L2_PR_GCOV_036_122_D_058_2005_DHDH_A_20261125T160033_20261125T160109_P05036_N_F_J_001",
+        "file": "data/raw/nisar/NISAR_L2_PR_GCOV_036_122_D_058_2005_DHDH_A_20261125T160033_20261125T160109_P05036_N_F_J_001.h5",
+        "size_mb": 2244,
+        "downloaded": true,
+        "datetime_utc": "2026-11-25T16:00:33+00:00",
+        "datetime_utc_str": "25.11.2026 16:00:33 UTC",
+        "datetime_local_str": "25.11.2026 21:00 (UTC+05)",
+        "days_from_target": 9,
+        "coverage": 0.116,
+        "flight_direction": "DESCENDING",
+        "orbit": null,
+        "polarization": null,
+        "beam_mode": null
+      },
+      {
+        "id": "NISAR_L2_PR_GCOV_036_093_D_059_2005_DHDH_A_20261123T154429_20261123T154505_P05036_N_F_J_001",
+        "file": "data/raw/nisar/NISAR_L2_PR_GCOV_036_093_D_059_2005_DHDH_A_20261123T154429_20261123T154505_P05036_N_F_J_001.h5",
+        "size_mb": 2143,
+        "downloaded": true,
+        "datetime_utc": "2026-11-23T15:44:29+00:00",
+        "datetime_utc_str": "23.11.2026 15:44:29 UTC",
+        "datetime_local_str": "23.11.2026 20:44 (UTC+05)",
+        "days_from_target": 11,
+        "coverage": 0.891,
+        "flight_direction": "DESCENDING",
+        "orbit": null,
+        "polarization": null,
+        "beam_mode": null
+      }
+    ]
+  },
+  "sentinel2": {
+    "source": "https://planetarycomputer.microsoft.com/api/stac/v1",
+    "window_days": 3,
+    "fallback_used": false,
+    "n_found": 6,
+    "items": [
+      {
+        "id": "S2B_MSIL2A_20261203T074209_R092_T40VDK_20261203T093604",
+        "tile": "40VDK",
+        "cloud_cover": 7.24,
+        "platform": "Sentinel-2B",
+        "datetime_utc": "2026-12-03T07:42:09.024000+00:00",
+        "datetime_utc_str": "03.12.2026 07:42:09 UTC",
+        "datetime_local_str": "03.12.2026 12:42 (UTC+05)",
+        "days_from_target": -1,
+        "files": {
+          "10m": "data/raw/sentinel2/S2B_MSIL2A_20261203T074209_R092_T40VDK_20261203T093604_10m.tif",
+          "20m": "data/raw/sentinel2/S2B_MSIL2A_20261203T074209_R092_T40VDK_20261203T093604_20m.tif",
+          "tci": "data/raw/sentinel2/S2B_MSIL2A_20261203T074209_R092_T40VDK_20261203T093604_tci.tif"
+        }
+      },
+      {
+        "id": "S2A_MSIL2A_20261203T075221_R135_T40VDK_20261203T091003",
+        "tile": "40VDK",
+        "cloud_cover": 8.71,
+        "platform": "Sentinel-2A",
+        "datetime_utc": "2026-12-03T07:52:21.024000+00:00",
+        "datetime_utc_str": "03.12.2026 07:52:21 UTC",
+        "datetime_local_str": "03.12.2026 12:52 (UTC+05)",
+        "days_from_target": -1,
+        "files": {
+          "10m": "data/raw/sentinel2/S2A_MSIL2A_20261203T075221_R135_T40VDK_20261203T091003_10m.tif",
+          "20m": "data/raw/sentinel2/S2A_MSIL2A_20261203T075221_R135_T40VDK_20261203T091003_20m.tif",
+          "tci": "data/raw/sentinel2/S2A_MSIL2A_20261203T075221_R135_T40VDK_20261203T091003_tci.tif"
+        }
+      },
+      {
+        "id": "S2B_MSIL2A_20261203T074209_R092_T40VDL_20261203T093604",
+        "tile": "40VDL",
+        "cloud_cover": 0.76,
+        "platform": "Sentinel-2B",
+        "datetime_utc": "2026-12-03T07:42:09.024000+00:00",
+        "datetime_utc_str": "03.12.2026 07:42:09 UTC",
+        "datetime_local_str": "03.12.2026 12:42 (UTC+05)",
+        "days_from_target": -1,
+        "files": {
+          "10m": "data/raw/sentinel2/S2B_MSIL2A_20261203T074209_R092_T40VDL_20261203T093604_10m.tif",
+          "20m": "data/raw/sentinel2/S2B_MSIL2A_20261203T074209_R092_T40VDL_20261203T093604_20m.tif",
+          "tci": "data/raw/sentinel2/S2B_MSIL2A_20261203T074209_R092_T40VDL_20261203T093604_tci.tif"
+        }
+      },
+      {
+        "id": "S2A_MSIL2A_20261203T075221_R135_T40VDL_20261203T091003",
+        "tile": "40VDL",
+        "cloud_cover": 1.22,
+        "platform": "Sentinel-2A",
+        "datetime_utc": "2026-12-03T07:52:21.024000+00:00",
+        "datetime_utc_str": "03.12.2026 07:52:21 UTC",
+        "datetime_local_str": "03.12.2026 12:52 (UTC+05)",
+        "days_from_target": -1,
+        "files": {
+          "10m": "data/raw/sentinel2/S2A_MSIL2A_20261203T075221_R135_T40VDL_20261203T091003_10m.tif",
+          "20m": "data/raw/sentinel2/S2A_MSIL2A_20261203T075221_R135_T40VDL_20261203T091003_20m.tif",
+          "tci": "data/raw/sentinel2/S2A_MSIL2A_20261203T075221_R135_T40VDL_20261203T091003_tci.tif"
+        }
+      }
+    ]
+  },
+  "sentinel1": {
+    "window_days": 12,
+    "fallback_used": false,
+    "n_found": 4,
+    "items": [
+      {
+        "id": "S1C_IW_GRDH_1SDV_20261205T023013_20261205T023038_010633_01543B_DBC1-GRD_HD",
+        "file": "data/raw/sentinel1/S1C_IW_GRDH_1SDV_20261205T023013_20261205T023038_010633_01543B_DBC1.zip",
+        "size_mb": null,
+        "downloaded": true,
+        "datetime_utc": "2026-12-05T02:30:13+00:00",
+        "datetime_utc_str": "05.12.2026 02:30:13 UTC",
+        "datetime_local_str": "05.12.2026 07:30 (UTC+05)",
+        "days_from_target": 0,
+        "coverage": 0.995,
+        "flight_direction": "DESCENDING",
+        "orbit": null,
+        "polarization": "VV+VH",
+        "beam_mode": "IW"
+      },
+      {
+        "id": "S1C_IW_GRDH_1SDV_20261123T023014_20261123T023039_010458_014E6D_FE1B-GRD_HD",
+        "file": "data/raw/sentinel1/S1C_IW_GRDH_1SDV_20261123T023014_20261123T023039_010458_014E6D_FE1B.zip",
+        "size_mb": null,
+        "downloaded": true,
+        "datetime_utc": "2026-11-23T02:30:14+00:00",
+        "datetime_utc_str": "23.11.2026 02:30:14 UTC",
+        "datetime_local_str": "23.11.2026 07:30 (UTC+05)",
+        "days_from_target": 12,
+        "coverage": 0.995,
+        "flight_direction": "DESCENDING",
+        "orbit": null,
+        "polarization": "VV+VH",
+        "beam_mode": "IW"
+      }
+    ]
+  },
+  "water_mask": {
+    "source": "OpenStreetMap (Geofabrik, gis_osm_water_a_free_1)",
+    "file": "data/auxiliary/water_mask.geojson",
+    "n_polygons": 24,
+    "area_km2": 929.8,
+    "names": [
+      "Камcкое водохранилище",
+      "Камское водохранилище",
+      "Ласьва",
+      "Обва",
+      "Полуденная",
+      "Чукаевское озеро",
+      "Чусовая"
+    ]
+  }
+}

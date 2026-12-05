@@ -1,0 +1,16 @@
+# Зависимости пайплайна карты ледостава (проверено на Python 3.11).
+# Установка: py -3.11 -m venv .venv ; .venv\Scripts\python.exe -m pip install -r requirements.txt
+rasterio==1.4.4
+numpy==2.4.6
+scipy==1.17.1
+PyYAML==6.0.4
+requests==2.34.2
+pystac-client==0.9.1
+planetary-computer==1.0.0
+asf_search==14.1.1
+folium==1.0.0
+Pillow==13.0.0
+matplotlib==3.11.2
+h5py==3.16.0
+shapely==2.2.0
+pyshp==3.1.11
