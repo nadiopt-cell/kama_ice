@@ -1,0 +1,27 @@
+# Учётные данные — никогда не коммитить
+earthdata.txt
+.env
+.netrc
+
+# Виртуальное окружение Python
+.venv/
+
+# Временные файлы
+tmp/
+
+# Скачанные исходные данные и промежуточные растры (восстанавливаются скриптами);
+# тайлы карты (data/tiles) и метаданные (data/metadata) коммитятся - они нужны для GitHub Pages
+data/raw/
+data/layers/
+data/auxiliary/
+data/logs/
+data/volga-fed-district-latest-free.shp/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db

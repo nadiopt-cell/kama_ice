@@ -1,0 +1,104 @@
+# Конфигурация пайплайна «Карта ледостава Камского водохранилища» (ТЗ: s2_s1_nisar.md).
+# Токены и пароли здесь хранить нельзя — они читаются из earthdata.txt
+# или из переменных окружения (см. блок auth).
+
+project:
+  name: kama_ice_monitor
+  # Целевая дата анализа (ГГГГ-ММ-ДД); null — текущая дата.
+  target_date: "2026-12-05"
+
+auth:
+  # Файл в корне проекта с токеном NASA Earthdata (одна строка) либо логин/пароль
+  # (две строки или key=value). Приоритет: EARTHDATA_TOKEN или EARTHDATA_USERNAME +
+  # EARTHDATA_PASSWORD в окружении, затем этот файл.
+  credentials_file: earthdata.txt
+
+aoi:
+  # Bounding Box WGS84: [min_lon, min_lat, max_lon, max_lat]
+  bbox: [55.85, 58.00, 56.85, 58.65]
+  # Проекция для расчётов (UTM 40N: 54–60° в.д.) и шаг единой растровой сетки, м
+  crs: "EPSG:32640"
+  resolution: 10.0
+
+search:
+  sentinel2:
+    # STAC-каталоги пробуются по порядку до первого, вернувшего сцены
+    stac_urls:
+      - https://planetarycomputer.microsoft.com/api/stac/v1
+      - https://earth-search.aws.element84.com/v1
+    collection: sentinel-2-l2a
+    window_days: 3            # TARGET_DATE ± N дней
+    max_cloud_cover: 40       # %; иначе берётся самый чистый снимок (с предупреждением)
+    # Растяжение True Color в абсолютных отражениях (как в официальном ESA TCI):
+    # вода остаётся тёмно-серой, а не чёрной. null — процентильное 2-98 % по акватории.
+    true_color_stretch: [0.0, 0.35]
+    # Гамма для True Color (приближение тональной кривой ESA TCI)
+    true_color_gamma: 0.7
+    fallback_window_days: 7   # если за окно ничего нет
+    max_items_per_tile: 3     # сколько снимков на тайл использовать для закрытия облаков
+  sentinel1:
+    window_days: 2            # TARGET_DATE ± N дней
+    fallback_window_days: 12  # если за окно ничего нет (S1 над AOI снимает раз в 12 дней)
+    platform: [Sentinel-1A, Sentinel-1B, Sentinel-1C, Sentinel-1D]
+    beam_mode: IW
+    product_type: GRD_HD
+    # Сколько дат Sentinel-1 держать на карте одновременно (для сравнения динамики)
+    dates_to_keep: 2
+  nisar:
+    window_days: 6            # TARGET_DATE ± N дней (12-дневный цикл повторения орбиты)
+    fallback_window_days: 12  # автоматическое расширение поиска (с предупреждением)
+    product_type: GCOV
+  water_mask:
+    min_area_km2: 0.5         # полигоны воды меньше этой площади не попадают в маску
+    # Локальные выгрузки Geofabrik (shapefile, gis_osm_water_a_free_1.shp) — приоритетный источник.
+    # Для AOI (Пермский край, Приволжский ФО) достаточно volga-fed-district.
+    osm_shapefiles:
+      - data/volga-fed-district-latest-free.shp/gis_osm_water_a_free_1.shp
+
+# Ключевые локации (раздел 2 ТЗ). level: info | warning | danger
+# zone — полигон-подсветка опасного участка: points [[lon, lat], ...], radius_km.
+key_sites:
+  - id: sylva_bridge
+    name: Мост в пос. Сылва
+    lon: 56.759
+    lat: 58.027
+    level: info
+    description: Граница между более старым заснеженным льдом выше по течению и свежим льдом ниже.
+
+  - id: golovanovo
+    name: Голованово / ж-д мост через Чусовую
+    lon: 56.370
+    lat: 58.135
+    level: warning
+    description: Зона поступления тёплой воды — тонкий лёд и полыньи.
+    zone:
+      radius_km: 1.5
+
+  - id: chusovoy_lower
+    name: Нижняя часть Чусовского залива (автомост — Переволоки)
+    # Координаты в ТЗ не заданы — точка ориентировочная (устьевая часть залива), уточните при необходимости.
+    lon: 56.340
+    lat: 58.130
+    level: danger
+    description: Зона повышенной опасности — тёплый шлейф Пермской ГРЭС, частые провалы.
+    zone:
+      radius_km: 2.5
+
+  - id: kama_gres_dobryanka
+    name: Участок Камы от Пермской ГРЭС до Добрянки
+    lon: 56.410
+    lat: 58.460
+    level: danger
+    description: Зона повышенной опасности — подогретая вода, минимальная толщина льда, полыньи.
+    zone:
+      points:
+        - [56.345, 58.497]   # Пермская ГРЭС
+        - [56.417, 58.468]   # Добрянка
+      radius_km: 2.0
+
+  - id: sludka_obva
+    name: Слудка / нижняя часть Обвинского залива
+    lon: 56.100
+    lat: 58.500
+    level: warning
+    description: Участки прозрачного чёрного льда.

@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Карта ледостава — Камское водохранилище</title>    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_6aaef5bea26ea89b0d64386f438f8234 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = true;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-groupedlayercontrol/0.6.1/leaflet.groupedlayercontrol.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-groupedlayercontrol/0.6.1/leaflet.groupedlayercontrol.min.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/digidem/leaflet-side-by-side@2.0.0/leaflet-side-by-side.min.js"></script>
+</head>
+<body>
+    
+    
+<style>
+.kama-panel { background: rgba(255,255,255,0.96); padding: 8px 10px; border-radius: 6px;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.4); font-size: 12px; line-height: 1.45; z-index: 1000; margin: 6px; max-width: 260px; }
+.kama-panel .kama-title { font-weight: bold; margin-bottom: 6px; }
+.kama-panel .kama-row { display: block; margin: 4px 0; }
+.kama-panel select { max-width: 180px; font-size: 12px; }
+.kama-panel input[type=range] { width: 90px; vertical-align: middle; }
+.kama-panel .kama-hr { border: none; border-top: 1px solid #ccc; margin: 6px 0; }
+.kama-banner { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 1200;
+  max-width: 72%; background: #fff3cd; color: #7a4b00; border: 1px solid #e0a800; border-radius: 6px;
+  padding: 6px 12px; font-size: 13px; font-weight: bold; box-shadow: 0 1px 5px rgba(0,0,0,0.3); text-align: center; }
+.kama-meta { position: fixed; left: 10px; top: 92px; z-index: 1000; max-width: 330px; max-height: 55vh;
+  overflow: auto; background: rgba(255,255,255,0.96); border-radius: 6px; box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+  padding: 8px 10px; font-size: 12px; line-height: 1.45; }
+.kama-meta h4 { margin: 4px 0; font-size: 13px; }
+.kama-meta table { border-collapse: collapse; width: 100%; margin: 4px 0; }
+.kama-meta td { padding: 2px 4px; vertical-align: top; }
+.kama-meta .kama-warn { color: #a44; }
+.kama-meta-toggle { cursor: pointer; user-select: none; }
+.kama-legend { font-size: 11px; margin-top: 4px; }
+.kama-legend img { width: 100%; height: 10px; border-radius: 2px; margin: 2px 0; display: block; }
+.leaflet-control-layers { font-size: 12px; }
+</style>
+    <div class="kama-banner">⚠️ ВНИМАНИЕ: Спутниковые снимки (включая радарные) НЕ позволяют определить толщину тонкого льда и безопасность выхода на него. Гладкий чёрный лёд и штилевая полынья на радаре могут выглядеть одинаково.</div>
+    <div class="kama-meta" id="kama-meta"><h4 class="kama-meta-toggle">Метаданные съёмки ▾</h4><div id="kama-meta-body"><div><b>Целевая дата:</b> 2026-12-05</div><div>Местное время — Пермь (UTC+5)</div><b>Sentinel-2 (оптика)</b><table><tr><td>S2B_MSIL2A_20261203T074209_R092_T40VDK_20261203T093604</td></tr><tr><td>UTC: 03.12.2026 07:42:09 UTC (-2 дн.)<br>Пермь: 03.12.2026 12:42 (UTC+05), облачность 7 %</td></tr><tr><td>S2A_MSIL2A_20261203T075221_R135_T40VDK_20261203T091003</td></tr><tr><td>UTC: 03.12.2026 07:52:21 UTC (-2 дн.)<br>Пермь: 03.12.2026 12:52 (UTC+05), облачность 9 %</td></tr><tr><td>S2B_MSIL2A_20261203T074209_R092_T40VDL_20261203T093604</td></tr><tr><td>UTC: 03.12.2026 07:42:09 UTC (-2 дн.)<br>Пермь: 03.12.2026 12:42 (UTC+05), облачность 1 %</td></tr><tr><td>S2A_MSIL2A_20261203T075221_R135_T40VDL_20261203T091003</td></tr><tr><td>UTC: 03.12.2026 07:52:21 UTC (-2 дн.)<br>Пермь: 03.12.2026 12:52 (UTC+05), облачность 1 %</td></tr></table><b>Sentinel-1 (SAR, C-band)</b><table><tr><td>S1C_IW_GRDH_1SDV_20261205T023013_20261205T023038_010633_01543B_DBC1-GRD_HD</td></tr><tr><td>UTC: 05.12.2026 02:30:13 UTC (0 дн.)<br>Пермь: 05.12.2026 07:30 (UTC+05)</td></tr><tr><td>S1C_IW_GRDH_1SDV_20261123T023014_20261123T023039_010458_014E6D_FE1B-GRD_HD</td></tr><tr><td>UTC: 23.11.2026 02:30:14 UTC (-12 дн.)<br>Пермь: 23.11.2026 07:30 (UTC+05)</td></tr></table><b>NISAR (SAR, L-band)</b><table><tr><td>NISAR_L2_PR_GCOV_036_122_D_059_2005_DHDH_A_20261125T160108_20261125T160144_P05036_N_F_J_001</td></tr><tr><td>UTC: 25.11.2026 16:01:08 UTC (-10 дн.)<br>Пермь: 25.11.2026 21:01 (UTC+05)</td></tr><tr><td>NISAR_L2_PR_GCOV_036_122_D_058_2005_DHDH_A_20261125T160033_20261125T160109_P05036_N_F_J_001</td></tr><tr><td>UTC: 25.11.2026 16:00:33 UTC (-10 дн.)<br>Пермь: 25.11.2026 21:00 (UTC+05)</td></tr><tr><td>NISAR_L2_PR_GCOV_036_093_D_059_2005_DHDH_A_20261123T154429_20261123T154505_P05036_N_F_J_001</td></tr><tr><td>UTC: 23.11.2026 15:44:29 UTC (-12 дн.)<br>Пермь: 23.11.2026 20:44 (UTC+05)</td></tr></table><hr class="kama-hr"><b>Предупреждения</b><ul class="kama-warn" style="margin:4px 0; padding-left:16px"><li>NISAR: за окно +- 6 дн. сцены на AOI нет, поиск расширен до +- 12 дн. — дата снимка отличается от целевой.</li></ul><hr class="kama-hr"><b>Легенда</b><div class="kama-legend"><div>VV, дБ — 05.12</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-33.1 … -8.0</div><div>VH, дБ — 05.12</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-41.4 … -14.9</div><div>VV, дБ — 23.11</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-31.2 … -6.1</div><div>VH, дБ — 23.11</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-38.4 … -11.9</div><div>HH, дБ — 23.11–25.11</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-19.9 … -0.9</div><div>HV, дБ — 23.11–25.11</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-22.5 … 2.8</div></div></div></div>
+    <script>document.addEventListener("DOMContentLoaded", function () {
+
+(function() {
+  var map = map_6aaef5bea26ea89b0d64386f438f8234;
+  var sbs = side_by_side_layers_9b5d05d360e34de67447845af841820b;
+  var overlays = {"s2_tci":{"name": "TCI (\u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0439 ESA) \u2014 03.12", "kind": "rgb","layer":tile_layer_5909f5a91efa88e0f6c04443580fbefd},"s1_vv_db_20261205":{"name": "VV, \u0434\u0411 \u2014 05.12", "kind": "single","layer":tile_layer_d51c5101f1f1bf186894c031bc42c232},"s1_vh_db_20261205":{"name": "VH, \u0434\u0411 \u2014 05.12", "kind": "single","layer":tile_layer_86aa19d3901f92b94e58b6894e7f6c84},"s1_dualpol_rgb_20261205":{"name": "Dual-Pol RGB \u2014 05.12", "kind": "rgb","layer":tile_layer_0fbcfc3d4ab660b011cc6896189a3198},"s1_vv_db_20261123":{"name": "VV, \u0434\u0411 \u2014 23.11", "kind": "single","layer":tile_layer_d57cd63a035cf70d31add91eed11a5b6},"s1_vh_db_20261123":{"name": "VH, \u0434\u0411 \u2014 23.11", "kind": "single","layer":tile_layer_8385c9990c11fb2c1b4d8a9f7c3c1e52},"s1_dualpol_rgb_20261123":{"name": "Dual-Pol RGB \u2014 23.11", "kind": "rgb","layer":tile_layer_36f1ce11f96ec28a6c693df630fef7ed},"nisar_hh_db":{"name": "HH, \u0434\u0411 \u2014 23.11\u201325.11", "kind": "single","layer":tile_layer_c590151f2f49604e642db12a3f11c758},"nisar_hv_db":{"name": "HV, \u0434\u0411 \u2014 23.11\u201325.11", "kind": "single","layer":tile_layer_26fd41bd260fd2a14b4957ae56ec8602},"nisar_dualpol_rgb":{"name": "Dual-Pol RGB \u2014 23.11\u201325.11", "kind": "rgb","layer":tile_layer_3d150e962c31f25a78aab4a0877ad2a5},"fusion_optics_sar":{"name": "\u041e\u043f\u0442\u0438\u043a\u0430 + \u0420\u0430\u0434\u0430\u0440 (Fusion) \u2014 S1 05.12", "kind": "rgb","layer":tile_layer_399ab609d06d80b4ad0d01f2535efcb8}};
+  var panelHtml = "\n<div class=\"kama-title\">\u0421\u043b\u043e\u0438 \u0438 \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u0435</div>\n<label class=\"kama-row\"><input type=\"checkbox\" id=\"kama-sbs-on\"> \u0428\u0442\u043e\u0440\u043a\u0430 \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044f (Split-Map)</label>\n<div class=\"kama-row\"><span>\u0421\u043b\u0435\u0432\u0430</span><select id=\"kama-sbs-left\"></select></div>\n<div class=\"kama-row\"><span>\u0421\u043f\u0440\u0430\u0432\u0430</span><select id=\"kama-sbs-right\"></select></div>\n<hr class=\"kama-hr\">\n<div class=\"kama-row\"><span>\u0421\u043b\u043e\u0439</span><select id=\"kama-opacity-layer\"></select></div>\n<div class=\"kama-row\"><span>\u041f\u0440\u043e\u0437\u0440\u0430\u0447\u043d\u043e\u0441\u0442\u044c</span><input type=\"range\" id=\"kama-opacity\" min=\"0\" max=\"100\" value=\"100\"></div>\n";
+  var LEFT_ID = "s2_tci";
+  var RIGHT_ID = "s1_dualpol_rgb_20261205";
+  var Control = L.Control.extend({
+    options: { position: 'bottomright' },
+    onAdd: function (map) {
+      var el = L.DomUtil.create('div', 'kama-panel');
+      el.innerHTML = panelHtml;
+      L.DomEvent.disableClickPropagation(el);
+      L.DomEvent.disableScrollPropagation(el);
+      return el;
+    }
+  });
+  map.addControl(new Control());
+  var leftSel = document.getElementById('kama-sbs-left');
+  var rightSel = document.getElementById('kama-sbs-right');
+  var opSel = document.getElementById('kama-opacity-layer');
+  var opRange = document.getElementById('kama-opacity');
+  var onCheck = document.getElementById('kama-sbs-on');
+  function option(sel, id, label, selected) {
+    var o = document.createElement('option');
+    o.value = id; o.textContent = label; if (selected) o.selected = true;
+    sel.appendChild(o);
+  }
+  function layerOf(id) { return overlays[id].layer; }
+  function rgbIds() { return Object.keys(overlays).filter(function (id) { return overlays[id].kind === 'rgb'; }); }
+  rgbIds().forEach(function (id) {
+    option(leftSel, id, overlays[id].name, id === LEFT_ID);
+    option(rightSel, id, overlays[id].name, id === RIGHT_ID);
+  });
+  Object.keys(overlays).forEach(function (id) { option(opSel, id, overlays[id].name, false); });
+  function ensureVisible(layer) { if (!map.hasLayer(layer)) map.addLayer(layer); }
+  function currentLeft() { return layerOf(leftSel.value); }
+  function currentRight() { return layerOf(rightSel.value); }
+  function clearClip(layer) {
+    if (layer && typeof layer.getContainer === 'function') {
+      var container = layer.getContainer();
+      if (container) { container.style.clip = ""; }
+    }
+  }
+  function clearAllClips() {
+    Object.keys(overlays).forEach(function (id) { clearClip(overlays[id].layer); });
+  }
+  var savedVisibility = null;
+  function setCompare(on) {
+    if (on) {
+      savedVisibility = {};
+      Object.keys(overlays).forEach(function (id) { savedVisibility[id] = map.hasLayer(overlays[id].layer); });
+      ensureVisible(currentLeft()); ensureVisible(currentRight());
+      sbs.setLeftLayers(currentLeft()); sbs.setRightLayers(currentRight());
+      map.addControl(sbs);
+    } else {
+      map.removeControl(sbs);
+      clearAllClips();
+      if (savedVisibility) {
+        Object.keys(overlays).forEach(function (id) {
+          if (!savedVisibility[id] && map.hasLayer(overlays[id].layer)) { map.removeLayer(overlays[id].layer); }
+        });
+        savedVisibility = null;
+      }
+    }
+  }
+  onCheck.addEventListener('change', function () { setCompare(onCheck.checked); });
+  leftSel.addEventListener('change', function () { if (onCheck.checked) { sbs.setLeftLayers(currentLeft()); ensureVisible(currentLeft()); } });
+  rightSel.addEventListener('change', function () { if (onCheck.checked) { sbs.setRightLayers(currentRight()); ensureVisible(currentRight()); } });
+  opSel.addEventListener('change', function () { opRange.value = Math.round((layerOf(opSel.value).options.opacity || 1) * 100); });
+  opRange.addEventListener('input', function () { layerOf(opSel.value).setOpacity(opRange.value / 100); });
+  try { map.removeControl(sbs); } catch (e) { /* контрол ещё не добавлен */ }
+  clearAllClips();
+  var meta = document.getElementById('kama-meta-body');
+  var toggle = document.querySelector('.kama-meta-toggle');
+  if (toggle && meta) toggle.addEventListener('click', function () { meta.style.display = meta.style.display === 'none' ? '' : 'none'; });
+})();
+
+});</script>
+    
+            <div class="folium-map" id="map_6aaef5bea26ea89b0d64386f438f8234" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_6aaef5bea26ea89b0d64386f438f8234 = L.map(
+                "map_6aaef5bea26ea89b0d64386f438f8234",
+                {
+                    center: [58.325, 56.35],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": true,
+  "worldCopyJump": true,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_6aaef5bea26ea89b0d64386f438f8234);
+
+            
+
+        
+    
+            var tile_layer_fabb3bbd083fd0be525be05734e2431a = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u00a9 Esri, Maxar, Earthstar Geographics",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_fabb3bbd083fd0be525be05734e2431a.addTo(map_6aaef5bea26ea89b0d64386f438f8234);
+        
+    
+            var tile_layer_ed455f6c0b0b96bec85615f0982d2560 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u00a9 Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_7ac4ffc88fc990d4bbc1a8035d7c6e50 = L.tileLayer(
+                "https://tile.openstreetmap.de/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u00a9 OpenStreetMap contributors (tile.openstreetmap.de)",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_5909f5a91efa88e0f6c04443580fbefd = L.tileLayer(
+                "data/tiles/s2_tci/{z}/{x}/{y}.png",
+                {
+  "minZoom": 8,
+  "maxZoom": 18,
+  "maxNativeZoom": 13,
+  "noWrap": false,
+  "attribution": "Sentinel-2/Sentinel-1/NISAR; \u043f\u0430\u043d\u0435\u043b\u044c \u043c\u0435\u0442\u0430\u0434\u0430\u043d\u043d\u044b\u0445",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1.0,
+  "bounds": [
+[
+58.0,
+55.85,
+],
+[
+58.65,
+56.85,
+],
+],
+}
+
+            );
+        
+    
+            tile_layer_5909f5a91efa88e0f6c04443580fbefd.addTo(map_6aaef5bea26ea89b0d64386f438f8234);
+        
+    
+            var tile_layer_d51c5101f1f1bf186894c031bc42c232 = L.tileLayer(
+                "data/tiles/s1_vv_db_20261205/{z}/{x}/{y}.png",
+                {
+  "minZoom": 8,
+  "maxZoom": 18,
+  "maxNativeZoom": 13,
+  "noWrap": false,
+  "attribution": "Sentinel-2/Sentinel-1/NISAR; \u043f\u0430\u043d\u0435\u043b\u044c \u043c\u0435\u0442\u0430\u0434\u0430\u043d\u043d\u044b\u0445",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 0.9,
+  "bounds": [
+[
+58.0,
+55.85,
+],
+[
+58.65,
+56.85,
+],
+],
+}
+
+            );
+        
+    
+            var tile_layer_86aa19d3901f92b94e58b6894e7f6c84 = L.tileLayer(
+                "data/tiles/s1_vh_db_20261205/{z}/{x}/{y}.png",
+                {
+  "minZoom": 8,
+  "maxZoom": 18,
+  "maxNativeZoom": 13,
+  "noWrap": false,
+  "attribution": "Sentinel-2/Sentinel-1/NISAR; \u043f\u0430\u043d\u0435\u043b\u044c \u043c\u0435\u0442\u0430\u0434\u0430\u043d\u043d\u044b\u0445",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 0.9,
+  "bounds": [
+[
+58.0,
+55.85,
+],
+[
+58.65,
+56.85,
+],
+],
+}
+
+            );
+        
+    
+            var tile_layer_0fbcfc3d4ab660b011cc6896189a3198 = L.tileLayer(
+                "data/tiles/s1_dualpol_rgb_20261205/{z}/{x}/{y}.png",
+                {
+  "minZoom": 8,
+  "maxZoom": 18,
+  "maxNativeZoom": 13,
+  "noWrap": false,
+  "attribution": "Sentinel-2/Sentinel-1/NISAR; \u043f\u0430\u043d\u0435\u043b\u044c \u043c\u0435\u0442\u0430\u0434\u0430\u043d\u043d\u044b\u0445",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1.0,
+  "bounds": [
+[
+58.0,
+55.85,
+],
+[
+58.65,
+56.85,
+],
+],
+}
+
+            );
+        
+    
+            var tile_layer_d57cd63a035cf70d31add91eed11a5b6 = L.tileLayer(
+                "data/tiles/s1_vv_db_20261123/{z}/{x}/{y}.png",
+                {
+  "minZoom": 8,
+  "maxZoom": 18,
+  "maxNativeZoom": 13,
+  "noWrap": false,
+  "attribution": "Sentinel-2/Sentinel-1/NISAR; \u043f\u0430\u043d\u0435\u043b\u044c \u043c\u0435\u0442\u0430\u0434\u0430\u043d\u043d\u044b\u0445",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 0.9,
+  "bounds": [
+[
+58.0,
+55.85,
+],
+[
+58.65,
+56.85,
+],
+],
+}
+
+            );
+        
+    
+            var tile_layer_8385c9990c11fb2c1b4d8a9f7c3c1e52 = L.tileLayer(
+                "data/tiles/s1_vh_db_20261123/{z}/{x}/{y}.png",
+                {
+  "minZoom": 8,
+  "maxZoom": 18,
+  "maxNativeZoom": 13,
+  "noWrap": false,
+  "attribution": "Sentinel-2/Sentinel-1/NISAR; \u043f\u0430\u043d\u0435\u043b\u044c \u043c\u0435\u0442\u0430\u0434\u0430\u043d\u043d\u044b\u0445",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 0.9,
+  "bounds": [
+[
+58.0,
+55.85,
+],
+[
+58.65,
+56.85,
+],
+],
+}
+
+            );
+        
+    
+            var tile_layer_36f1ce11f96ec28a6c693df630fef7ed = L.tileLayer(
+                "data/tiles/s1_dualpol_rgb_20261123/{z}/{x}/{y}.png",
+                {
+  "minZoom": 8,
+  "maxZoom": 18,
+  "maxNativeZoom": 13,
+  "noWrap": false,
+  "attribution": "Sentinel-2/Sentinel-1/NISAR; \u043f\u0430\u043d\u0435\u043b\u044c \u043c\u0435\u0442\u0430\u0434\u0430\u043d\u043d\u044b\u0445",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1.0,
+  "bounds": [
+[
+58.0,
+55.85,
+],
+[
+58.65,
+56.85,
+],
+],
+}
+
+            );
+        
+    
+            var tile_layer_c590151f2f49604e642db12a3f11c758 = L.tileLayer(
+                "data/tiles/nisar_hh_db/{z}/{x}/{y}.png",
+                {
+  "minZoom": 8,
+  "maxZoom": 18,
+  "maxNativeZoom": 13,
+  "noWrap": false,
+  "attribution": "Sentinel-2/Sentinel-1/NISAR; \u043f\u0430\u043d\u0435\u043b\u044c \u043c\u0435\u0442\u0430\u0434\u0430\u043d\u043d\u044b\u0445",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 0.9,
+  "bounds": [
+[
+58.0,
+55.85,
+],
+[
+58.65,
+56.85,
+],
+],
+}
+
+            );
+        
+    
+            var tile_layer_26fd41bd260fd2a14b4957ae56ec8602 = L.tileLayer(
+                "data/tiles/nisar_hv_db/{z}/{x}/{y}.png",
+                {
+  "minZoom": 8,
+  "maxZoom": 18,
+  "maxNativeZoom": 13,
+  "noWrap": false,
+  "attribution": "Sentinel-2/Sentinel-1/NISAR; \u043f\u0430\u043d\u0435\u043b\u044c \u043c\u0435\u0442\u0430\u0434\u0430\u043d\u043d\u044b\u0445",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 0.9,
+  "bounds": [
+[
+58.0,
+55.85,
+],
+[
+58.65,
+56.85,
+],
+],
+}
+
+            );
+        
+    
+            var tile_layer_3d150e962c31f25a78aab4a0877ad2a5 = L.tileLayer(
+                "data/tiles/nisar_dualpol_rgb/{z}/{x}/{y}.png",
+                {
+  "minZoom": 8,
+  "maxZoom": 18,
+  "maxNativeZoom": 13,
+  "noWrap": false,
+  "attribution": "Sentinel-2/Sentinel-1/NISAR; \u043f\u0430\u043d\u0435\u043b\u044c \u043c\u0435\u0442\u0430\u0434\u0430\u043d\u043d\u044b\u0445",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1.0,
+  "bounds": [
+[
+58.0,
+55.85,
+],
+[
+58.65,
+56.85,
+],
+],
+}
+
+            );
+        
+    
+            var tile_layer_399ab609d06d80b4ad0d01f2535efcb8 = L.tileLayer(
+                "data/tiles/fusion_optics_sar/{z}/{x}/{y}.png",
+                {
+  "minZoom": 8,
+  "maxZoom": 18,
+  "maxNativeZoom": 13,
+  "noWrap": false,
+  "attribution": "Sentinel-2/Sentinel-1/NISAR; \u043f\u0430\u043d\u0435\u043b\u044c \u043c\u0435\u0442\u0430\u0434\u0430\u043d\u043d\u044b\u0445",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1.0,
+  "bounds": [
+[
+58.0,
+55.85,
+],
+[
+58.65,
+56.85,
+],
+],
+}
+
+            );
+        
+    
+            var feature_group_c766a7cacf639466c5eab2708085199c = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_518bbf2887e409773a82bd5601df3b4e = L.circleMarker(
+                [58.027, 56.759],
+                {"bubblingMouseEvents": true, "color": "#1e6fd9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1e6fd9", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_c766a7cacf639466c5eab2708085199c);
+        
+    
+        var popup_816e21d796933c963a84f59f1e714c48 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_2e158938422881e8889027dc1cc2c4e8 = $(`<div id="html_2e158938422881e8889027dc1cc2c4e8" style="width: 100.0%; height: 100.0%;"><b>Мост в пос. Сылва</b><br><i>информация</i><br>Граница между более старым заснеженным льдом выше по течению и свежим льдом ниже.<br><small>58.0270 N, 56.7590 E</small></div>`)[0];
+                popup_816e21d796933c963a84f59f1e714c48.setContent(html_2e158938422881e8889027dc1cc2c4e8);
+            
+        
+
+        circle_marker_518bbf2887e409773a82bd5601df3b4e.bindPopup(popup_816e21d796933c963a84f59f1e714c48)
+        ;
+
+        
+    
+    
+            circle_marker_518bbf2887e409773a82bd5601df3b4e.bindTooltip(
+                `<div>
+                     Мост в пос. Сылва
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_59a65bf36761ade4cf7013cb79ca05ad = L.circleMarker(
+                [58.135, 56.37],
+                {"bubblingMouseEvents": true, "color": "#e08a00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e08a00", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_c766a7cacf639466c5eab2708085199c);
+        
+    
+        var popup_2a5a3a541820ad283ba06fd033b987dc = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_f1f8490fb68ca99e1d5a7ac103463edf = $(`<div id="html_f1f8490fb68ca99e1d5a7ac103463edf" style="width: 100.0%; height: 100.0%;"><b>Голованово / ж-д мост через Чусовую</b><br><i>осторожно</i><br>Зона поступления тёплой воды — тонкий лёд и полыньи.<br><small>58.1350 N, 56.3700 E</small></div>`)[0];
+                popup_2a5a3a541820ad283ba06fd033b987dc.setContent(html_f1f8490fb68ca99e1d5a7ac103463edf);
+            
+        
+
+        circle_marker_59a65bf36761ade4cf7013cb79ca05ad.bindPopup(popup_2a5a3a541820ad283ba06fd033b987dc)
+        ;
+
+        
+    
+    
+            circle_marker_59a65bf36761ade4cf7013cb79ca05ad.bindTooltip(
+                `<div>
+                     Голованово / ж-д мост через Чусовую
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_3114fbda85c850f828294cb08a386804 = L.circle(
+                [58.135, 56.37],
+                {"bubblingMouseEvents": true, "color": "#e08a00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e08a00", "fillOpacity": 0.08, "fillRule": "evenodd", "interactive": false, "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c766a7cacf639466c5eab2708085199c);
+        
+    
+            var circle_marker_161e9203aaa58b91331ec4cc08730831 = L.circleMarker(
+                [58.13, 56.34],
+                {"bubblingMouseEvents": true, "color": "#c62828", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c62828", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_c766a7cacf639466c5eab2708085199c);
+        
+    
+        var popup_55ece2d848725d38866df1467be29f9f = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_fc0229fc81b7467d832bbd65bd7f5dfb = $(`<div id="html_fc0229fc81b7467d832bbd65bd7f5dfb" style="width: 100.0%; height: 100.0%;"><b>Нижняя часть Чусовского залива (автомост — Переволоки)</b><br><i>повышенная опасность</i><br>Зона повышенной опасности — тёплый шлейф Пермской ГРЭС, частые провалы.<br><small>58.1300 N, 56.3400 E</small></div>`)[0];
+                popup_55ece2d848725d38866df1467be29f9f.setContent(html_fc0229fc81b7467d832bbd65bd7f5dfb);
+            
+        
+
+        circle_marker_161e9203aaa58b91331ec4cc08730831.bindPopup(popup_55ece2d848725d38866df1467be29f9f)
+        ;
+
+        
+    
+    
+            circle_marker_161e9203aaa58b91331ec4cc08730831.bindTooltip(
+                `<div>
+                     Нижняя часть Чусовского залива (автомост — Переволоки)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_066b49f59db05381797fcc47cd606769 = L.circle(
+                [58.13, 56.34],
+                {"bubblingMouseEvents": true, "color": "#c62828", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c62828", "fillOpacity": 0.08, "fillRule": "evenodd", "interactive": false, "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2500.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c766a7cacf639466c5eab2708085199c);
+        
+    
+            var circle_marker_fbeee70317a9ec4db816cfb1c2136e54 = L.circleMarker(
+                [58.46, 56.41],
+                {"bubblingMouseEvents": true, "color": "#c62828", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c62828", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_c766a7cacf639466c5eab2708085199c);
+        
+    
+        var popup_f61e914757be1fd598f90a9da9895fa5 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_67d1d796b8a735bddd4bb7c4bf52e0a1 = $(`<div id="html_67d1d796b8a735bddd4bb7c4bf52e0a1" style="width: 100.0%; height: 100.0%;"><b>Участок Камы от Пермской ГРЭС до Добрянки</b><br><i>повышенная опасность</i><br>Зона повышенной опасности — подогретая вода, минимальная толщина льда, полыньи.<br><small>58.4600 N, 56.4100 E</small></div>`)[0];
+                popup_f61e914757be1fd598f90a9da9895fa5.setContent(html_67d1d796b8a735bddd4bb7c4bf52e0a1);
+            
+        
+
+        circle_marker_fbeee70317a9ec4db816cfb1c2136e54.bindPopup(popup_f61e914757be1fd598f90a9da9895fa5)
+        ;
+
+        
+    
+    
+            circle_marker_fbeee70317a9ec4db816cfb1c2136e54.bindTooltip(
+                `<div>
+                     Участок Камы от Пермской ГРЭС до Добрянки
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3c48a472028b90f6a3bf79bd310dd687 = L.polyline(
+                [[58.497, 56.345], [58.468, 56.417]],
+                {"bubblingMouseEvents": true, "color": "#c62828", "dashArray": "6,4", "dashOffset": null, "fill": false, "fillColor": "#c62828", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_c766a7cacf639466c5eab2708085199c);
+        
+    
+            poly_line_3c48a472028b90f6a3bf79bd310dd687.bindTooltip(
+                `<div>
+                     Участок Камы от Пермской ГРЭС до Добрянки
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_64d643cbcc75d2493c5a55e54f2af527 = L.circle(
+                [58.497, 56.345],
+                {"bubblingMouseEvents": true, "color": "#c62828", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c62828", "fillOpacity": 0.08, "fillRule": "evenodd", "interactive": false, "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c766a7cacf639466c5eab2708085199c);
+        
+    
+            var circle_31ecac11dfc5d24376382b31059e0779 = L.circle(
+                [58.468, 56.417],
+                {"bubblingMouseEvents": true, "color": "#c62828", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c62828", "fillOpacity": 0.08, "fillRule": "evenodd", "interactive": false, "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c766a7cacf639466c5eab2708085199c);
+        
+    
+            var circle_marker_410fd8ae6290b41cbbbe6b2314469b04 = L.circleMarker(
+                [58.5, 56.1],
+                {"bubblingMouseEvents": true, "color": "#e08a00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e08a00", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_c766a7cacf639466c5eab2708085199c);
+        
+    
+        var popup_def597e5f18ce677c80925925d52f00d = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_0e68f5539b42e7ac45a0c232ad9bdc3f = $(`<div id="html_0e68f5539b42e7ac45a0c232ad9bdc3f" style="width: 100.0%; height: 100.0%;"><b>Слудка / нижняя часть Обвинского залива</b><br><i>осторожно</i><br>Участки прозрачного чёрного льда.<br><small>58.5000 N, 56.1000 E</small></div>`)[0];
+                popup_def597e5f18ce677c80925925d52f00d.setContent(html_0e68f5539b42e7ac45a0c232ad9bdc3f);
+            
+        
+
+        circle_marker_410fd8ae6290b41cbbbe6b2314469b04.bindPopup(popup_def597e5f18ce677c80925925d52f00d)
+        ;
+
+        
+    
+    
+            circle_marker_410fd8ae6290b41cbbbe6b2314469b04.bindTooltip(
+                `<div>
+                     Слудка / нижняя часть Обвинского залива
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_c766a7cacf639466c5eab2708085199c.addTo(map_6aaef5bea26ea89b0d64386f438f8234);
+        
+    
+
+            L.control.groupedLayers(
+                {
+                    "Esri World Imagery" : tile_layer_fabb3bbd083fd0be525be05734e2431a,
+                    "Esri World Street Map" : tile_layer_ed455f6c0b0b96bec85615f0982d2560,
+                    "OpenStreetMap (DE)" : tile_layer_7ac4ffc88fc990d4bbc1a8035d7c6e50,
+                },
+                {
+                    "Sentinel-2" : {
+                        "TCI (\u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0439 ESA) \u2014 03.12" : tile_layer_5909f5a91efa88e0f6c04443580fbefd,
+                    },
+                    "Sentinel-1" : {
+                        "VV, \u0434\u0411 \u2014 05.12" : tile_layer_d51c5101f1f1bf186894c031bc42c232,
+                        "VH, \u0434\u0411 \u2014 05.12" : tile_layer_86aa19d3901f92b94e58b6894e7f6c84,
+                        "Dual-Pol RGB \u2014 05.12" : tile_layer_0fbcfc3d4ab660b011cc6896189a3198,
+                        "VV, \u0434\u0411 \u2014 23.11" : tile_layer_d57cd63a035cf70d31add91eed11a5b6,
+                        "VH, \u0434\u0411 \u2014 23.11" : tile_layer_8385c9990c11fb2c1b4d8a9f7c3c1e52,
+                        "Dual-Pol RGB \u2014 23.11" : tile_layer_36f1ce11f96ec28a6c693df630fef7ed,
+                    },
+                    "NISAR" : {
+                        "HH, \u0434\u0411 \u2014 23.11\u201325.11" : tile_layer_c590151f2f49604e642db12a3f11c758,
+                        "HV, \u0434\u0411 \u2014 23.11\u201325.11" : tile_layer_26fd41bd260fd2a14b4957ae56ec8602,
+                        "Dual-Pol RGB \u2014 23.11\u201325.11" : tile_layer_3d150e962c31f25a78aab4a0877ad2a5,
+                    },
+                    "Fusion" : {
+                        "\u041e\u043f\u0442\u0438\u043a\u0430 + \u0420\u0430\u0434\u0430\u0440 (Fusion) \u2014 S1 05.12" : tile_layer_399ab609d06d80b4ad0d01f2535efcb8,
+                    },
+                    "\u041e\u043f\u0430\u0441\u043d\u044b\u0435 \u0437\u043e\u043d\u044b" : {
+                        "\u041e\u043f\u0430\u0441\u043d\u044b\u0435 \u0437\u043e\u043d\u044b" : feature_group_c766a7cacf639466c5eab2708085199c,
+                    },
+                },
+                {
+  "collapsed": false,
+},
+            ).addTo(map_6aaef5bea26ea89b0d64386f438f8234);
+            tile_layer_3d150e962c31f25a78aab4a0877ad2a5.remove();
+            tile_layer_d57cd63a035cf70d31add91eed11a5b6.remove();
+            tile_layer_86aa19d3901f92b94e58b6894e7f6c84.remove();
+            tile_layer_36f1ce11f96ec28a6c693df630fef7ed.remove();
+            tile_layer_0fbcfc3d4ab660b011cc6896189a3198.remove();
+            tile_layer_399ab609d06d80b4ad0d01f2535efcb8.remove();
+            tile_layer_8385c9990c11fb2c1b4d8a9f7c3c1e52.remove();
+            tile_layer_c590151f2f49604e642db12a3f11c758.remove();
+            tile_layer_26fd41bd260fd2a14b4957ae56ec8602.remove();
+            tile_layer_d51c5101f1f1bf186894c031bc42c232.remove();
+
+        
+    
+            var side_by_side_layers_9b5d05d360e34de67447845af841820b = L.control.sideBySide(
+                tile_layer_5909f5a91efa88e0f6c04443580fbefd, tile_layer_0fbcfc3d4ab660b011cc6896189a3198
+            ).addTo(map_6aaef5bea26ea89b0d64386f438f8234);
+        
+    
+            map_6aaef5bea26ea89b0d64386f438f8234.fitBounds(
+                [[58.0, 55.85], [58.65, 56.85]],
+                {}
+            );
+        
+</script>
+</html>

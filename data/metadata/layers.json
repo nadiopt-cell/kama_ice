@@ -1,0 +1,238 @@
+{
+  "target_date": "2026-12-05",
+  "generated_utc": "2026-12-05T16:22:32+00:00",
+  "grid": {
+    "crs": "EPSG:32640",
+    "width": 5928,
+    "height": 7294,
+    "transform": [
+      10.0,
+      0.0,
+      432020.0,
+      0.0,
+      -10.0,
+      6501660.0
+    ],
+    "resolution": 10.0
+  },
+  "layers": [
+    {
+      "id": "s2_tci",
+      "title": "TCI (официальный ESA) — 03.12",
+      "group": "Sentinel-2",
+      "kind": "rgb",
+      "file": "data/layers/s2_tci.tif",
+      "description": "Официальный True Color Image (канал visual ESA) без растяжения и гаммы.",
+      "opacity": 1.0,
+      "land_alpha": 1.0
+    },
+    {
+      "id": "s1_vv_db_20261205",
+      "title": "VV, дБ — 05.12",
+      "group": "Sentinel-1",
+      "kind": "single",
+      "file": "data/layers/s1_vv_db_20261205.tif",
+      "description": "sigma0 VV в дБ после калибровки, удаления шума и медианного фильтра 3x3. Яркое - рябь на открытой воде (полыньи при ветре) и шероховатый лёд.",
+      "opacity": 0.9,
+      "land_alpha": 0.0,
+      "cmap": "gray",
+      "vmin": -33.1,
+      "vmax": -8.0
+    },
+    {
+      "id": "s1_vh_db_20261205",
+      "title": "VH, дБ — 05.12",
+      "group": "Sentinel-1",
+      "kind": "single",
+      "file": "data/layers/s1_vh_db_20261205.tif",
+      "description": "sigma0 VH в дБ (кросс-поляризация): объёмное рассеяние в снеге и торосы.",
+      "opacity": 0.9,
+      "land_alpha": 0.0,
+      "cmap": "gray",
+      "vmin": -41.4,
+      "vmax": -14.9
+    },
+    {
+      "id": "s1_dualpol_rgb_20261205",
+      "title": "Dual-Pol RGB — 05.12",
+      "group": "Sentinel-1",
+      "kind": "rgb",
+      "file": "data/layers/s1_dualpol_rgb_20261205.tif",
+      "description": "R = VV, G = VH, B = VV - VH (дБ).",
+      "opacity": 1.0,
+      "land_alpha": 0.0
+    },
+    {
+      "id": "s1_vv_db_20261123",
+      "title": "VV, дБ — 23.11",
+      "group": "Sentinel-1",
+      "kind": "single",
+      "file": "data/layers/s1_vv_db_20261123.tif",
+      "description": "sigma0 VV в дБ после калибровки, удаления шума и медианного фильтра 3x3. Яркое - рябь на открытой воде (полыньи при ветре) и шероховатый лёд.",
+      "opacity": 0.9,
+      "land_alpha": 0.0,
+      "cmap": "gray",
+      "vmin": -31.2,
+      "vmax": -6.1
+    },
+    {
+      "id": "s1_vh_db_20261123",
+      "title": "VH, дБ — 23.11",
+      "group": "Sentinel-1",
+      "kind": "single",
+      "file": "data/layers/s1_vh_db_20261123.tif",
+      "description": "sigma0 VH в дБ (кросс-поляризация): объёмное рассеяние в снеге и торосы.",
+      "opacity": 0.9,
+      "land_alpha": 0.0,
+      "cmap": "gray",
+      "vmin": -38.4,
+      "vmax": -11.9
+    },
+    {
+      "id": "s1_dualpol_rgb_20261123",
+      "title": "Dual-Pol RGB — 23.11",
+      "group": "Sentinel-1",
+      "kind": "rgb",
+      "file": "data/layers/s1_dualpol_rgb_20261123.tif",
+      "description": "R = VV, G = VH, B = VV - VH (дБ).",
+      "opacity": 1.0,
+      "land_alpha": 0.0
+    },
+    {
+      "id": "nisar_hh_db",
+      "title": "HH, дБ — 23.11–25.11",
+      "group": "NISAR",
+      "kind": "single",
+      "file": "data/layers/nisar_hh_db.tif",
+      "description": "HH L-диапазон в дБ: «пробивает» сухой снег, выделяет крупные трещины и границы ледовых полей.",
+      "opacity": 0.9,
+      "land_alpha": 0.0,
+      "cmap": "gray",
+      "vmin": -19.9,
+      "vmax": -0.9
+    },
+    {
+      "id": "nisar_hv_db",
+      "title": "HV, дБ — 23.11–25.11",
+      "group": "NISAR",
+      "kind": "single",
+      "file": "data/layers/nisar_hv_db.tif",
+      "description": "HV L-диапазон в дБ (кросс-поляризация): объёмное рассеяние в снежном покрове и торосах.",
+      "opacity": 0.9,
+      "land_alpha": 0.0,
+      "cmap": "gray",
+      "vmin": -22.5,
+      "vmax": 2.8
+    },
+    {
+      "id": "nisar_dualpol_rgb",
+      "title": "Dual-Pol RGB — 23.11–25.11",
+      "group": "NISAR",
+      "kind": "rgb",
+      "file": "data/layers/nisar_dualpol_rgb.tif",
+      "description": "R = HH, G = HV, B = HH - HV (дБ).",
+      "opacity": 1.0,
+      "land_alpha": 0.0
+    },
+    {
+      "id": "fusion_optics_sar",
+      "title": "Оптика + Радар (Fusion) — S1 05.12",
+      "group": "Fusion",
+      "kind": "rgb",
+      "file": "data/layers/fusion_optics_sar.tif",
+      "description": "R = Sentinel-1 VV (05.12), G = NISAR HH, B = NDSI Sentinel-2: снежный покров и подснежная радарная структура в одном слое.",
+      "opacity": 1.0,
+      "land_alpha": 0.0
+    }
+  ],
+  "failures": [],
+  "sensors": {
+    "sentinel2": {
+      "available": true,
+      "items": [
+        {
+          "id": "S2B_MSIL2A_20261203T074209_R092_T40VDK_20261203T093604",
+          "utc": "03.12.2026 07:42:09 UTC",
+          "local": "03.12.2026 12:42 (UTC+05)",
+          "days_from_target": -1,
+          "cloud_cover": 7.24,
+          "coverage": null
+        },
+        {
+          "id": "S2A_MSIL2A_20261203T075221_R135_T40VDK_20261203T091003",
+          "utc": "03.12.2026 07:52:21 UTC",
+          "local": "03.12.2026 12:52 (UTC+05)",
+          "days_from_target": -1,
+          "cloud_cover": 8.71,
+          "coverage": null
+        },
+        {
+          "id": "S2B_MSIL2A_20261203T074209_R092_T40VDL_20261203T093604",
+          "utc": "03.12.2026 07:42:09 UTC",
+          "local": "03.12.2026 12:42 (UTC+05)",
+          "days_from_target": -1,
+          "cloud_cover": 0.76,
+          "coverage": null
+        },
+        {
+          "id": "S2A_MSIL2A_20261203T075221_R135_T40VDL_20261203T091003",
+          "utc": "03.12.2026 07:52:21 UTC",
+          "local": "03.12.2026 12:52 (UTC+05)",
+          "days_from_target": -1,
+          "cloud_cover": 1.22,
+          "coverage": null
+        }
+      ]
+    },
+    "sentinel1": {
+      "available": true,
+      "items": [
+        {
+          "id": "S1C_IW_GRDH_1SDV_20261205T023013_20261205T023038_010633_01543B_DBC1-GRD_HD",
+          "utc": "05.12.2026 02:30:13 UTC",
+          "local": "05.12.2026 07:30 (UTC+05)",
+          "days_from_target": 0,
+          "cloud_cover": null,
+          "coverage": 0.995
+        },
+        {
+          "id": "S1C_IW_GRDH_1SDV_20261123T023014_20261123T023039_010458_014E6D_FE1B-GRD_HD",
+          "utc": "23.11.2026 02:30:14 UTC",
+          "local": "23.11.2026 07:30 (UTC+05)",
+          "days_from_target": 12,
+          "cloud_cover": null,
+          "coverage": 0.995
+        }
+      ]
+    },
+    "nisar": {
+      "available": true,
+      "items": [
+        {
+          "id": "NISAR_L2_PR_GCOV_036_122_D_059_2005_DHDH_A_20261125T160108_20261125T160144_P05036_N_F_J_001",
+          "utc": "25.11.2026 16:01:08 UTC",
+          "local": "25.11.2026 21:01 (UTC+05)",
+          "days_from_target": 9,
+          "cloud_cover": null,
+          "coverage": 0.818
+        },
+        {
+          "id": "NISAR_L2_PR_GCOV_036_122_D_058_2005_DHDH_A_20261125T160033_20261125T160109_P05036_N_F_J_001",
+          "utc": "25.11.2026 16:00:33 UTC",
+          "local": "25.11.2026 21:00 (UTC+05)",
+          "days_from_target": 9,
+          "cloud_cover": null,
+          "coverage": 0.116
+        },
+        {
+          "id": "NISAR_L2_PR_GCOV_036_093_D_059_2005_DHDH_A_20261123T154429_20261123T154505_P05036_N_F_J_001",
+          "utc": "23.11.2026 15:44:29 UTC",
+          "local": "23.11.2026 20:44 (UTC+05)",
+          "days_from_target": 11,
+          "cloud_cover": null,
+          "coverage": 0.891
+        }
+      ]
+    }
+  }
+}
