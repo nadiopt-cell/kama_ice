@@ -247,6 +247,7 @@ def process_sentinel2(cfg: dict, grid: dict, inventory: dict, water: np.ndarray 
     mosaic_b11 = np.zeros((height, width), dtype="uint16")
     tci_mosaic = np.zeros((3, height, width), dtype="uint8")
     filled = np.zeros((height, width), dtype=bool)
+    cloud_ok = np.zeros((height, width), dtype=bool)
     tci_filled = np.zeros((height, width), dtype=bool)
     for item in items:
         with rasterio.open(kc.ROOT / item["files"]["20m"]) as src20:
@@ -257,7 +258,8 @@ def process_sentinel2(cfg: dict, grid: dict, inventory: dict, water: np.ndarray 
             bands = src10.read()
             tf10 = src10.transform
         invalid = align_20m_to_10m(np.isin(scl_20, SCL_INVALID), tf20, tf10, bands.shape[1:]).astype(bool)
-        valid = (~invalid) & (bands[2] > 0) & (bands[3] > 0)
+        # мозаика без маски облаков (облака остаются видимыми), но запоминаем чистые пиксели
+        valid = bands.max(axis=0) > 0
         overlap = overlap_slices(tf10, bands.shape[1:], transform, (height, width))
         if overlap is None:
             logger.info("Sentinel-2: снимок %s не пересекается с сеткой AOI", item["id"])
@@ -268,6 +270,7 @@ def process_sentinel2(cfg: dict, grid: dict, inventory: dict, water: np.ndarray 
         mosaic[:, dst_rows, dst_cols][:, sub_valid] = sub_bands[:, sub_valid]
         mosaic_b11[dst_rows, dst_cols][sub_valid] = align_20m_to_10m(b11_20, tf20, tf10, bands.shape[1:])[src_rows, src_cols][sub_valid]
         filled[dst_rows, dst_cols] |= sub_valid
+        cloud_ok[dst_rows, dst_cols][sub_valid] = (~invalid)[src_rows, src_cols][sub_valid]
         tci_file = item.get("files", {}).get("tci")
         if tci_file and (kc.ROOT / tci_file).exists():
             with rasterio.open(kc.ROOT / tci_file) as src_tci:
@@ -297,8 +300,11 @@ def process_sentinel2(cfg: dict, grid: dict, inventory: dict, water: np.ndarray 
     with np.errstate(divide="ignore", invalid="ignore"):
         ndsi = (green - swir) / (green + swir)
     ndsi[~np.isfinite(ndsi)] = np.nan
-    # NDSI нужен для Fusion; отдельным слоем оптики не выводится - в оптике остаётся только TCI
+    # NDSI: полный (без маски облаков, для карты) и «чистый» (без облаков, для Fusion)
     write_float(kc.LAYER_DIR / "s2_ndsi.tif", ndsi, grid)
+    ndsi_clean = ndsi.copy()
+    ndsi_clean[~cloud_ok] = np.nan
+    write_float(kc.LAYER_DIR / "s2_ndsi_clean.tif", ndsi_clean, grid)
 
     label = date_label(items)
     if tci_filled.any():
@@ -310,7 +316,12 @@ def process_sentinel2(cfg: dict, grid: dict, inventory: dict, water: np.ndarray 
                                   opacity=1.0, land_alpha=1.0))
         save_preview(kc.ROOT / "output" / "preview_s2_tci.png", tci_mosaic, grid,
                      f"Sentinel-2 TCI — {label}", contour=water)
-        logger.info("Sentinel-2: слой TCI построен (%s)", label)
+        layers.append(layer_entry(
+            "s2_ndsi", f"NDSI — {label}", "Sentinel-2", "index", kc.LAYER_DIR / "s2_ndsi.tif",
+            "NDSI = (B03 - B11) / (B03 + B11): снег и лёд светлые, открытая вода тёмно-синяя. "
+            "Облака не маскированы, суша видна.",
+            opacity=0.9, land_alpha=1.0, cmap="Blues_r", vmin=-0.3, vmax=1.0))
+        logger.info("Sentinel-2: слои TCI и NDSI построены (%s)", label)
     else:
         logger.warning("Sentinel-2: TCI-каналы не найдены, слой TCI не построен")
 
@@ -785,7 +796,7 @@ def build_fusion(grid: dict, water: np.ndarray | None, logger, layers: list) -> 
     s1_vh_path = kc.LAYER_DIR / f"s1_vh_db_{s1_sid}.tif" if s1_sid else None
     s1_label = dt.datetime.strptime(s1_sid, "%Y%m%d").strftime("%d.%m") if s1_sid else ""
     nisar_hh_path = kc.LAYER_DIR / "nisar_hh_db.tif"
-    ndsi_path = kc.LAYER_DIR / "s2_ndsi.tif"
+    ndsi_path = kc.LAYER_DIR / "s2_ndsi_clean.tif"
     if not ndsi_path.exists() or not ((s1_vv_path is not None and s1_vv_path.exists()) or nisar_hh_path.exists()):
         logger.warning("Fusion: не хватает данных (нужны Sentinel-2 и хотя бы один радарный сенсор)")
         return
