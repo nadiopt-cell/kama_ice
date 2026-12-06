@@ -1,6 +1,6 @@
 {
   "target_date": "2026-12-05",
-  "generated_utc": "2026-12-05T16:22:32+00:00",
+  "generated_utc": "2026-12-06T08:01:43+00:00",
   "grid": {
     "crs": "EPSG:32640",
     "width": 5928,
@@ -25,6 +25,19 @@
       "description": "Официальный True Color Image (канал visual ESA) без растяжения и гаммы.",
       "opacity": 1.0,
       "land_alpha": 1.0
+    },
+    {
+      "id": "s2_ndsi",
+      "title": "NDSI — 03.12",
+      "group": "Sentinel-2",
+      "kind": "index",
+      "file": "data/layers/s2_ndsi.tif",
+      "description": "NDSI = (B03 - B11) / (B03 + B11): снег и лёд светлые, открытая вода тёмно-синяя. Облака не маскированы, суша видна.",
+      "opacity": 0.9,
+      "land_alpha": 1.0,
+      "cmap": "Blues_r",
+      "vmin": -0.3,
+      "vmax": 1.0
     },
     {
       "id": "s1_vv_db_20261205",
