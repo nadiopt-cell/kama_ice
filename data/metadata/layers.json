@@ -1,6 +1,6 @@
 {
   "target_date": "2026-12-05",
-  "generated_utc": "2026-12-09T05:54:27+00:00",
+  "generated_utc": "2026-12-09T07:38:18+00:00",
   "grid": {
     "crs": "EPSG:32640",
     "width": 5928,
@@ -45,9 +45,10 @@
       "group": "Landsat",
       "kind": "rgb",
       "file": "data/layers/landsat_tci_20261028.tif",
-      "description": "True Color по поверхностному отражению Landsat 8/9 L2 (30 м): растяжение 0–0.35, гамма 0.7.",
+      "description": "True Color по поверхностному отражению Landsat 8/9 L2 (30 м): процентильное растяжение 1–99 % по каналу, гамма 0.7.",
       "opacity": 1.0,
-      "land_alpha": 1.0
+      "land_alpha": 1.0,
+      "zoom_max": 12
     },
     {
       "id": "landsat_ndsi_20261028",
@@ -60,7 +61,8 @@
       "land_alpha": 1.0,
       "cmap": "Blues_r",
       "vmin": -0.3,
-      "vmax": 1.0
+      "vmax": 1.0,
+      "zoom_max": 12
     },
     {
       "id": "landsat_tci_20261027",
@@ -68,9 +70,10 @@
       "group": "Landsat",
       "kind": "rgb",
       "file": "data/layers/landsat_tci_20261027.tif",
-      "description": "True Color по поверхностному отражению Landsat 8/9 L2 (30 м): растяжение 0–0.35, гамма 0.7.",
+      "description": "True Color по поверхностному отражению Landsat 8/9 L2 (30 м): процентильное растяжение 1–99 % по каналу, гамма 0.7.",
       "opacity": 1.0,
-      "land_alpha": 1.0
+      "land_alpha": 1.0,
+      "zoom_max": 12
     },
     {
       "id": "landsat_ndsi_20261027",
@@ -83,7 +86,8 @@
       "land_alpha": 1.0,
       "cmap": "Blues_r",
       "vmin": -0.3,
-      "vmax": 1.0
+      "vmax": 1.0,
+      "zoom_max": 12
     },
     {
       "id": "landsat_tci_20261026",
@@ -91,9 +95,10 @@
       "group": "Landsat",
       "kind": "rgb",
       "file": "data/layers/landsat_tci_20261026.tif",
-      "description": "True Color по поверхностному отражению Landsat 8/9 L2 (30 м): растяжение 0–0.35, гамма 0.7.",
+      "description": "True Color по поверхностному отражению Landsat 8/9 L2 (30 м): процентильное растяжение 1–99 % по каналу, гамма 0.7.",
       "opacity": 1.0,
-      "land_alpha": 1.0
+      "land_alpha": 1.0,
+      "zoom_max": 12
     },
     {
       "id": "landsat_ndsi_20261026",
@@ -106,7 +111,8 @@
       "land_alpha": 1.0,
       "cmap": "Blues_r",
       "vmin": -0.3,
-      "vmax": 1.0
+      "vmax": 1.0,
+      "zoom_max": 12
     },
     {
       "id": "s1_vv_db_20261205",

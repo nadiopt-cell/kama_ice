@@ -3,7 +3,8 @@
 Что делает:
 1. Готовит RGBA-версии слоёв (data/layers/_rgba/<id>.tif, EPSG:32640): цвет + альфа-канал,
    где акватория непрозрачна, а суша скрыта или полупрозрачна (параметр land_alpha в реестре слоёв).
-2. Нарезает PNG-тайлы Web Mercator (EPSG:3857) в data/tiles/<id>/<z>/<x>/<y>.png.
+2. Нарезает тайлы Web Mercator (EPSG:3857) в data/tiles/<id>/<z>/<x>/<y>.webp: WebP легче PNG
+   в 5-10 раз при том же виде (для слоёв с tile_format: png остаётся PNG).
 3. Собирает HTML на folium/Leaflet: подложки OpenStreetMap, Esri World Imagery, CartoDB DarkMatter;
    слои, сгруппированные по сенсорам (Sentinel-2, Sentinel-1, NISAR, Fusion, Опасные зоны);
    шторка сравнения (Split-Map); слайдер прозрачности; панель метаданных съёмки (UTC и время Перми);
@@ -115,10 +116,18 @@ def render_rgba(layer: dict, water: np.ndarray | None, logger) -> Path:
     return out_path
 
 
+def tile_extension(layer: dict) -> str:
+    """Расширение тайлов слоя: WebP по умолчанию, PNG при tile_format: png."""
+    return ".png" if layer.get("tile_format") == "png" else ".webp"
+
+
 def generate_tiles(layer: dict, bbox: tuple, zoom_min: int, zoom_max: int, logger) -> int:
-    """Нарезает PNG-тайлы слоя (Web Mercator) в data/tiles/<id>/; возвращает число тайлов."""
+    """Нарезает тайлы слоя (Web Mercator) в data/tiles/<id>/; возвращает число тайлов."""
     out_dir = kc.TILE_DIR / layer["id"]
     out_dir.mkdir(parents=True, exist_ok=True)
+    zoom_max = int(layer.get("zoom_max") or zoom_max)
+    extension = tile_extension(layer)
+    quality = int(layer.get("tile_quality") or (88 if layer.get("kind") == "rgb" else 92))
     left, bottom, right, top = bbox
     count = 0
     with rasterio.open(kc.LAYER_DIR / "_rgba" / f"{layer['id']}.tif") as src:
@@ -135,7 +144,10 @@ def generate_tiles(layer: dict, bbox: tuple, zoom_min: int, zoom_max: int, logge
                     tile_dir = out_dir / str(zoom) / str(x)
                     tile_dir.mkdir(parents=True, exist_ok=True)
                     image = Image.fromarray(np.moveaxis(data, 0, -1), mode="RGBA")
-                    image.save(tile_dir / f"{y}.png", format="PNG", compress_level=6)
+                    if extension == ".webp":
+                        image.save(tile_dir / f"{y}{extension}", format="WEBP", quality=quality, method=6)
+                    else:
+                        image.save(tile_dir / f"{y}{extension}", format="PNG", compress_level=6)
                     count += 1
     logger.info("Тайлы: %s -> %d (zoom %d-%d)", layer["id"], count, zoom_min, zoom_max)
     return count
@@ -379,10 +391,11 @@ def build_html(cfg: dict, registry: dict, inventory: dict, grid: dict, zoom_max:
     for layer in layers:
         if not (kc.TILE_DIR / layer["id"]).exists():
             continue
-        url = f"data/tiles/{layer['id']}/{{z}}/{{x}}/{{y}}.png"
+        url = f"data/tiles/{layer['id']}/{{z}}/{{x}}/{{y}}{tile_extension(layer)}"
         tile_layer = folium.TileLayer(
-            tiles=url, attr="Sentinel-2/Sentinel-1/NISAR; панель метаданных", name=layer["title"],
-            overlay=True, show=(layer is layers[0]), max_native_zoom=zoom_max, max_zoom=18,
+            tiles=url, attr="Sentinel-2/Landsat/Sentinel-1/NISAR; панель метаданных", name=layer["title"],
+            overlay=True, show=(layer is layers[0]),
+            max_native_zoom=int(layer.get("zoom_max") or zoom_max), max_zoom=18,
             min_zoom=ZOOM_MIN - 1, opacity=layer.get("opacity", 1.0),
             bounds=[[miny, minx], [maxy, maxx]])
         tile_layer.add_to(m)

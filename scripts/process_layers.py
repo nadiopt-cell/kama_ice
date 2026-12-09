@@ -406,13 +406,14 @@ def process_landsat(cfg: dict, grid: dict, inventory: dict, water: np.ndarray | 
         layers.append(layer_entry(
             f"landsat_tci_{sid}", f"TCI (Landsat) — {label}", "Landsat", "rgb",
             kc.LAYER_DIR / f"landsat_tci_{sid}.tif",
-            "True Color по поверхностному отражению Landsat 8/9 L2 (30 м): растяжение 0–0.35, гамма 0.7.",
-            opacity=1.0, land_alpha=1.0))
+            "True Color по поверхностному отражению Landsat 8/9 L2 (30 м): процентильное растяжение "
+            "1–99 % по каналу, гамма 0.7.",
+            opacity=1.0, land_alpha=1.0, zoom_max=12))
         layers.append(layer_entry(
             f"landsat_ndsi_{sid}", f"NDSI (Landsat) — {label}", "Landsat", "index",
             kc.LAYER_DIR / f"landsat_ndsi_{sid}.tif",
             "NDSI = (B03 - B06) / (B03 + B06): снег и лёд светлые, открытая вода тёмно-синяя.",
-            opacity=0.9, land_alpha=1.0, cmap="Blues_r", vmin=-0.3, vmax=1.0))
+            opacity=0.9, land_alpha=1.0, cmap="Blues_r", vmin=-0.3, vmax=1.0, zoom_max=12))
         save_preview(kc.ROOT / "output" / f"preview_landsat_tci_{sid}.png", rgb, grid,
                      f"Landsat TCI — {label}", contour=water)
         logger.info("Landsat: слои за %s построены", label)
