@@ -1,8 +1,9 @@
 {
   "target_date": "2026-12-05",
-  "generated_utc": "2026-12-05T16:12:28+00:00",
+  "generated_utc": "2026-12-09T05:41:57+00:00",
   "warnings": [
-    "NISAR: за окно +- 6 дн. сцены на AOI нет, поиск расширен до +- 12 дн. — дата снимка отличается от целевой."
+    "NISAR: за окно +- 6 дн. сцены на AOI нет, поиск расширен до +- 12 дн. — дата снимка отличается от целевой.",
+    "Landsat: за окно +- 7 дн. сцен нет, окно расширено до +- 45 дн. (у Collection 2 L2 задержка публикации 3-4 недели)."
   ],
   "nisar": {
     "window_days": 12,
@@ -174,6 +175,84 @@
       "Полуденная",
       "Чукаевское озеро",
       "Чусовая"
+    ]
+  },
+  "landsat": {
+    "source": "https://planetarycomputer.microsoft.com/api/stac/v1",
+    "window_days": 45,
+    "fallback_used": true,
+    "n_found": 10,
+    "items": [
+      {
+        "id": "LC09_L2SP_166020_20261028_02_T1",
+        "tile": "166/020",
+        "cloud_cover": 2.36,
+        "platform": "landsat-9",
+        "coverage": 0.327,
+        "datetime_utc": "2026-10-28T07:14:33.490485+00:00",
+        "datetime_utc_str": "28.10.2026 07:14:33 UTC",
+        "datetime_local_str": "28.10.2026 12:14 (UTC+05)",
+        "days_from_target": -38,
+        "files": {
+          "sr": "data\\raw\\landsat\\LC09_L2SP_166020_20261028_02_T1_sr.tif"
+        }
+      },
+      {
+        "id": "LC09_L2SP_166019_20261028_02_T1",
+        "tile": "166/019",
+        "cloud_cover": 37.22,
+        "platform": "landsat-9",
+        "coverage": 0.468,
+        "datetime_utc": "2026-10-28T07:14:09.607941+00:00",
+        "datetime_utc_str": "28.10.2026 07:14:09 UTC",
+        "datetime_local_str": "28.10.2026 12:14 (UTC+05)",
+        "days_from_target": -38,
+        "files": {
+          "sr": "data\\raw\\landsat\\LC09_L2SP_166019_20261028_02_T1_sr.tif"
+        }
+      },
+      {
+        "id": "LC08_L2SP_167019_20261027_02_T1",
+        "tile": "167/019",
+        "cloud_cover": 0.28,
+        "platform": "landsat-8",
+        "coverage": 1.0,
+        "datetime_utc": "2026-10-27T07:20:21.138538+00:00",
+        "datetime_utc_str": "27.10.2026 07:20:21 UTC",
+        "datetime_local_str": "27.10.2026 12:20 (UTC+05)",
+        "days_from_target": -39,
+        "files": {
+          "sr": "data\\raw\\landsat\\LC08_L2SP_167019_20261027_02_T1_sr.tif"
+        }
+      },
+      {
+        "id": "LC08_L2SP_167020_20261027_02_T1",
+        "tile": "167/020",
+        "cloud_cover": 1.13,
+        "platform": "landsat-8",
+        "coverage": 0.206,
+        "datetime_utc": "2026-10-27T07:20:45.016871+00:00",
+        "datetime_utc_str": "27.10.2026 07:20:45 UTC",
+        "datetime_local_str": "27.10.2026 12:20 (UTC+05)",
+        "days_from_target": -39,
+        "files": {
+          "sr": "data\\raw\\landsat\\LC08_L2SP_167020_20261027_02_T1_sr.tif"
+        }
+      },
+      {
+        "id": "LC09_L2SP_168019_20261026_02_T1",
+        "tile": "168/019",
+        "cloud_cover": 0.1,
+        "platform": "landsat-9",
+        "coverage": 0.758,
+        "datetime_utc": "2026-10-26T07:26:32.244336+00:00",
+        "datetime_utc_str": "26.10.2026 07:26:32 UTC",
+        "datetime_local_str": "26.10.2026 12:26 (UTC+05)",
+        "days_from_target": -40,
+        "files": {
+          "sr": "data\\raw\\landsat\\LC09_L2SP_168019_20261026_02_T1_sr.tif"
+        }
+      }
     ]
   }
 }

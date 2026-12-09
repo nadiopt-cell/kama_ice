@@ -1,6 +1,6 @@
 {
   "target_date": "2026-12-05",
-  "generated_utc": "2026-12-06T08:01:43+00:00",
+  "generated_utc": "2026-12-09T05:54:27+00:00",
   "grid": {
     "crs": "EPSG:32640",
     "width": 5928,
@@ -33,6 +33,75 @@
       "kind": "index",
       "file": "data/layers/s2_ndsi.tif",
       "description": "NDSI = (B03 - B11) / (B03 + B11): снег и лёд светлые, открытая вода тёмно-синяя. Облака не маскированы, суша видна.",
+      "opacity": 0.9,
+      "land_alpha": 1.0,
+      "cmap": "Blues_r",
+      "vmin": -0.3,
+      "vmax": 1.0
+    },
+    {
+      "id": "landsat_tci_20261028",
+      "title": "TCI (Landsat) — 28.10",
+      "group": "Landsat",
+      "kind": "rgb",
+      "file": "data/layers/landsat_tci_20261028.tif",
+      "description": "True Color по поверхностному отражению Landsat 8/9 L2 (30 м): растяжение 0–0.35, гамма 0.7.",
+      "opacity": 1.0,
+      "land_alpha": 1.0
+    },
+    {
+      "id": "landsat_ndsi_20261028",
+      "title": "NDSI (Landsat) — 28.10",
+      "group": "Landsat",
+      "kind": "index",
+      "file": "data/layers/landsat_ndsi_20261028.tif",
+      "description": "NDSI = (B03 - B06) / (B03 + B06): снег и лёд светлые, открытая вода тёмно-синяя.",
+      "opacity": 0.9,
+      "land_alpha": 1.0,
+      "cmap": "Blues_r",
+      "vmin": -0.3,
+      "vmax": 1.0
+    },
+    {
+      "id": "landsat_tci_20261027",
+      "title": "TCI (Landsat) — 27.10",
+      "group": "Landsat",
+      "kind": "rgb",
+      "file": "data/layers/landsat_tci_20261027.tif",
+      "description": "True Color по поверхностному отражению Landsat 8/9 L2 (30 м): растяжение 0–0.35, гамма 0.7.",
+      "opacity": 1.0,
+      "land_alpha": 1.0
+    },
+    {
+      "id": "landsat_ndsi_20261027",
+      "title": "NDSI (Landsat) — 27.10",
+      "group": "Landsat",
+      "kind": "index",
+      "file": "data/layers/landsat_ndsi_20261027.tif",
+      "description": "NDSI = (B03 - B06) / (B03 + B06): снег и лёд светлые, открытая вода тёмно-синяя.",
+      "opacity": 0.9,
+      "land_alpha": 1.0,
+      "cmap": "Blues_r",
+      "vmin": -0.3,
+      "vmax": 1.0
+    },
+    {
+      "id": "landsat_tci_20261026",
+      "title": "TCI (Landsat) — 26.10",
+      "group": "Landsat",
+      "kind": "rgb",
+      "file": "data/layers/landsat_tci_20261026.tif",
+      "description": "True Color по поверхностному отражению Landsat 8/9 L2 (30 м): растяжение 0–0.35, гамма 0.7.",
+      "opacity": 1.0,
+      "land_alpha": 1.0
+    },
+    {
+      "id": "landsat_ndsi_20261026",
+      "title": "NDSI (Landsat) — 26.10",
+      "group": "Landsat",
+      "kind": "index",
+      "file": "data/layers/landsat_ndsi_20261026.tif",
+      "description": "NDSI = (B03 - B06) / (B03 + B06): снег и лёд светлые, открытая вода тёмно-синяя.",
       "opacity": 0.9,
       "land_alpha": 1.0,
       "cmap": "Blues_r",
@@ -194,6 +263,51 @@
           "days_from_target": -1,
           "cloud_cover": 1.22,
           "coverage": null
+        }
+      ]
+    },
+    "landsat": {
+      "available": true,
+      "items": [
+        {
+          "id": "LC09_L2SP_166020_20261028_02_T1",
+          "utc": "28.10.2026 07:14:33 UTC",
+          "local": "28.10.2026 12:14 (UTC+05)",
+          "days_from_target": -38,
+          "cloud_cover": 2.36,
+          "coverage": 0.327
+        },
+        {
+          "id": "LC09_L2SP_166019_20261028_02_T1",
+          "utc": "28.10.2026 07:14:09 UTC",
+          "local": "28.10.2026 12:14 (UTC+05)",
+          "days_from_target": -38,
+          "cloud_cover": 37.22,
+          "coverage": 0.468
+        },
+        {
+          "id": "LC08_L2SP_167019_20261027_02_T1",
+          "utc": "27.10.2026 07:20:21 UTC",
+          "local": "27.10.2026 12:20 (UTC+05)",
+          "days_from_target": -39,
+          "cloud_cover": 0.28,
+          "coverage": 1.0
+        },
+        {
+          "id": "LC08_L2SP_167020_20261027_02_T1",
+          "utc": "27.10.2026 07:20:45 UTC",
+          "local": "27.10.2026 12:20 (UTC+05)",
+          "days_from_target": -39,
+          "cloud_cover": 1.13,
+          "coverage": 0.206
+        },
+        {
+          "id": "LC09_L2SP_168019_20261026_02_T1",
+          "utc": "26.10.2026 07:26:32 UTC",
+          "local": "26.10.2026 12:26 (UTC+05)",
+          "days_from_target": -40,
+          "cloud_cover": 0.1,
+          "coverage": 0.758
         }
       ]
     },

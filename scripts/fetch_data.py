@@ -282,6 +282,138 @@ def fetch_sentinel2(cfg: dict, target: dt.date, logger, inventory: dict, downloa
         "n_found": len(items), "items": public,
     }
 
+# ------------------------------------------------------------------ Landsat
+
+LANDSAT_ASSETS = (("BLUE", "blue"), ("GREEN", "green"), ("RED", "red"), ("SWIR1", "swir16"))
+
+
+def download_landsat_item(rec: dict, bbox, out_dir: Path, logger) -> dict:
+    """Вырезает каналы Landsat L2 (blue, green, red, swir16) по AOI в один 4-канальный GeoTIFF."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"{rec['id']}_sr.tif"
+    files = {"sr": str(path.relative_to(kc.ROOT)).replace("\\\\", "/")}
+    if path.exists() and path.stat().st_size > 10_000:
+        logger.info("Landsat: %s уже скачан", rec["id"])
+        return files
+    item = rec["item"]
+    stacks: list = []
+    profile = None
+    for name, asset_key in LANDSAT_ASSETS:
+        asset = item.assets.get(asset_key)
+        if asset is None:
+            raise RuntimeError(f"У сцены {item.id} нет канала {asset_key}")
+        with rasterio.Env(**COG_ENV):
+            with _open_cog(getattr(asset, "href", None) or asset.get("href")) as src:
+                data, src_profile = _read_aoi_window(src, bbox)
+        if profile is None:
+            profile = src_profile
+        elif data.shape != stacks[0].shape:
+            raise RuntimeError(f"У сцены {item.id} каналы разного размера: {asset_key}")
+        stacks.append(data.astype("uint16"))
+        logger.info("Landsat: %s канал %s — %dx%d пикселей", item.id, name, data.shape[1], data.shape[0])
+    profile.update(count=len(stacks), dtype="uint16", compress="deflate", predictor=2,
+                   tiled=True, blockxsize=512, blockysize=512, nodata=0, BIGTIFF="IF_SAFER")
+    with rasterio.open(path, "w", **profile) as dst:
+        for index, (name, _) in enumerate(LANDSAT_ASSETS, start=1):
+            dst.write(stacks[index - 1], index)
+            dst.set_band_description(index, name)
+    return files
+
+
+def fetch_landsat(cfg: dict, target: dt.date, logger, inventory: dict, download: bool) -> None:
+    """Поиск снимков Landsat 8/9 L2 по STAC и (если download) вырезание каналов по AOI."""
+    import shapely.geometry
+
+    lcfg = cfg["search"]["landsat"]
+    inventory["warnings"] = [w for w in inventory.get("warnings", []) if not w.startswith("Landsat")]
+    bbox = kc.aoi_bbox(cfg)
+    aoi = shapely.geometry.box(*bbox)
+    windows = [(int(lcfg["window_days"]), False)]
+    if lcfg.get("fallback_window_days"):
+        windows.append((int(lcfg["fallback_window_days"]), True))
+
+    items, used_window, fallback = [], None, False
+    for window, is_fallback in windows:
+        date_from, date_to = _window_bounds(target, window)
+        from pystac_client import Client
+
+        client = Client.open(lcfg["stac_url"], timeout=120, modifier=_pc_modifier(lcfg["stac_url"]))
+        search = client.search(collections=[lcfg["collection"]], bbox=list(bbox),
+                               datetime=f"{date_from}T00:00:00Z/{date_to}T23:59:59Z", max_items=500)
+        items = list(search.items())
+        logger.info("Landsat: сцен в окне +- %d дн.: %d", window, len(items))
+        if items:
+            used_window, fallback = window, is_fallback
+            break
+    if not items:
+        raise RuntimeError("Landsat: за окно поиска сцен нет")
+
+    max_cloud = float(lcfg["max_cloud_cover"])
+    clean = []
+    for item in items:
+        props = item.properties or {}
+        try:
+            geometry = shapely.geometry.shape(item.geometry)
+            coverage = float(geometry.intersection(aoi).area / aoi.area) if geometry.is_valid else 0.0
+        except Exception:  # noqa: BLE001
+            coverage = 0.0
+        moment = kc.parse_utc(item.datetime or props["datetime"])
+        clean.append({
+            "item": item, "id": item.id, "tile": f"{props.get('landsat:wrs_path') or ''}/"
+                                                 f"{props.get('landsat:wrs_row') or ''}",
+            "datetime": moment, "cloud": float(props.get("eo:cloud_cover", 100.0)),
+            "platform": props.get("platform"), "coverage": coverage,
+        })
+
+    usable = [r for r in clean if r["cloud"] <= max_cloud and r["coverage"] >= 0.02]
+    if not usable:
+        best = min(clean, key=lambda r: r["cloud"])
+        message = (f"Landsat: сцен с облачностью < {max_cloud:g} % нет, "
+                   f"самая чистая — {best['cloud']:.0f} % от {best['datetime']:%d.%m.%Y}.")
+        logger.warning(message)
+        kc.add_warning(inventory, message)
+        usable = [best]
+
+    by_date: dict = {}
+    for rec in usable:
+        by_date.setdefault(rec["datetime"].date(), []).append(rec)
+    keep = lcfg.get("dates_to_keep")
+    ordered_days = sorted(by_date, key=lambda day: abs((day - target).days))
+    if keep:
+        ordered_days = ordered_days[: int(keep)]
+    selected: list[dict] = []
+    for day in ordered_days:
+        scenes = sorted(by_date[day], key=lambda r: (r["cloud"], -r["coverage"]))
+        chosen = scenes[: int(lcfg.get("max_items_per_date", 3))]
+        if chosen[0]["coverage"] < 0.5 and len(scenes) > 1:
+            logger.info("Landsat: %s — AOI покрыт несколькими сценами, берём %d", day, len(chosen))
+        selected.extend(chosen)
+
+    if fallback:
+        message = (f"Landsat: за окно +- {windows[0][0]} дн. сцен нет, окно расширено до "
+                   f"+- {used_window} дн. (у Collection 2 L2 задержка публикации 3-4 недели).")
+        logger.warning(message)
+        kc.add_warning(inventory, message)
+
+    public = []
+    for rec in selected:
+        entry = {
+            "id": rec["id"], "tile": rec["tile"], "cloud_cover": round(rec["cloud"], 2),
+            "platform": rec["platform"], "coverage": round(rec["coverage"], 3),
+            "datetime_utc": rec["datetime"].isoformat(), "datetime_utc_str": kc.fmt_utc(rec["datetime"]),
+            "datetime_local_str": kc.fmt_local(rec["datetime"]),
+            "days_from_target": (rec["datetime"].date() - target).days,
+        }
+        if download:
+            entry["files"] = download_landsat_item(rec, bbox, kc.RAW_DIR / "landsat", logger)
+        public.append(entry)
+        logger.info("Landsat: выбран %s (%s, облачность %.1f %%)", rec["id"], entry["datetime_utc_str"], rec["cloud"])
+
+    inventory["landsat"] = {
+        "source": lcfg["stac_url"], "window_days": used_window, "fallback_used": fallback,
+        "n_found": len(items), "items": public,
+    }
+
 
 # ------------------------------------------------------------------ ASF (S1, NISAR)
 
@@ -652,7 +784,7 @@ def fetch_water_mask(cfg: dict, logger, inventory: dict) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Поиск и скачивание данных S2, S1, NISAR и маски воды.")
-    parser.add_argument("--only", default="s2,s1,nisar,water", help="источники через запятую: s2,s1,nisar,water")
+    parser.add_argument("--only", default="s2,s1,nisar,landsat,water", help="источники через запятую: s2,s1,nisar,landsat,water")
     parser.add_argument("--skip-download", action="store_true", help="только поиск, без загрузки файлов")
     parser.add_argument("--config", default=None, help="путь к config.yaml (по умолчанию — в корне проекта)")
     args = parser.parse_args()
@@ -677,6 +809,13 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001 - источник необязателен для остальных слоёв
             logger.exception("Sentinel-2: источник недоступен")
             errors["sentinel2"] = str(exc)
+
+    if "landsat" in only:
+        try:
+            fetch_landsat(cfg, target, logger, inventory, download=not args.skip_download)
+        except Exception as exc:  # noqa: BLE001 - источник необязателен для остальных слоёв
+            logger.exception("Landsat: источник недоступен")
+            errors["landsat"] = str(exc)
 
     session = None
     if {"s1", "nisar"} & only:
@@ -715,7 +854,7 @@ def main() -> int:
     kc.save_inventory(inventory)
 
     logger.info("Итог: инвентарий -> %s", kc.INVENTORY_FILE.relative_to(kc.ROOT))
-    for key in ("sentinel2", "sentinel1", "nisar", "water_mask"):
+    for key in ("sentinel2", "sentinel1", "nisar", "landsat", "water_mask"):
         if key in inventory:
             count = len(inventory[key].get("items", [])) if "items" in inventory[key] else inventory[key].get("n_polygons")
             logger.info("  %s: %s объектов", key, count)

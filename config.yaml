@@ -44,6 +44,23 @@ search:
     product_type: GRD_HD
     # Сколько дат Sentinel-1 держать на карте одновременно (для сравнения динамики)
     dates_to_keep: 2
+  landsat:
+    stac_url: https://planetarycomputer.microsoft.com/api/stac/v1
+    collection: landsat-c2-l2
+    window_days: 7
+    # У Collection 2 Level-2 задержка публикации 3-4 недели, поэтому запасное окно большое
+    fallback_window_days: 45
+    max_cloud_cover: 40
+    max_items_per_date: 3     # сцены одной даты с разных трасс для мозаики
+    # null — все даты в окне поиска
+    dates_to_keep: null
+    # Калибровка поверхностного отражения Landsat Collection 2
+    reflectance_scale: 0.0000275
+    reflectance_offset: -0.2
+    # Растяжение True Color: null - процентильное 1-99 % по каждому каналу даты
+    # (осенние сцены Landsat слишком тёмные для фиксированного диапазона), либо [lo, hi] в отражениях
+    true_color_stretch: null
+    true_color_gamma: 0.7
   nisar:
     window_days: 6            # TARGET_DATE ± N дней (12-дневный цикл повторения орбиты)
     fallback_window_days: 12  # автоматическое расширение поиска (с предупреждением)

@@ -325,6 +325,99 @@ def process_sentinel2(cfg: dict, grid: dict, inventory: dict, water: np.ndarray 
     else:
         logger.warning("Sentinel-2: TCI-каналы не найдены, слой TCI не построен")
 
+# ---------------------------------------------------------------- Landsat
+
+LANDSAT_BANDS = ("BLUE", "GREEN", "RED", "SWIR1")
+
+
+def _landsat_band_on_grid(path: Path, band: int, grid: dict) -> np.ndarray:
+    """Переносит канал Landsat L2 (30 м) на единую сетку AOI, 0 — нет данных."""
+    from rasterio.warp import Resampling, reproject
+
+    destination = np.zeros((grid["height"], grid["width"]), dtype="uint16")
+    with rasterio.open(path) as src:
+        reproject(source=src.read(band), destination=destination,
+                  src_transform=src.transform, src_crs=src.crs,
+                  dst_transform=grid["transform"], dst_crs=grid["crs"],
+                  resampling=Resampling.bilinear, src_nodata=0, dst_nodata=0)
+    return destination
+
+
+def process_landsat(cfg: dict, grid: dict, inventory: dict, water: np.ndarray | None, logger, layers: list) -> None:
+    """Мозаика Landsat 8/9 L2 по датам: True Color и NDSI (B03 и B06)."""
+    items = [it for it in inventory.get("landsat", {}).get("items", []) if it.get("files")]
+    if not items:
+        raise RuntimeError("Нет скачанных сцен Landsat (запустите fetch_data.py)")
+    lcfg = cfg["search"]["landsat"]
+    scale = float(lcfg["reflectance_scale"])
+    offset = float(lcfg["reflectance_offset"])
+    stretch = lcfg.get("true_color_stretch")
+    lo, hi = (float(value) for value in stretch) if stretch else (None, None)
+    gamma = float(lcfg.get("true_color_gamma", 1.0))
+    target = kc.resolve_target_date(cfg)
+
+    items.sort(key=lambda it: (abs(it.get("days_from_target") or 0), it.get("cloud_cover") or 0))
+    by_date: dict = {}
+    for item in items:
+        by_date.setdefault(str(item["datetime_utc"])[:10], []).append(item)
+    days = sorted(by_date, key=lambda day: abs((dt.date.fromisoformat(day) - target).days))
+    keep = lcfg.get("dates_to_keep")
+    if keep:
+        days = days[: int(keep)]
+
+    height, width = grid["height"], grid["width"]
+    for day in days:
+        scenes = by_date[day]
+        mosaic = np.zeros((4, height, width), dtype="uint16")
+        for item in scenes:
+            path = kc.ROOT / item["files"]["sr"]
+            for index in range(len(LANDSAT_BANDS)):
+                band = _landsat_band_on_grid(path, index + 1, grid)
+                take = (band > 0) & (mosaic[index] == 0)
+                mosaic[index][take] = band[take]
+            logger.info("Landsat: сцена %s (%s) добавлена в мозаику", item["id"], item.get("datetime_utc_str"))
+        valid = mosaic.max(axis=0) > 0
+        if not valid.any():
+            logger.warning("Landsat: мозаика за %s пуста", day)
+            continue
+
+        reflectance = np.clip(mosaic.astype("float32") * scale + offset, 0.0, 1.0)
+        reflectance[:, ~valid] = np.nan
+        blue, green, red, swir = (reflectance[index] for index in range(4))
+        rgb = np.zeros((3, height, width), dtype="uint8")
+        for index, channel in enumerate((red, green, blue)):
+            if lo is None:
+                ch_lo, ch_hi = (float(value) for value in np.nanpercentile(channel[valid], [1, 99]))
+                if ch_hi - ch_lo < 1e-3:
+                    ch_lo, ch_hi = 0.0, 0.2
+            else:
+                ch_lo, ch_hi = lo, hi
+            scaled = np.clip((channel - ch_lo) / max(ch_hi - ch_lo, 1e-6), 0.0, 1.0) ** gamma
+            rgb[index] = np.round(np.nan_to_num(scaled, nan=0.0) * 255.0).astype("uint8")
+            logger.info("Landsat: %s канал %d — растяжение %.3f..%.3f", day, index + 1, ch_lo, ch_hi)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            ndsi = (green - swir) / (green + swir)
+        ndsi[~np.isfinite(ndsi)] = np.nan
+
+        sid = day.replace("-", "")
+        label = date_label(scenes)
+        write_rgb(kc.LAYER_DIR / f"landsat_tci_{sid}.tif", rgb, grid, ["Red", "Green", "Blue"])
+        write_float(kc.LAYER_DIR / f"landsat_ndsi_{sid}.tif", ndsi, grid)
+        layers.append(layer_entry(
+            f"landsat_tci_{sid}", f"TCI (Landsat) — {label}", "Landsat", "rgb",
+            kc.LAYER_DIR / f"landsat_tci_{sid}.tif",
+            "True Color по поверхностному отражению Landsat 8/9 L2 (30 м): растяжение 0–0.35, гамма 0.7.",
+            opacity=1.0, land_alpha=1.0))
+        layers.append(layer_entry(
+            f"landsat_ndsi_{sid}", f"NDSI (Landsat) — {label}", "Landsat", "index",
+            kc.LAYER_DIR / f"landsat_ndsi_{sid}.tif",
+            "NDSI = (B03 - B06) / (B03 + B06): снег и лёд светлые, открытая вода тёмно-синяя.",
+            opacity=0.9, land_alpha=1.0, cmap="Blues_r", vmin=-0.3, vmax=1.0))
+        save_preview(kc.ROOT / "output" / f"preview_landsat_tci_{sid}.png", rgb, grid,
+                     f"Landsat TCI — {label}", contour=water)
+        logger.info("Landsat: слои за %s построены", label)
+
+
 # ---------------------------------------------------------------- Sentinel-1
 
 class S1Calibration:
@@ -688,6 +781,26 @@ def read_gcov_slab(dataset, rows: tuple, cols: tuple) -> np.ndarray:
     return np.ascontiguousarray(data)
 
 
+def nisar_noise_floor(h5, freq: str = "frequencyA") -> dict:
+    """Медианный шумовой эквивалент обратного рассеяния (NEB) по поляризациям, дБ.
+
+    Если измеренный сигнал выше NEB всего на 2-4 дБ, канал шумовой: яркость на снимке
+    отражает не поверхность, а шум приёмника (частый случай для кросс-поляризации).
+    """
+    base = f"science/LSAR/GCOV/metadata/calibrationInformation/{freq}/noiseEquivalentBackscatter"
+    if base not in h5:
+        return {}
+    result = {}
+    for pol in ("HH", "HV", "VV", "VH"):
+        if pol not in h5[base]:
+            continue
+        values = np.asarray(h5[f"{base}/{pol}"], dtype="float32")
+        values = values[np.isfinite(values) & (values > 0)]
+        if values.size:
+            result[pol] = float(10.0 * np.log10(np.median(values)))
+    return result
+
+
 def process_nisar(cfg: dict, grid: dict, inventory: dict, water: np.ndarray | None, logger, layers: list) -> None:
     """Чтение NISAR GCOV (HH/HV или VV/VH), перенос на единую сетку, слои HH (дБ), HV (дБ), Dual-Pol RGB."""
     import h5py
@@ -713,6 +826,13 @@ def process_nisar(cfg: dict, grid: dict, inventory: dict, water: np.ndarray | No
                 co_ds, cross_ds, pol_names = "VVVV", "HVHV", ["VV", "VH"]
             else:
                 raise RuntimeError(f"В {path.name} нет слоёв HHHH/VVVV: {datasets}")
+            noise = nisar_noise_floor(h5)
+            if noise:
+                logger.info("NISAR: шумовой порог (NEB) frequencyA: %s",
+                            ", ".join(f"{pol} {value:.1f} дБ" for pol, value in noise.items()))
+                if max(noise.values()) > -18.0:
+                    logger.warning("NISAR: высокий шумовой порог в frequencyA (%s) — слои могут быть "
+                                   "шумовыми, проверьте frequencyB", path.name)
             crs = nisar_epsg(group)
             x = np.asarray(group["xCoordinates"], dtype="float64")
             y = np.asarray(group["yCoordinates"], dtype="float64")
@@ -876,7 +996,7 @@ def save_overview(path: Path, panels: list, grid: dict, water: np.ndarray | None
 def main() -> int:
     parser = argparse.ArgumentParser(description="Построение слоёв карты ледостава из скачанных данных.")
     parser.add_argument("--config", default=None, help="путь к config.yaml (по умолчанию - в корне проекта)")
-    parser.add_argument("--only", default=None, help="обработать только сенсоры: s2,s1,nisar,fusion")
+    parser.add_argument("--only", default=None, help="обработать только сенсоры: s2,landsat,s1,nisar,fusion")
     args = parser.parse_args()
     cfg = kc.load_config(args.config)
     logger = kc.setup_logging("process_layers")
@@ -891,7 +1011,8 @@ def main() -> int:
 
     water = build_water_mask(cfg, grid, inventory, logger)
     stages = (
-        ("Sentinel-2", "s2", process_sentinel2), ("Sentinel-1", "s1", process_sentinel1), ("NISAR", "nisar", process_nisar),
+        ("Sentinel-2", "s2", process_sentinel2), ("Landsat", "landsat", process_landsat),
+        ("Sentinel-1", "s1", process_sentinel1), ("NISAR", "nisar", process_nisar),
     )
     for title, key, function in stages:
         if only is not None and key not in only:
@@ -926,11 +1047,11 @@ def main() -> int:
         new_groups = {layer["group"] for layer in layers}
         kept = [layer for layer in previous.get("layers", []) if layer["group"] not in new_groups]
         layers = layers + kept
-        order = {"Sentinel-2": 0, "Sentinel-1": 1, "NISAR": 2, "Fusion": 3}
+        order = {"Sentinel-2": 0, "Landsat": 1, "Sentinel-1": 2, "NISAR": 3, "Fusion": 4}
         layers.sort(key=lambda layer: order.get(layer["group"], 9))
 
     available = {group: any(layer["group"] == group for layer in layers)
-                 for group in ("Sentinel-2", "Sentinel-1", "NISAR", "Fusion")}
+                 for group in ("Sentinel-2", "Landsat", "Sentinel-1", "NISAR", "Fusion")}
     registry = {
         "target_date": inventory.get("target_date"),
         "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -940,6 +1061,7 @@ def main() -> int:
         "failures": failures,
         "sensors": {
             "sentinel2": {"available": available["Sentinel-2"], "items": sensor_dates(inventory, "sentinel2")},
+            "landsat": {"available": available["Landsat"], "items": sensor_dates(inventory, "landsat")},
             "sentinel1": {"available": available["Sentinel-1"], "items": sensor_dates(inventory, "sentinel1")},
             "nisar": {"available": available["NISAR"], "items": sensor_dates(inventory, "nisar")},
         },
