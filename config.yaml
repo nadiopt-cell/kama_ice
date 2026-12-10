@@ -65,6 +65,8 @@ search:
     window_days: 6            # TARGET_DATE ± N дней (12-дневный цикл повторения орбиты)
     fallback_window_days: 12  # автоматическое расширение поиска (с предупреждением)
     product_type: GCOV
+    # Сколько дат NISAR держать на карте одновременно (каждый пролёт - отдельные слои)
+    dates_to_keep: 2
   water_mask:
     min_area_km2: 0.5         # полигоны воды меньше этой площади не попадают в маску
     # Локальные выгрузки Geofabrik (shapefile, gis_osm_water_a_free_1.shp) — приоритетный источник.

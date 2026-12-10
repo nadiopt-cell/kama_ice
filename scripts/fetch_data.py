@@ -617,7 +617,19 @@ def fetch_nisar(cfg: dict, target: dt.date, logger, inventory: dict, session, do
         logger.warning(message)
         kc.add_warning(inventory, message)
 
-    chosen = _select_covering(found, kc.aoi_bbox(cfg), target)
+    # Группируем по датам: на карте каждый пролёт отдельным слоем (dates_to_keep)
+    by_date: dict = {}
+    for product in found:
+        props = product.properties or {}
+        moment = kc.parse_utc(props.get("startTime") or props.get("processingDate"))
+        by_date.setdefault(moment.date(), []).append(product)
+    keep = int(ncfg.get("dates_to_keep") or 2)
+    days = sorted(by_date, key=lambda day: abs((day - target).days))[:keep]
+    chosen: list[dict] = []
+    for day in sorted(days):
+        chosen.extend(_select_covering(by_date[day], kc.aoi_bbox(cfg), target))
+    logger.info("NISAR: дат в окне %d, выбрано %d (сцен %d)", len(by_date), len(days), len(chosen))
+
     if download:
         _download_products(chosen, kc.RAW_DIR / "nisar", session, logger)
     for rec in chosen:

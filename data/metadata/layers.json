@@ -1,6 +1,6 @@
 {
   "target_date": "2026-12-05",
-  "generated_utc": "2026-12-09T07:38:18+00:00",
+  "generated_utc": "2026-12-10T15:11:01+00:00",
   "grid": {
     "crs": "EPSG:32640",
     "width": 5928,
@@ -187,37 +187,73 @@
       "land_alpha": 0.0
     },
     {
-      "id": "nisar_hh_db",
-      "title": "HH, дБ — 23.11–25.11",
+      "id": "nisar_hh_db_20261130",
+      "title": "HH, дБ — 30.11",
       "group": "NISAR",
       "kind": "single",
-      "file": "data/layers/nisar_hh_db.tif",
+      "file": "data/layers/nisar_hh_db_20261130.tif",
       "description": "HH L-диапазон в дБ: «пробивает» сухой снег, выделяет крупные трещины и границы ледовых полей.",
       "opacity": 0.9,
       "land_alpha": 0.0,
       "cmap": "gray",
-      "vmin": -19.9,
-      "vmax": -0.9
+      "vmin": -16.1,
+      "vmax": -2.1
     },
     {
-      "id": "nisar_hv_db",
-      "title": "HV, дБ — 23.11–25.11",
+      "id": "nisar_hv_db_20261130",
+      "title": "HV, дБ — 30.11",
       "group": "NISAR",
       "kind": "single",
-      "file": "data/layers/nisar_hv_db.tif",
+      "file": "data/layers/nisar_hv_db_20261130.tif",
       "description": "HV L-диапазон в дБ (кросс-поляризация): объёмное рассеяние в снежном покрове и торосах.",
       "opacity": 0.9,
       "land_alpha": 0.0,
       "cmap": "gray",
-      "vmin": -22.5,
-      "vmax": 2.8
+      "vmin": -13.3,
+      "vmax": 0.6
     },
     {
-      "id": "nisar_dualpol_rgb",
-      "title": "Dual-Pol RGB — 23.11–25.11",
+      "id": "nisar_dualpol_rgb_20261130",
+      "title": "Dual-Pol RGB — 30.11",
       "group": "NISAR",
       "kind": "rgb",
-      "file": "data/layers/nisar_dualpol_rgb.tif",
+      "file": "data/layers/nisar_dualpol_rgb_20261130.tif",
+      "description": "R = HH, G = HV, B = HH - HV (дБ).",
+      "opacity": 1.0,
+      "land_alpha": 0.0
+    },
+    {
+      "id": "nisar_hh_db_20261207",
+      "title": "HH, дБ — 07.12",
+      "group": "NISAR",
+      "kind": "single",
+      "file": "data/layers/nisar_hh_db_20261207.tif",
+      "description": "HH L-диапазон в дБ: «пробивает» сухой снег, выделяет крупные трещины и границы ледовых полей.",
+      "opacity": 0.9,
+      "land_alpha": 0.0,
+      "cmap": "gray",
+      "vmin": -20.8,
+      "vmax": -2.0
+    },
+    {
+      "id": "nisar_hv_db_20261207",
+      "title": "HV, дБ — 07.12",
+      "group": "NISAR",
+      "kind": "single",
+      "file": "data/layers/nisar_hv_db_20261207.tif",
+      "description": "HV L-диапазон в дБ (кросс-поляризация): объёмное рассеяние в снежном покрове и торосах.",
+      "opacity": 0.9,
+      "land_alpha": 0.0,
+      "cmap": "gray",
+      "vmin": -22.0,
+      "vmax": 2.6
+    },
+    {
+      "id": "nisar_dualpol_rgb_20261207",
+      "title": "Dual-Pol RGB — 07.12",
+      "group": "NISAR",
+      "kind": "rgb",
+      "file": "data/layers/nisar_dualpol_rgb_20261207.tif",
       "description": "R = HH, G = HV, B = HH - HV (дБ).",
       "opacity": 1.0,
       "land_alpha": 0.0
@@ -342,28 +378,28 @@
       "available": true,
       "items": [
         {
-          "id": "NISAR_L2_PR_GCOV_036_122_D_059_2005_DHDH_A_20261125T160108_20261125T160144_P05036_N_F_J_001",
-          "utc": "25.11.2026 16:01:08 UTC",
-          "local": "25.11.2026 21:01 (UTC+05)",
-          "days_from_target": 9,
+          "id": "NISAR_L2_PR_GCOV_037_012_A_031_2005_DHDH_A_20261130T003747_20261130T003822_P05036_N_F_J_001",
+          "utc": "30.11.2026 00:37:47 UTC",
+          "local": "30.11.2026 05:37 (UTC+05)",
+          "days_from_target": 5,
           "cloud_cover": null,
-          "coverage": 0.818
+          "coverage": 1.0
         },
         {
-          "id": "NISAR_L2_PR_GCOV_036_122_D_058_2005_DHDH_A_20261125T160033_20261125T160109_P05036_N_F_J_001",
-          "utc": "25.11.2026 16:00:33 UTC",
-          "local": "25.11.2026 21:00 (UTC+05)",
-          "days_from_target": 9,
+          "id": "NISAR_L2_PR_GCOV_037_122_D_059_2005_DHDH_A_20261207T160109_20261207T160145_P05036_N_F_J_001",
+          "utc": "07.12.2026 16:01:09 UTC",
+          "local": "07.12.2026 21:01 (UTC+05)",
+          "days_from_target": 2,
           "cloud_cover": null,
-          "coverage": 0.116
+          "coverage": 0.801
         },
         {
-          "id": "NISAR_L2_PR_GCOV_036_093_D_059_2005_DHDH_A_20261123T154429_20261123T154505_P05036_N_F_J_001",
-          "utc": "23.11.2026 15:44:29 UTC",
-          "local": "23.11.2026 20:44 (UTC+05)",
-          "days_from_target": 11,
+          "id": "NISAR_L2_PR_GCOV_037_122_D_058_2005_DHDH_A_20261207T160034_20261207T160110_P05036_N_F_J_001",
+          "utc": "07.12.2026 16:00:34 UTC",
+          "local": "07.12.2026 21:00 (UTC+05)",
+          "days_from_target": 2,
           "cloud_cover": null,
-          "coverage": 0.891
+          "coverage": 0.159
         }
       ]
     }

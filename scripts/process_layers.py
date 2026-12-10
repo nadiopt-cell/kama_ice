@@ -803,99 +803,118 @@ def nisar_noise_floor(h5, freq: str = "frequencyA") -> dict:
 
 
 def process_nisar(cfg: dict, grid: dict, inventory: dict, water: np.ndarray | None, logger, layers: list) -> None:
-    """Чтение NISAR GCOV (HH/HV или VV/VH), перенос на единую сетку, слои HH (дБ), HV (дБ), Dual-Pol RGB."""
+    """Чтение NISAR GCOV по датам: единая сетка, слои HH (дБ), HV (дБ), Dual-Pol RGB на каждый пролёт."""
     import h5py
 
     items = [it for it in inventory.get("nisar", {}).get("items", []) if it.get("downloaded")]
     if not items:
         raise RuntimeError("Нет скачанных сцен NISAR (запустите fetch_data.py)")
-    items.sort(key=lambda it: (abs(it.get("days_from_target") or 0), -(it.get("coverage") or 0)))
-    height, width = grid["height"], grid["width"]
-    co_acc = np.full((height, width), np.nan, dtype="float32")
-    cross_acc = np.full((height, width), np.nan, dtype="float32")
-    pol_names = ["HH", "HV"]
-
+    ncfg = cfg["search"].get("nisar", {})
+    keep = int(ncfg.get("dates_to_keep") or 2)
+    target = kc.resolve_target_date(cfg)
+    by_date: dict = {}
     for item in items:
-        path = kc.ROOT / item["file"]
-        logger.info("NISAR: обработка %s", path.name)
-        with h5py.File(path, "r") as h5:
-            group = h5["science/LSAR/GCOV/grids/frequencyA"]
-            datasets = list(group.keys())
-            if "HHHH" in datasets:
-                co_ds, cross_ds, pol_names = "HHHH", "HVHV", ["HH", "HV"]
-            elif "VVVV" in datasets:
-                co_ds, cross_ds, pol_names = "VVVV", "HVHV", ["VV", "VH"]
-            else:
-                raise RuntimeError(f"В {path.name} нет слоёв HHHH/VVVV: {datasets}")
-            noise = nisar_noise_floor(h5)
-            if noise:
-                logger.info("NISAR: шумовой порог (NEB) frequencyA: %s",
-                            ", ".join(f"{pol} {value:.1f} дБ" for pol, value in noise.items()))
-                if max(noise.values()) > -18.0:
-                    logger.warning("NISAR: высокий шумовой порог в frequencyA (%s) — слои могут быть "
-                                   "шумовыми, проверьте frequencyB", path.name)
-            crs = nisar_epsg(group)
-            x = np.asarray(group["xCoordinates"], dtype="float64")
-            y = np.asarray(group["yCoordinates"], dtype="float64")
-            aoi_left, aoi_bottom, aoi_right, aoi_top = transform_bounds(
-                "EPSG:4326", crs, *kc.aoi_bbox(cfg), densify_pts=21)
-            cols = index_range(x, aoi_left - 2000.0, aoi_right + 2000.0)
-            rows = index_range(y, aoi_bottom - 2000.0, aoi_top + 2000.0)
-            xs = x[cols[0]:cols[1]]
-            ys = y[rows[0]:rows[1]]
-            if cols[2]:
-                xs = xs[::-1]
-            if rows[2]:
-                ys = ys[::-1]
-            co_slab = read_gcov_slab(group[co_ds], rows, cols)
-            cross_slab = read_gcov_slab(group[cross_ds], rows, cols)
-            logger.info("NISAR: сетка %s, шаг %.0f м, фрагмент %d x %d пикселей",
-                        crs, float(np.median(np.abs(np.diff(xs)))), co_slab.shape[1], co_slab.shape[0])
+        by_date.setdefault(str(item["datetime_utc"])[:10], []).append(item)
+    days = sorted(by_date, key=lambda day: abs((dt.date.fromisoformat(day) - target).days))[:keep]
 
-        def to_source(gx, gy, xs=xs, ys=ys, crs=crs):
-            if crs != grid["crs"]:
-                tx, ty = warp_transform(grid["crs"], crs, gx.ravel().tolist(), gy.ravel().tolist())
-                gx = np.asarray(tx).reshape(gx.shape)
-                gy = np.asarray(ty).reshape(gy.shape)
-            cols_f = np.interp(gx.ravel(), xs, np.arange(len(xs), dtype="float64")).reshape(gx.shape)
-            rows_f = np.interp(gy.ravel(), ys, np.arange(len(ys), dtype="float64")).reshape(gy.shape)
-            return cols_f, rows_f
+    height, width = grid["height"], grid["width"]
+    for day in sorted(days):
+        scenes = by_date[day]
+        sid = day.replace("-", "")
+        co_acc = np.full((height, width), np.nan, dtype="float32")
+        cross_acc = np.full((height, width), np.nan, dtype="float32")
+        pol_names = ["HH", "HV"]
 
-        co_slab = np.where(np.isfinite(co_slab) & (co_slab > 0), co_slab, np.nan)
-        cross_slab = np.where(np.isfinite(cross_slab) & (cross_slab > 0), cross_slab, np.nan)
-        resample_to_grid(co_slab, to_source, grid, co_acc, 0, 0)
-        resample_to_grid(cross_slab, to_source, grid, cross_acc, 0, 0)
-        logger.info("NISAR: сцена %s перенесена на единую сетку", path.name)
+        for item in scenes:
+            path = kc.ROOT / item["file"]
+            logger.info("NISAR: обработка %s", path.name)
+            with h5py.File(path, "r") as h5:
+                group = h5["science/LSAR/GCOV/grids/frequencyA"]
+                datasets = list(group.keys())
+                if "HHHH" in datasets:
+                    co_ds, cross_ds, pol_names = "HHHH", "HVHV", ["HH", "HV"]
+                elif "VVVV" in datasets:
+                    co_ds, cross_ds, pol_names = "VVVV", "HVHV", ["VV", "VH"]
+                else:
+                    raise RuntimeError(f"В {path.name} нет слоёв HHHH/VVVV: {datasets}")
+                noise = nisar_noise_floor(h5)
+                if noise:
+                    logger.info("NISAR: шумовой порог (NEB) frequencyA: %s",
+                                ", ".join(f"{pol} {value:.1f} дБ" for pol, value in noise.items()))
+                    if max(noise.values()) > -18.0:
+                        logger.warning("NISAR: высокий шумовой порог в frequencyA (%s) — слои могут быть "
+                                       "шумовыми, проверьте frequencyB", path.name)
+                crs = nisar_epsg(group)
+                x = np.asarray(group["xCoordinates"], dtype="float64")
+                y = np.asarray(group["yCoordinates"], dtype="float64")
+                aoi_left, aoi_bottom, aoi_right, aoi_top = transform_bounds(
+                    "EPSG:4326", crs, *kc.aoi_bbox(cfg), densify_pts=21)
+                cols = index_range(x, aoi_left - 2000.0, aoi_right + 2000.0)
+                rows = index_range(y, aoi_bottom - 2000.0, aoi_top + 2000.0)
+                xs = x[cols[0]:cols[1]]
+                ys = y[rows[0]:rows[1]]
+                if cols[2]:
+                    xs = xs[::-1]
+                if rows[2]:
+                    ys = ys[::-1]
+                co_slab = read_gcov_slab(group[co_ds], rows, cols)
+                cross_slab = read_gcov_slab(group[cross_ds], rows, cols)
+                logger.info("NISAR: сетка %s, шаг %.0f м, фрагмент %d x %d пикселей",
+                            crs, float(np.median(np.abs(np.diff(xs)))), co_slab.shape[1], co_slab.shape[0])
 
-    with np.errstate(divide="ignore", invalid="ignore"):
-        co_db = (10.0 * np.log10(co_acc)).astype("float32")
-        cross_db = (10.0 * np.log10(cross_acc)).astype("float32")
-    co_db[~np.isfinite(co_db)] = np.nan
-    cross_db[~np.isfinite(cross_db)] = np.nan
-    valid = np.isfinite(co_db)
-    region = sar_region(valid, water)
-    co_lo, co_hi = stretch_bounds(co_db, region)
-    co_lo, co_hi = max(co_lo, SAR_FLOOR_DB), co_hi
-    rgb, bounds = dualpol_rgb(co_db, cross_db, region)
-    write_float(kc.LAYER_DIR / "nisar_hh_db.tif", co_db, grid)
-    write_float(kc.LAYER_DIR / "nisar_hv_db.tif", cross_db, grid)
-    write_rgb(kc.LAYER_DIR / "nisar_dualpol_rgb.tif", rgb, grid,
-              [pol_names[0], pol_names[1], f"{pol_names[0]} - {pol_names[1]}"])
-    label = date_label(items)
-    layers.extend([
-        layer_entry("nisar_hh_db", f"{pol_names[0]}, дБ — {label}", "NISAR", "single", kc.LAYER_DIR / "nisar_hh_db.tif",
-                    f"{pol_names[0]} L-диапазон в дБ: «пробивает» сухой снег, выделяет крупные трещины и границы ледовых полей.",
-                    opacity=0.9, land_alpha=0.0, cmap="gray", vmin=round(co_lo, 1), vmax=round(co_hi, 1)),
-        layer_entry("nisar_hv_db", f"{pol_names[1]}, дБ — {label}", "NISAR", "single", kc.LAYER_DIR / "nisar_hv_db.tif",
-                    f"{pol_names[1]} L-диапазон в дБ (кросс-поляризация): объёмное рассеяние в снежном покрове и торосах.",
-                    opacity=0.9, land_alpha=0.0, cmap="gray",
-                    vmin=round(bounds["cross"][0], 1), vmax=round(bounds["cross"][1], 1)),
-        layer_entry("nisar_dualpol_rgb", f"Dual-Pol RGB — {label}", "NISAR", "rgb", kc.LAYER_DIR / "nisar_dualpol_rgb.tif",
-                    f"R = {pol_names[0]}, G = {pol_names[1]}, B = {pol_names[0]} - {pol_names[1]} (дБ).",
-                    opacity=1.0, land_alpha=0.0),
-    ])
-    save_preview(kc.ROOT / "output" / "preview_nisar_dualpol.png", rgb, grid, f"NISAR Dual-Pol RGB — {label}", contour=water)
-    logger.info("NISAR: растяжение %s %.1f..%.1f дБ", pol_names[0], co_lo, co_hi)
+            def to_source(gx, gy, xs=xs, ys=ys, crs=crs):
+                if crs != grid["crs"]:
+                    tx, ty = warp_transform(grid["crs"], crs, gx.ravel().tolist(), gy.ravel().tolist())
+                    gx = np.asarray(tx).reshape(gx.shape)
+                    gy = np.asarray(ty).reshape(gy.shape)
+                cols_f = np.interp(gx.ravel(), xs, np.arange(len(xs), dtype="float64")).reshape(gx.shape)
+                rows_f = np.interp(gy.ravel(), ys, np.arange(len(ys), dtype="float64")).reshape(gy.shape)
+                return cols_f, rows_f
+
+            co_slab = np.where(np.isfinite(co_slab) & (co_slab > 0), co_slab, np.nan)
+            cross_slab = np.where(np.isfinite(cross_slab) & (cross_slab > 0), cross_slab, np.nan)
+            resample_to_grid(co_slab, to_source, grid, co_acc, 0, 0)
+            resample_to_grid(cross_slab, to_source, grid, cross_acc, 0, 0)
+            logger.info("NISAR: сцена %s перенесена на единую сетку", path.name)
+
+        if not np.isfinite(co_acc).any():
+            logger.warning("NISAR: сцены за %s не попали на сетку AOI", day)
+            continue
+        with np.errstate(divide="ignore", invalid="ignore"):
+            co_db = (10.0 * np.log10(co_acc)).astype("float32")
+            cross_db = (10.0 * np.log10(cross_acc)).astype("float32")
+        co_db[~np.isfinite(co_db)] = np.nan
+        cross_db[~np.isfinite(cross_db)] = np.nan
+        valid = np.isfinite(co_db)
+        region = sar_region(valid, water)
+        co_lo, co_hi = stretch_bounds(co_db, region)
+        co_lo = max(co_lo, SAR_FLOOR_DB)
+        rgb, bounds = dualpol_rgb(co_db, cross_db, region)
+        label = date_label(scenes)
+        co_path = kc.LAYER_DIR / f"nisar_hh_db_{sid}.tif"
+        cross_path = kc.LAYER_DIR / f"nisar_hv_db_{sid}.tif"
+        rgb_path = kc.LAYER_DIR / f"nisar_dualpol_rgb_{sid}.tif"
+        write_float(co_path, co_db, grid)
+        write_float(cross_path, cross_db, grid)
+        write_rgb(rgb_path, rgb, grid, [pol_names[0], pol_names[1], f"{pol_names[0]} - {pol_names[1]}"])
+        layers.extend([
+            layer_entry(f"nisar_hh_db_{sid}", f"{pol_names[0]}, дБ — {label}", "NISAR", "single", co_path,
+                        f"{pol_names[0]} L-диапазон в дБ: «пробивает» сухой снег, выделяет крупные трещины "
+                        "и границы ледовых полей.",
+                        opacity=0.9, land_alpha=0.0, cmap="gray", vmin=round(co_lo, 1), vmax=round(co_hi, 1)),
+            layer_entry(f"nisar_hv_db_{sid}", f"{pol_names[1]}, дБ — {label}", "NISAR", "single", cross_path,
+                        f"{pol_names[1]} L-диапазон в дБ (кросс-поляризация): объёмное рассеяние в снежном "
+                        "покрове и торосах.",
+                        opacity=0.9, land_alpha=0.0, cmap="gray",
+                        vmin=round(bounds["cross"][0], 1), vmax=round(bounds["cross"][1], 1)),
+            layer_entry(f"nisar_dualpol_rgb_{sid}", f"Dual-Pol RGB — {label}", "NISAR", "rgb", rgb_path,
+                        f"R = {pol_names[0]}, G = {pol_names[1]}, B = {pol_names[0]} - {pol_names[1]} (дБ).",
+                        opacity=1.0, land_alpha=0.0),
+        ])
+        save_preview(kc.ROOT / "output" / f"preview_nisar_dualpol_{sid}.png", rgb, grid,
+                     f"NISAR Dual-Pol RGB — {label}", contour=water)
+        logger.info("NISAR: слои за %s построены (растяжение %s %.1f..%.1f дБ)",
+                    label, pol_names[0], co_lo, co_hi)
 
 
 # ---------------------------------------------------------------- Fusion
@@ -916,9 +935,29 @@ def build_fusion(grid: dict, water: np.ndarray | None, logger, layers: list) -> 
     s1_sid = s1_vv_path.stem.split("_")[-1] if s1_vv_path else ""
     s1_vh_path = kc.LAYER_DIR / f"s1_vh_db_{s1_sid}.tif" if s1_sid else None
     s1_label = dt.datetime.strptime(s1_sid, "%Y%m%d").strftime("%d.%m") if s1_sid else ""
-    nisar_hh_path = kc.LAYER_DIR / "nisar_hh_db.tif"
+    # NISAR: берём самый свежий слой, который покрывает акваторию не хуже 90 %
+    # (у части кадров полоса не доходит до восточной части AOI)
+    nisar_hh_path = None
+    candidates = sorted(kc.LAYER_DIR.glob("nisar_hh_db_2*.tif"))
+    for candidate in reversed(candidates):
+        values = read_float(candidate)
+        if water is not None and water.any():
+            share = float((np.isfinite(values) & water).sum()) / float(water.sum())
+        else:
+            share = float(np.isfinite(values).mean())
+        logger.info("Fusion: NISAR %s — покрытие акватории %.0f %%", candidate.stem, 100 * share)
+        if share >= 0.9:
+            nisar_hh_path = candidate
+            break
+    if nisar_hh_path is None and candidates:
+        nisar_hh_path = candidates[-1]
+    nisar_hv_path = None
+    if nisar_hh_path is not None:
+        sid = nisar_hh_path.stem.split("_")[-1]
+        nisar_hv_path = kc.LAYER_DIR / f"nisar_hv_db_{sid}.tif"
     ndsi_path = kc.LAYER_DIR / "s2_ndsi_clean.tif"
-    if not ndsi_path.exists() or not ((s1_vv_path is not None and s1_vv_path.exists()) or nisar_hh_path.exists()):
+    has_nisar = nisar_hh_path is not None and nisar_hh_path.exists()
+    if not ndsi_path.exists() or not ((s1_vv_path is not None and s1_vv_path.exists()) or has_nisar):
         logger.warning("Fusion: не хватает данных (нужны Sentinel-2 и хотя бы один радарный сенсор)")
         return
     ndsi = read_float(ndsi_path)
@@ -926,12 +965,12 @@ def build_fusion(grid: dict, water: np.ndarray | None, logger, layers: list) -> 
         red, red_title = read_float(s1_vv_path), f"Sentinel-1 VV ({s1_label})"
     else:
         red, red_title = read_float(nisar_hh_path), "NISAR HH"
-    if nisar_hh_path.exists():
+    if has_nisar:
         green, green_title = read_float(nisar_hh_path), "NISAR HH"
     elif s1_vh_path is not None and s1_vh_path.exists():
         green, green_title = read_float(s1_vh_path), f"Sentinel-1 VH ({s1_label})"
     else:
-        green, green_title = read_float(kc.LAYER_DIR / "nisar_hv_db.tif"), "NISAR HV"
+        green, green_title = read_float(nisar_hv_path), "NISAR HV"
     usable = np.isfinite(red) & np.isfinite(green) & np.isfinite(ndsi)
     region = usable.copy()
     if water is not None:
