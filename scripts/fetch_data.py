@@ -391,7 +391,7 @@ def fetch_landsat(cfg: dict, target: dt.date, logger, inventory: dict, download:
 
     if fallback:
         message = (f"Landsat: за окно +- {windows[0][0]} дн. сцен нет, окно расширено до "
-                   f"+- {used_window} дн. (у Collection 2 L2 задержка публикации 3-4 недели).")
+                   f"+- {used_window} дн. (у Collection 2 L2 задержка публикации 1-3 недели).")
         logger.warning(message)
         kc.add_warning(inventory, message)
 
