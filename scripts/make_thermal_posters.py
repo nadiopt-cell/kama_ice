@@ -49,6 +49,10 @@ TEXTS = {
                           "для геологии, 14–12–10 — тепловой RGB. Зимние сцены ночные, поэтому VNIR пуст",
                           "и работает только тепловой вариант."],
         "synth_footer": "Сцена 08.12.2025. Terra остановлена — повторить съёмку невозможно.",
+        "combined_subtitle": "90 м, ночной проход: температура поверхности и тепловой синтез каналов B10, B12, B14",
+        "combined_caption": ["Сцена 08.12.2025, ночной проход: открытая вода −2…−6 °C, заснеженная суша −18…−20 °C.",
+                             "Стандартные синтезы ASTER: 3–2–1 — истинный цвет (только днём), 8–6–4 — VNIR/SWIR,",
+                             "14–12–10 — тепловой RGB. Terra остановлена — повторить съёмку невозможно."],
         "footer": "Камское водохранилище, Пермский край",
     },
     "en": {
@@ -73,6 +77,10 @@ TEXTS = {
                           "for geology, 14–12–10 thermal RGB. Winter scenes are night-time, so VNIR is",
                           "empty and only the thermal option works."],
         "synth_footer": "Scene of 8 Dec 2025. Terra is retired — the acquisition cannot be repeated.",
+        "combined_subtitle": "90 m, night pass: surface temperature and a thermal composite of bands B10, B12, B14",
+        "combined_caption": ["Scene of 8 Dec 2025, night pass: open water −2…−6 °C, snow-covered land −18…−20 °C.",
+                             "Standard ASTER composites: 3–2–1 true colour (daytime only), 8–6–4 VNIR/SWIR,",
+                             "14–12–10 thermal RGB. Terra is retired — the acquisition cannot be repeated."],
         "footer": "Kama Reservoir, Perm Region",
     },
 }
@@ -214,6 +222,46 @@ def poster_aster_synth(cfg, grid, path: Path, text: dict, labels: dict) -> None:
     print(f"Сохранено: {path.relative_to(kc.ROOT)}")
 
 
+def poster_aster_combined(cfg, grid, path: Path, text: dict, labels: dict) -> None:
+    """ASTER одной картинкой: температура поверхности и тепловой синтез рядом."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    from aster_thermal_composite import build_synthesis
+
+    result = build_synthesis(cfg, grid, "2025-12-08")
+    celsius, blend = result["lst"], result["blend"]
+    x0, x1, y0, y1 = 452, 493, 6428, 6463
+    lst_chunk, extent = crop_window(celsius, grid, x0, x1, y0, y1)
+    blend_chunk, _ = crop_window(blend, grid, x0, x1, y0, y1)
+
+    fig = plt.figure(figsize=POSTER_SIZE, dpi=DPI, facecolor="white")
+    left = fig.add_axes([0.05, 0.28, 0.415, 0.57])
+    right = fig.add_axes([0.485, 0.28, 0.415, 0.57])
+    image = left.imshow(lst_chunk, cmap="RdYlBu_r", vmin=-25, vmax=5, extent=extent,
+                        origin="upper", interpolation="nearest")
+    left.set_title(text["synth_left"], fontsize=12)
+    right.imshow(np.clip(blend_chunk, 0, 1), extent=extent, origin="upper",
+                 interpolation="nearest")
+    right.set_title(text["synth_right"], fontsize=12)
+    for ax in (left, right):
+        ax.tick_params(labelsize=8)
+        annotate_sites(ax, grid, [site for site in cfg["key_sites"]
+                                  if site["id"] in ("golovanovo", "chusovoy_lower")], labels)
+    cax = fig.add_axes([0.915, 0.28, 0.016, 0.57])
+    fig.colorbar(image, cax=cax)
+    cax.set_title("°C", fontsize=11)
+    fig.text(0.05, 0.955, text["aster_title"], fontsize=24, weight="bold", va="top")
+    fig.text(0.05, 0.905, text["combined_subtitle"], fontsize=12, va="top")
+    fig.text(0.05, 0.165, "\n".join(text["combined_caption"]), fontsize=10.5, va="top")
+    fig.text(0.05, 0.06, text["footer"], fontsize=10, style="italic", va="top")
+    fig.savefig(path)
+    plt.close(fig)
+    print(f"Сохранено: {path.relative_to(kc.ROOT)}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Плакаты ASTER и MODIS Aqua.")
     parser.add_argument("--lang", default="ru", choices=["ru", "en"])
@@ -224,7 +272,10 @@ def main() -> None:
     labels = SITE_LABELS[args.lang]
     suffix = "" if args.lang == "ru" else "_en"
     output = kc.ROOT / "output"
-    poster_aster(cfg, grid, output / f"vk_poster_aster{suffix}.png", text, labels)
+    if args.lang == "en":
+        poster_aster_combined(cfg, grid, output / f"vk_poster_aster{suffix}.png", text, labels)
+    else:
+        poster_aster(cfg, grid, output / f"vk_poster_aster{suffix}.png", text, labels)
     poster_aqua(cfg, grid, output / f"vk_poster_aqua{suffix}.png", text, labels)
     poster_aster_synth(cfg, grid, output / f"vk_poster_aster_synth{suffix}.png", text, labels)
 
