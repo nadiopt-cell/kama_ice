@@ -127,11 +127,57 @@ def poster_aqua(cfg, grid, path: Path) -> None:
     print(f"Сохранено: {path.relative_to(kc.ROOT)}")
 
 
+def poster_aster_synth(cfg, grid, path: Path) -> None:
+    """Второй вариант плаката ASTER: синтез температуры с тепловой текстурой."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    from aster_thermal_composite import build_synthesis
+
+    result = build_synthesis(cfg, grid, "2025-12-08")
+    celsius, blend = result["lst"], result["blend"]
+    x0, x1, y0, y1 = 452, 493, 6428, 6463
+    lst_chunk, extent = crop_window(celsius, grid, x0, x1, y0, y1)
+    blend_chunk, _ = crop_window(blend, grid, x0, x1, y0, y1)
+
+    fig = plt.figure(figsize=POSTER_SIZE, dpi=DPI, facecolor="white")
+    left = fig.add_axes([0.05, 0.25, 0.415, 0.60])
+    right = fig.add_axes([0.485, 0.25, 0.415, 0.60])
+    image = left.imshow(lst_chunk, cmap="RdYlBu_r", vmin=-25, vmax=5, extent=extent,
+                        origin="upper", interpolation="nearest")
+    left.set_title("температура поверхности", fontsize=12)
+    right.imshow(np.clip(blend_chunk, 0, 1), extent=extent, origin="upper", interpolation="nearest")
+    right.set_title("температура + тепловая текстура", fontsize=12)
+    for ax in (left, right):
+        ax.tick_params(labelsize=8)
+        annotate_sites(ax, grid, [site for site in cfg["key_sites"]
+                                  if site["id"] in ("golovanovo", "chusovoy_lower")])
+    cax = fig.add_axes([0.915, 0.25, 0.016, 0.60])
+    fig.colorbar(image, cax=cax)
+    cax.set_title("°C", fontsize=11)
+
+    fig.text(0.055, 0.955, "ASTER: как это выглядело в синтезе", fontsize=24, weight="bold", va="top")
+    fig.text(0.055, 0.905, "90 м, ночной проход: температура + тепловая текстура каналов B10, B12, B14",
+             fontsize=12, va="top")
+    fig.text(0.05, 0.165,
+             "Стандартные синтезы ASTER: 3–2–1 — истинный цвет (только днём), 8–6–4 — VNIR/SWIR для геологии,\n"
+             "14–12–10 — тепловой RGB. Зимние сцены ночные, поэтому VNIR пуст и работает только тепловой вариант.",
+             fontsize=10.5, va="top")
+    fig.text(0.055, 0.075, "Сцена 08.12.2025. Terra остановлена — повторить съёмку невозможно.",
+             fontsize=10.5, style="italic", va="top")
+    fig.savefig(path)
+    plt.close(fig)
+    print(f"Сохранено: {path.relative_to(kc.ROOT)}")
+
+
 def main() -> None:
     cfg = kc.load_config()
     grid = kc.master_grid(cfg)
     poster_aster(cfg, grid, kc.ROOT / "output" / "vk_poster_aster.png")
     poster_aqua(cfg, grid, kc.ROOT / "output" / "vk_poster_aqua.png")
+    poster_aster_synth(cfg, grid, kc.ROOT / "output" / "vk_poster_aster_synth.png")
 
 
 if __name__ == "__main__":
