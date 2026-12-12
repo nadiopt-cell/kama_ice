@@ -208,7 +208,12 @@ CSS = """
 .kama-meta-toggle { cursor: pointer; user-select: none; }
 .kama-legend { font-size: 11px; margin-top: 4px; }
 .kama-legend img { width: 100%; height: 10px; border-radius: 2px; margin: 2px 0; display: block; }
-.leaflet-control-layers { font-size: 12px; }
+.leaflet-control-layers { font-size: 12px; max-height: 70vh; overflow: auto; }
+.kama-sites { list-style: none; margin: 4px 0; padding-left: 0; }
+.kama-sites li { margin: 3px 0; }
+.kama-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px;
+  vertical-align: 1px; }
+.kama-level { color: #666; font-size: 10px; }
 </style>
 """
 
@@ -298,7 +303,7 @@ def escape_html(text) -> str:
     return (str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
 
 
-def meta_html(registry: dict, inventory: dict, target_date: str) -> str:
+def meta_html(registry: dict, inventory: dict, target_date: str, cfg: dict | None = None) -> str:
     """Панель метаданных: время съёмки UTC и местное время Перми, разница дат, предупреждения, легенда."""
     parts = ['<div class="kama-meta" id="kama-meta">',
              '<h4 class="kama-meta-toggle">Метаданные съёмки ▾</h4>', '<div id="kama-meta-body">',
@@ -346,6 +351,15 @@ def meta_html(registry: dict, inventory: dict, target_date: str) -> str:
                          f"<img src='{gradient}' alt='градиент'>"
                          f"<div>{layer['vmin']} … {layer['vmax']}</div>")
         parts.append("</div>")
+    sites = (cfg or {}).get("key_sites", [])
+    if sites:
+        parts.append('<hr class="kama-hr"><b>Опасные точки</b><ul class="kama-sites">')
+        for site in sites:
+            color, level_title = LEVEL_STYLES.get(site.get("level", "info"), LEVEL_STYLES["info"])
+            parts.append(f'<li><span class="kama-dot" style="background:{color}"></span>'
+                         f'{escape_html(site["name"])} '
+                         f'<span class="kama-level">{escape_html(level_title)}</span></li>')
+        parts.append("</ul>")
     parts.append("</div></div>")
     return "".join(parts)
 
@@ -404,7 +418,7 @@ def build_html(cfg: dict, registry: dict, inventory: dict, grid: dict, zoom_max:
         overlay_vars.append((layer, tile_layer))
 
     # Ключевые локации (ТЗ, раздел 2)
-    sites = folium.FeatureGroup(name="Опасные зоны", show=True)
+    sites = folium.FeatureGroup(name="Опасные точки", show=True)
     for site in cfg.get("key_sites", []):
         lon, lat = float(site["lon"]), float(site["lat"])
         color, level_title = LEVEL_STYLES.get(site.get("level", "info"), LEVEL_STYLES["info"])
@@ -425,12 +439,12 @@ def build_html(cfg: dict, registry: dict, inventory: dict, grid: dict, zoom_max:
                 folium.Circle([py, px], radius=radius_km * 1000.0, color=color, weight=1, fill=True,
                               fill_color=color, fill_opacity=0.08, interactive=False).add_to(sites)
     sites.add_to(m)
-    groups["Опасные зоны"] = [sites]
+    groups["Опасные точки"] = [sites]
 
-    order = ["Sentinel-2", "Landsat", "MODIS Aqua", "Sentinel-1", "NISAR", "Fusion", "Опасные зоны"]
+    order = ["Sentinel-2", "Landsat", "MODIS Aqua", "Sentinel-1", "NISAR", "Fusion", "Опасные точки"]
     ordered_groups = {k: groups[k] for k in order if k in groups}
     ordered_groups.update({k: v for k, v in groups.items() if k not in ordered_groups})
-    folium_plugins.GroupedLayerControl(groups=ordered_groups, exclusive_groups=False, collapsed=False,
+    folium_plugins.GroupedLayerControl(groups=ordered_groups, exclusive_groups=False, collapsed=True,
                                        base_layers=base_layers).add_to(m)
 
     # Шторка сравнения
@@ -462,7 +476,7 @@ def build_html(cfg: dict, registry: dict, inventory: dict, grid: dict, zoom_max:
     m.get_root().title = "Карта ледостава — Камское водохранилище"
     m.get_root().html.add_child(folium.Element(CSS))
     m.get_root().html.add_child(folium.Element(f'<div class="kama-banner">{escape_html(DISCLAIMER_BANNER)}</div>'))
-    m.get_root().html.add_child(folium.Element(meta_html(registry, inventory, target_date)))
+    m.get_root().html.add_child(folium.Element(meta_html(registry, inventory, target_date, cfg)))
     m.get_root().html.add_child(folium.Element(
         "<script>document.addEventListener(\"DOMContentLoaded\", function () {\n" + js + "\n});</script>"))
     m.fit_bounds([[miny, minx], [maxy, maxx]])

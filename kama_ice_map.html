@@ -16,7 +16,7 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_76c7f36a667a836e8d25f8907a139a83 {
+                #map_0f0e02dbe98f3b353f576a075757175c {
                     position: relative;
                     width: 100.0vw;
                     height: 100.0vh;
@@ -282,16 +282,21 @@
 .kama-meta-toggle { cursor: pointer; user-select: none; }
 .kama-legend { font-size: 11px; margin-top: 4px; }
 .kama-legend img { width: 100%; height: 10px; border-radius: 2px; margin: 2px 0; display: block; }
-.leaflet-control-layers { font-size: 12px; }
+.leaflet-control-layers { font-size: 12px; max-height: 70vh; overflow: auto; }
+.kama-sites { list-style: none; margin: 4px 0; padding-left: 0; }
+.kama-sites li { margin: 3px 0; }
+.kama-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px;
+  vertical-align: 1px; }
+.kama-level { color: #666; font-size: 10px; }
 </style>
     <div class="kama-banner">⚠️ ВНИМАНИЕ: Спутниковые снимки (включая радарные) НЕ позволяют определить толщину тонкого льда и безопасность выхода на него. Гладкий чёрный лёд и штилевая полынья на радаре могут выглядеть одинаково.</div>
-    <div class="kama-meta" id="kama-meta"><h4 class="kama-meta-toggle">Метаданные съёмки ▾</h4><div id="kama-meta-body"><div><b>Целевая дата:</b> 2026-12-05</div><div>Местное время — Пермь (UTC+5)</div><b>Sentinel-2 (оптика, 10 м)</b><table><tr><td>S2B_MSIL2A_20261203T074209_R092_T40VDK_20261203T093604</td></tr><tr><td>UTC: 03.12.2026 07:42:09 UTC (-2 дн.)<br>Пермь: 03.12.2026 12:42 (UTC+05), облачность 7 %</td></tr><tr><td>S2A_MSIL2A_20261203T075221_R135_T40VDK_20261203T091003</td></tr><tr><td>UTC: 03.12.2026 07:52:21 UTC (-2 дн.)<br>Пермь: 03.12.2026 12:52 (UTC+05), облачность 9 %</td></tr><tr><td>S2B_MSIL2A_20261203T074209_R092_T40VDL_20261203T093604</td></tr><tr><td>UTC: 03.12.2026 07:42:09 UTC (-2 дн.)<br>Пермь: 03.12.2026 12:42 (UTC+05), облачность 1 %</td></tr><tr><td>S2A_MSIL2A_20261203T075221_R135_T40VDL_20261203T091003</td></tr><tr><td>UTC: 03.12.2026 07:52:21 UTC (-2 дн.)<br>Пермь: 03.12.2026 12:52 (UTC+05), облачность 1 %</td></tr></table><b>Landsat 8/9 (оптика, 30 м)</b><table><tr><td>LC09_L2SP_166020_20261028_02_T1</td></tr><tr><td>UTC: 28.10.2026 07:14:33 UTC (-38 дн.)<br>Пермь: 28.10.2026 12:14 (UTC+05), облачность 2 %</td></tr><tr><td>LC09_L2SP_166019_20261028_02_T1</td></tr><tr><td>UTC: 28.10.2026 07:14:09 UTC (-38 дн.)<br>Пермь: 28.10.2026 12:14 (UTC+05), облачность 37 %</td></tr><tr><td>LC08_L2SP_167019_20261027_02_T1</td></tr><tr><td>UTC: 27.10.2026 07:20:21 UTC (-39 дн.)<br>Пермь: 27.10.2026 12:20 (UTC+05), облачность 0 %</td></tr><tr><td>LC08_L2SP_167020_20261027_02_T1</td></tr><tr><td>UTC: 27.10.2026 07:20:45 UTC (-39 дн.)<br>Пермь: 27.10.2026 12:20 (UTC+05), облачность 1 %</td></tr></table><b>MODIS Aqua (тепло, 1 км)</b><table><tr><td>2026-12-03</td></tr><tr><td>UTC: 03.12.2026 (-2 дн.)<br>Пермь: —</td></tr></table><b>Sentinel-1 (SAR, C-band)</b><table><tr><td>S1C_IW_GRDH_1SDV_20261205T023013_20261205T023038_010633_01543B_DBC1-GRD_HD</td></tr><tr><td>UTC: 05.12.2026 02:30:13 UTC (0 дн.)<br>Пермь: 05.12.2026 07:30 (UTC+05)</td></tr><tr><td>S1C_IW_GRDH_1SDV_20261123T023014_20261123T023039_010458_014E6D_FE1B-GRD_HD</td></tr><tr><td>UTC: 23.11.2026 02:30:14 UTC (-12 дн.)<br>Пермь: 23.11.2026 07:30 (UTC+05)</td></tr></table><b>NISAR (SAR, L-band)</b><table><tr><td>NISAR_L2_PR_GCOV_037_012_A_031_2005_DHDH_A_20261130T003747_20261130T003822_P05036_N_F_J_001</td></tr><tr><td>UTC: 30.11.2026 00:37:47 UTC (-5 дн.)<br>Пермь: 30.11.2026 05:37 (UTC+05)</td></tr><tr><td>NISAR_L2_PR_GCOV_037_122_D_059_2005_DHDH_A_20261207T160109_20261207T160145_P05036_N_F_J_001</td></tr><tr><td>UTC: 07.12.2026 16:01:09 UTC (+2 дн.)<br>Пермь: 07.12.2026 21:01 (UTC+05)</td></tr><tr><td>NISAR_L2_PR_GCOV_037_122_D_058_2005_DHDH_A_20261207T160034_20261207T160110_P05036_N_F_J_001</td></tr><tr><td>UTC: 07.12.2026 16:00:34 UTC (+2 дн.)<br>Пермь: 07.12.2026 21:00 (UTC+05)</td></tr></table><hr class="kama-hr"><b>Предупреждения</b><ul class="kama-warn" style="margin:4px 0; padding-left:16px"><li>Landsat: за окно +- 7 дн. сцен нет, окно расширено до +- 45 дн. (у Collection 2 L2 задержка публикации 3-4 недели).</li></ul><hr class="kama-hr"><b>Легенда</b><div class="kama-legend"><div>NDSI — 03.12</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAfklEQVR4nLWPWQ7AIAhEB756nN6r9/9vZBOxi2lSTcgTXphI236AGEQLlcFr2tjUAwp8eX4aIVfm0qnCY522ObffeyxPU2OMZjAmU6fuqya1TaVvGifQ6CoroMhSkdJlZ4SSRne2DaI4x2d9lNh2trd3/mbNC/Z7wWJ2vtt5ArG1AvMejtTRAAAAAElFTkSuQmCC' alt='градиент'><div>-0.3 … 1.0</div><div>NDSI (Landsat) — 28.10</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAfklEQVR4nLWPWQ7AIAhEB756nN6r9/9vZBOxi2lSTcgTXphI236AGEQLlcFr2tjUAwp8eX4aIVfm0qnCY522ObffeyxPU2OMZjAmU6fuqya1TaVvGifQ6CoroMhSkdJlZ4SSRne2DaI4x2d9lNh2trd3/mbNC/Z7wWJ2vtt5ArG1AvMejtTRAAAAAElFTkSuQmCC' alt='градиент'><div>-0.3 … 1.0</div><div>NDSI (Landsat) — 27.10</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAfklEQVR4nLWPWQ7AIAhEB756nN6r9/9vZBOxi2lSTcgTXphI236AGEQLlcFr2tjUAwp8eX4aIVfm0qnCY522ObffeyxPU2OMZjAmU6fuqya1TaVvGifQ6CoroMhSkdJlZ4SSRne2DaI4x2d9lNh2trd3/mbNC/Z7wWJ2vtt5ArG1AvMejtTRAAAAAElFTkSuQmCC' alt='градиент'><div>-0.3 … 1.0</div><div>NDSI (Landsat) — 26.10</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAfklEQVR4nLWPWQ7AIAhEB756nN6r9/9vZBOxi2lSTcgTXphI236AGEQLlcFr2tjUAwp8eX4aIVfm0qnCY522ObffeyxPU2OMZjAmU6fuqya1TaVvGifQ6CoroMhSkdJlZ4SSRne2DaI4x2d9lNh2trd3/mbNC/Z7wWJ2vtt5ArG1AvMejtTRAAAAAElFTkSuQmCC' alt='градиент'><div>-0.3 … 1.0</div><div>Температура, день — 03.12</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAArklEQVR4nH2Qaw7DMAiDMTnR/uymO26gwqEJbdNJCJnPzhOf7w8KNIgqGp4aCmk6dbovFlTDpB6CpcoRk6Qba8s4MhnOCoBWNEt41AWOi2wWJhSePzovfh1v7uxtByEGmEoH7KkhXYum+2rBTbI8us1xaEI3X1aSkvSlbRahbUhutc9Yhd49xu7OLt1SmNOyYg1xCywSL2C3obn5gqc4SbqLF9eC/31B/lyJvX/MAUvPP9xKX7RgAAAAAElFTkSuQmCC' alt='градиент'><div>-25 … 5</div><div>Температура, ночь — 03.12</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAArklEQVR4nH2Qaw7DMAiDMTnR/uymO26gwqEJbdNJCJnPzhOf7w8KNIgqGp4aCmk6dbovFlTDpB6CpcoRk6Qba8s4MhnOCoBWNEt41AWOi2wWJhSePzovfh1v7uxtByEGmEoH7KkhXYum+2rBTbI8us1xaEI3X1aSkvSlbRahbUhutc9Yhd49xu7OLt1SmNOyYg1xCywSL2C3obn5gqc4SbqLF9eC/31B/lyJvX/MAUvPP9xKX7RgAAAAAElFTkSuQmCC' alt='градиент'><div>-25 … 5</div><div>VV, дБ — 05.12</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-33.1 … -8.0</div><div>VH, дБ — 05.12</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-41.4 … -14.9</div><div>VV, дБ — 23.11</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-31.2 … -6.1</div><div>VH, дБ — 23.11</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-38.4 … -11.9</div><div>HH, дБ — 30.11</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-16.1 … -2.1</div><div>HV, дБ — 30.11</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-13.3 … 0.6</div><div>HH, дБ — 07.12</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-20.8 … -2.0</div><div>HV, дБ — 07.12</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-22.0 … 2.6</div></div></div></div>
+    <div class="kama-meta" id="kama-meta"><h4 class="kama-meta-toggle">Метаданные съёмки ▾</h4><div id="kama-meta-body"><div><b>Целевая дата:</b> 2026-12-05</div><div>Местное время — Пермь (UTC+5)</div><b>Sentinel-2 (оптика, 10 м)</b><table><tr><td>S2B_MSIL2A_20261203T074209_R092_T40VDK_20261203T093604</td></tr><tr><td>UTC: 03.12.2026 07:42:09 UTC (-2 дн.)<br>Пермь: 03.12.2026 12:42 (UTC+05), облачность 7 %</td></tr><tr><td>S2A_MSIL2A_20261203T075221_R135_T40VDK_20261203T091003</td></tr><tr><td>UTC: 03.12.2026 07:52:21 UTC (-2 дн.)<br>Пермь: 03.12.2026 12:52 (UTC+05), облачность 9 %</td></tr><tr><td>S2B_MSIL2A_20261203T074209_R092_T40VDL_20261203T093604</td></tr><tr><td>UTC: 03.12.2026 07:42:09 UTC (-2 дн.)<br>Пермь: 03.12.2026 12:42 (UTC+05), облачность 1 %</td></tr><tr><td>S2A_MSIL2A_20261203T075221_R135_T40VDL_20261203T091003</td></tr><tr><td>UTC: 03.12.2026 07:52:21 UTC (-2 дн.)<br>Пермь: 03.12.2026 12:52 (UTC+05), облачность 1 %</td></tr></table><b>Landsat 8/9 (оптика, 30 м)</b><table><tr><td>LC09_L2SP_166020_20261028_02_T1</td></tr><tr><td>UTC: 28.10.2026 07:14:33 UTC (-38 дн.)<br>Пермь: 28.10.2026 12:14 (UTC+05), облачность 2 %</td></tr><tr><td>LC09_L2SP_166019_20261028_02_T1</td></tr><tr><td>UTC: 28.10.2026 07:14:09 UTC (-38 дн.)<br>Пермь: 28.10.2026 12:14 (UTC+05), облачность 37 %</td></tr><tr><td>LC08_L2SP_167019_20261027_02_T1</td></tr><tr><td>UTC: 27.10.2026 07:20:21 UTC (-39 дн.)<br>Пермь: 27.10.2026 12:20 (UTC+05), облачность 0 %</td></tr><tr><td>LC08_L2SP_167020_20261027_02_T1</td></tr><tr><td>UTC: 27.10.2026 07:20:45 UTC (-39 дн.)<br>Пермь: 27.10.2026 12:20 (UTC+05), облачность 1 %</td></tr></table><b>MODIS Aqua (тепло, 1 км)</b><table><tr><td>2026-12-03</td></tr><tr><td>UTC: 03.12.2026 (-2 дн.)<br>Пермь: —</td></tr></table><b>Sentinel-1 (SAR, C-band)</b><table><tr><td>S1C_IW_GRDH_1SDV_20261205T023013_20261205T023038_010633_01543B_DBC1-GRD_HD</td></tr><tr><td>UTC: 05.12.2026 02:30:13 UTC (0 дн.)<br>Пермь: 05.12.2026 07:30 (UTC+05)</td></tr><tr><td>S1C_IW_GRDH_1SDV_20261123T023014_20261123T023039_010458_014E6D_FE1B-GRD_HD</td></tr><tr><td>UTC: 23.11.2026 02:30:14 UTC (-12 дн.)<br>Пермь: 23.11.2026 07:30 (UTC+05)</td></tr></table><b>NISAR (SAR, L-band)</b><table><tr><td>NISAR_L2_PR_GCOV_037_012_A_031_2005_DHDH_A_20261130T003747_20261130T003822_P05036_N_F_J_001</td></tr><tr><td>UTC: 30.11.2026 00:37:47 UTC (-5 дн.)<br>Пермь: 30.11.2026 05:37 (UTC+05)</td></tr><tr><td>NISAR_L2_PR_GCOV_037_122_D_059_2005_DHDH_A_20261207T160109_20261207T160145_P05036_N_F_J_001</td></tr><tr><td>UTC: 07.12.2026 16:01:09 UTC (+2 дн.)<br>Пермь: 07.12.2026 21:01 (UTC+05)</td></tr><tr><td>NISAR_L2_PR_GCOV_037_122_D_058_2005_DHDH_A_20261207T160034_20261207T160110_P05036_N_F_J_001</td></tr><tr><td>UTC: 07.12.2026 16:00:34 UTC (+2 дн.)<br>Пермь: 07.12.2026 21:00 (UTC+05)</td></tr></table><hr class="kama-hr"><b>Предупреждения</b><ul class="kama-warn" style="margin:4px 0; padding-left:16px"><li>Landsat: за окно +- 7 дн. сцен нет, окно расширено до +- 45 дн. (у Collection 2 L2 задержка публикации 3-4 недели).</li></ul><hr class="kama-hr"><b>Легенда</b><div class="kama-legend"><div>NDSI — 03.12</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAfklEQVR4nLWPWQ7AIAhEB756nN6r9/9vZBOxi2lSTcgTXphI236AGEQLlcFr2tjUAwp8eX4aIVfm0qnCY522ObffeyxPU2OMZjAmU6fuqya1TaVvGifQ6CoroMhSkdJlZ4SSRne2DaI4x2d9lNh2trd3/mbNC/Z7wWJ2vtt5ArG1AvMejtTRAAAAAElFTkSuQmCC' alt='градиент'><div>-0.3 … 1.0</div><div>NDSI (Landsat) — 28.10</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAfklEQVR4nLWPWQ7AIAhEB756nN6r9/9vZBOxi2lSTcgTXphI236AGEQLlcFr2tjUAwp8eX4aIVfm0qnCY522ObffeyxPU2OMZjAmU6fuqya1TaVvGifQ6CoroMhSkdJlZ4SSRne2DaI4x2d9lNh2trd3/mbNC/Z7wWJ2vtt5ArG1AvMejtTRAAAAAElFTkSuQmCC' alt='градиент'><div>-0.3 … 1.0</div><div>NDSI (Landsat) — 27.10</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAfklEQVR4nLWPWQ7AIAhEB756nN6r9/9vZBOxi2lSTcgTXphI236AGEQLlcFr2tjUAwp8eX4aIVfm0qnCY522ObffeyxPU2OMZjAmU6fuqya1TaVvGifQ6CoroMhSkdJlZ4SSRne2DaI4x2d9lNh2trd3/mbNC/Z7wWJ2vtt5ArG1AvMejtTRAAAAAElFTkSuQmCC' alt='градиент'><div>-0.3 … 1.0</div><div>NDSI (Landsat) — 26.10</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAfklEQVR4nLWPWQ7AIAhEB756nN6r9/9vZBOxi2lSTcgTXphI236AGEQLlcFr2tjUAwp8eX4aIVfm0qnCY522ObffeyxPU2OMZjAmU6fuqya1TaVvGifQ6CoroMhSkdJlZ4SSRne2DaI4x2d9lNh2trd3/mbNC/Z7wWJ2vtt5ArG1AvMejtTRAAAAAElFTkSuQmCC' alt='градиент'><div>-0.3 … 1.0</div><div>Температура, день — 03.12</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAArklEQVR4nH2Qaw7DMAiDMTnR/uymO26gwqEJbdNJCJnPzhOf7w8KNIgqGp4aCmk6dbovFlTDpB6CpcoRk6Qba8s4MhnOCoBWNEt41AWOi2wWJhSePzovfh1v7uxtByEGmEoH7KkhXYum+2rBTbI8us1xaEI3X1aSkvSlbRahbUhutc9Yhd49xu7OLt1SmNOyYg1xCywSL2C3obn5gqc4SbqLF9eC/31B/lyJvX/MAUvPP9xKX7RgAAAAAElFTkSuQmCC' alt='градиент'><div>-25 … 5</div><div>Температура, ночь — 03.12</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAArklEQVR4nH2Qaw7DMAiDMTnR/uymO26gwqEJbdNJCJnPzhOf7w8KNIgqGp4aCmk6dbovFlTDpB6CpcoRk6Qba8s4MhnOCoBWNEt41AWOi2wWJhSePzovfh1v7uxtByEGmEoH7KkhXYum+2rBTbI8us1xaEI3X1aSkvSlbRahbUhutc9Yhd49xu7OLt1SmNOyYg1xCywSL2C3obn5gqc4SbqLF9eC/31B/lyJvX/MAUvPP9xKX7RgAAAAAElFTkSuQmCC' alt='градиент'><div>-25 … 5</div><div>VV, дБ — 05.12</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-33.1 … -8.0</div><div>VH, дБ — 05.12</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-41.4 … -14.9</div><div>VV, дБ — 23.11</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-31.2 … -6.1</div><div>VH, дБ — 23.11</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-38.4 … -11.9</div><div>HH, дБ — 30.11</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-16.1 … -2.1</div><div>HV, дБ — 30.11</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-13.3 … 0.6</div><div>HH, дБ — 07.12</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-20.8 … -2.0</div><div>HV, дБ — 07.12</div><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAABCAIAAAC+O+cgAAAAE0lEQVR4nGNkYGBgHAWjgHGEAgB+wQL/Y0tN6wAAAABJRU5ErkJggg==' alt='градиент'><div>-22.0 … 2.6</div></div><hr class="kama-hr"><b>Опасные точки</b><ul class="kama-sites"><li><span class="kama-dot" style="background:#1e6fd9"></span>Сылвенский залив <span class="kama-level">информация</span></li><li><span class="kama-dot" style="background:#e08a00"></span>Левшино / шлюзы КамГЭС <span class="kama-level">осторожно</span></li><li><span class="kama-dot" style="background:#c62828"></span>Чусовской залив, низовье <span class="kama-level">повышенная опасность</span></li><li><span class="kama-dot" style="background:#c62828"></span>Участок Камы от Пермской ГРЭС до Добрянки <span class="kama-level">повышенная опасность</span></li><li><span class="kama-dot" style="background:#e08a00"></span>Слудка / нижняя часть Обвинского залива <span class="kama-level">осторожно</span></li></ul></div></div>
     <script>document.addEventListener("DOMContentLoaded", function () {
 
 (function() {
-  var map = map_76c7f36a667a836e8d25f8907a139a83;
-  var sbs = side_by_side_layers_e1223a9ccd0c5f93df2563bd2b3f8543;
-  var overlays = {"s2_tci":{"name": "TCI (\u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0439 ESA) \u2014 03.12", "kind": "rgb","layer":tile_layer_d4283c5c2a131a4ab1440b745b5f6959},"s2_ndsi":{"name": "NDSI \u2014 03.12", "kind": "index","layer":tile_layer_d8bf916264459619a6aea5a97e4a435a},"landsat_tci_20261028":{"name": "TCI (Landsat) \u2014 28.10", "kind": "rgb","layer":tile_layer_a133c6cdd10e5afaa04be21d4587d956},"landsat_ndsi_20261028":{"name": "NDSI (Landsat) \u2014 28.10", "kind": "index","layer":tile_layer_c09020a6bba6f56dd90b8c7e35cfcdbf},"landsat_tci_20261027":{"name": "TCI (Landsat) \u2014 27.10", "kind": "rgb","layer":tile_layer_6608fb23bd0b8ea805dbb8e3a7b0b45e},"landsat_ndsi_20261027":{"name": "NDSI (Landsat) \u2014 27.10", "kind": "index","layer":tile_layer_a87eadfa77f5ac6acbacd92ef56fa690},"landsat_tci_20261026":{"name": "TCI (Landsat) \u2014 26.10", "kind": "rgb","layer":tile_layer_a62578641d1d1710515ed5bc032917a7},"landsat_ndsi_20261026":{"name": "NDSI (Landsat) \u2014 26.10", "kind": "index","layer":tile_layer_a77d36525a0c6e4b20825645b45a117a},"modis_lst_day_20261203":{"name": "\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u0434\u0435\u043d\u044c \u2014 03.12", "kind": "single","layer":tile_layer_459c6ad43d68d9d464d77554aa5ca784},"modis_lst_night_20261203":{"name": "\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u043d\u043e\u0447\u044c \u2014 03.12", "kind": "single","layer":tile_layer_ced0d2661dd12483ae575b159c9cf969},"s1_vv_db_20261205":{"name": "VV, \u0434\u0411 \u2014 05.12", "kind": "single","layer":tile_layer_40530506c148dac7e60de3f8ec54c1b6},"s1_vh_db_20261205":{"name": "VH, \u0434\u0411 \u2014 05.12", "kind": "single","layer":tile_layer_6960e54581aaa8afc5857c2056ef3870},"s1_dualpol_rgb_20261205":{"name": "Dual-Pol RGB \u2014 05.12", "kind": "rgb","layer":tile_layer_8a38992e14abdc88d3e05a5ef7921b0c},"s1_vv_db_20261123":{"name": "VV, \u0434\u0411 \u2014 23.11", "kind": "single","layer":tile_layer_8a4d5d30b4a4f55e7d6e5df373186ca7},"s1_vh_db_20261123":{"name": "VH, \u0434\u0411 \u2014 23.11", "kind": "single","layer":tile_layer_102316fee74fe9f375e88a24fff292a8},"s1_dualpol_rgb_20261123":{"name": "Dual-Pol RGB \u2014 23.11", "kind": "rgb","layer":tile_layer_a4985465928746c8b955500031f29027},"nisar_hh_db_20261130":{"name": "HH, \u0434\u0411 \u2014 30.11", "kind": "single","layer":tile_layer_5be4baf216619c330b1dac8b5d7e8afb},"nisar_hv_db_20261130":{"name": "HV, \u0434\u0411 \u2014 30.11", "kind": "single","layer":tile_layer_88f2be8d6a39ad05a358b834213e0a07},"nisar_dualpol_rgb_20261130":{"name": "Dual-Pol RGB \u2014 30.11", "kind": "rgb","layer":tile_layer_b75f2db566a523426cceda3d210c8056},"nisar_hh_db_20261207":{"name": "HH, \u0434\u0411 \u2014 07.12", "kind": "single","layer":tile_layer_b66ca38545b0211517fc54c15e13a230},"nisar_hv_db_20261207":{"name": "HV, \u0434\u0411 \u2014 07.12", "kind": "single","layer":tile_layer_a4f8fd8d9246be946b06d6cdabbcf478},"nisar_dualpol_rgb_20261207":{"name": "Dual-Pol RGB \u2014 07.12", "kind": "rgb","layer":tile_layer_28514c34f37d383ef8b4f3083a71068f},"fusion_optics_sar":{"name": "\u041e\u043f\u0442\u0438\u043a\u0430 + \u0420\u0430\u0434\u0430\u0440 (Fusion) \u2014 S1 05.12", "kind": "rgb","layer":tile_layer_d7265b0788273b544a967f48b0837598}};
+  var map = map_0f0e02dbe98f3b353f576a075757175c;
+  var sbs = side_by_side_layers_6acb09428db5db1d35bf63e5a1c44311;
+  var overlays = {"s2_tci":{"name": "TCI (\u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0439 ESA) \u2014 03.12", "kind": "rgb","layer":tile_layer_51071b1d6b3cf6d11aa9e3aaeb603bc0},"s2_ndsi":{"name": "NDSI \u2014 03.12", "kind": "index","layer":tile_layer_8d9754246b8800374eb65eb65dc691d1},"landsat_tci_20261028":{"name": "TCI (Landsat) \u2014 28.10", "kind": "rgb","layer":tile_layer_6a4618399137dd07a50efbec5a39f6ad},"landsat_ndsi_20261028":{"name": "NDSI (Landsat) \u2014 28.10", "kind": "index","layer":tile_layer_c3867ac842383c8c5d14d129b2365af0},"landsat_tci_20261027":{"name": "TCI (Landsat) \u2014 27.10", "kind": "rgb","layer":tile_layer_a90054e3b1b733e327875c09a58018cc},"landsat_ndsi_20261027":{"name": "NDSI (Landsat) \u2014 27.10", "kind": "index","layer":tile_layer_815a7bd017d9a9cf640b4ba55c3ed8e9},"landsat_tci_20261026":{"name": "TCI (Landsat) \u2014 26.10", "kind": "rgb","layer":tile_layer_937986428fec1f84d8ddf0fef9d9c2ff},"landsat_ndsi_20261026":{"name": "NDSI (Landsat) \u2014 26.10", "kind": "index","layer":tile_layer_8f738a5f8279196e6c1f76363be84b5e},"modis_lst_day_20261203":{"name": "\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u0434\u0435\u043d\u044c \u2014 03.12", "kind": "single","layer":tile_layer_3c3fb0ade6626ca5cf42d4cde29bc31a},"modis_lst_night_20261203":{"name": "\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u043d\u043e\u0447\u044c \u2014 03.12", "kind": "single","layer":tile_layer_a74006bff8eaf5319e88fb99ed93146d},"s1_vv_db_20261205":{"name": "VV, \u0434\u0411 \u2014 05.12", "kind": "single","layer":tile_layer_2fdd97eb6977b1d6979ea288e29162af},"s1_vh_db_20261205":{"name": "VH, \u0434\u0411 \u2014 05.12", "kind": "single","layer":tile_layer_78a3d2e9ca2511f4420b6cfb3032278c},"s1_dualpol_rgb_20261205":{"name": "Dual-Pol RGB \u2014 05.12", "kind": "rgb","layer":tile_layer_2434b971eb28c020943480c414cdc129},"s1_vv_db_20261123":{"name": "VV, \u0434\u0411 \u2014 23.11", "kind": "single","layer":tile_layer_57a6ea14077e6d167a8cc35a707e800f},"s1_vh_db_20261123":{"name": "VH, \u0434\u0411 \u2014 23.11", "kind": "single","layer":tile_layer_73317ddd38128b43eecfb3bcb955d656},"s1_dualpol_rgb_20261123":{"name": "Dual-Pol RGB \u2014 23.11", "kind": "rgb","layer":tile_layer_a0ce80be1f01d94c9fbbc441a2c6a3a0},"nisar_hh_db_20261130":{"name": "HH, \u0434\u0411 \u2014 30.11", "kind": "single","layer":tile_layer_9abe79a45a1e6fae9054b1774ba749fa},"nisar_hv_db_20261130":{"name": "HV, \u0434\u0411 \u2014 30.11", "kind": "single","layer":tile_layer_4552f4611126f3bdacc3e83a9e9df987},"nisar_dualpol_rgb_20261130":{"name": "Dual-Pol RGB \u2014 30.11", "kind": "rgb","layer":tile_layer_526db72e72f2e64dad7aa209726dc6c9},"nisar_hh_db_20261207":{"name": "HH, \u0434\u0411 \u2014 07.12", "kind": "single","layer":tile_layer_0fe5a3db210fec526b77043f5987426a},"nisar_hv_db_20261207":{"name": "HV, \u0434\u0411 \u2014 07.12", "kind": "single","layer":tile_layer_4273ed85d6ccd23aabcaab1d2fa9307d},"nisar_dualpol_rgb_20261207":{"name": "Dual-Pol RGB \u2014 07.12", "kind": "rgb","layer":tile_layer_c0a13d28fe7b7446aebf7fc83cd9e618},"fusion_optics_sar":{"name": "\u041e\u043f\u0442\u0438\u043a\u0430 + \u0420\u0430\u0434\u0430\u0440 (Fusion) \u2014 S1 05.12", "kind": "rgb","layer":tile_layer_e824bde540b818c08c024ae9f782bd56}};
   var panelHtml = "\n<div class=\"kama-title\">\u0421\u043b\u043e\u0438 \u0438 \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u0435</div>\n<label class=\"kama-row\"><input type=\"checkbox\" id=\"kama-sbs-on\"> \u0428\u0442\u043e\u0440\u043a\u0430 \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044f (Split-Map)</label>\n<div class=\"kama-row\"><span>\u0421\u043b\u0435\u0432\u0430</span><select id=\"kama-sbs-left\"></select></div>\n<div class=\"kama-row\"><span>\u0421\u043f\u0440\u0430\u0432\u0430</span><select id=\"kama-sbs-right\"></select></div>\n<hr class=\"kama-hr\">\n<div class=\"kama-row\"><span>\u0421\u043b\u043e\u0439</span><select id=\"kama-opacity-layer\"></select></div>\n<div class=\"kama-row\"><span>\u041f\u0440\u043e\u0437\u0440\u0430\u0447\u043d\u043e\u0441\u0442\u044c</span><input type=\"range\" id=\"kama-opacity\" min=\"0\" max=\"100\" value=\"100\"></div>\n";
   var LEFT_ID = "s2_tci";
   var RIGHT_ID = "s1_dualpol_rgb_20261205";
@@ -368,14 +373,14 @@
 
 });</script>
     
-            <div class="folium-map" id="map_76c7f36a667a836e8d25f8907a139a83" ></div>
+            <div class="folium-map" id="map_0f0e02dbe98f3b353f576a075757175c" ></div>
         
 </body>
 <script>
     
     
-            var map_76c7f36a667a836e8d25f8907a139a83 = L.map(
-                "map_76c7f36a667a836e8d25f8907a139a83",
+            var map_0f0e02dbe98f3b353f576a075757175c = L.map(
+                "map_0f0e02dbe98f3b353f576a075757175c",
                 {
                     center: [58.325, 56.35],
                     crs: L.CRS.EPSG3857,
@@ -388,13 +393,13 @@
 
                 }
             );
-            L.control.scale().addTo(map_76c7f36a667a836e8d25f8907a139a83);
+            L.control.scale().addTo(map_0f0e02dbe98f3b353f576a075757175c);
 
             
 
         
     
-            var tile_layer_01c8719e7e463bc03e8d62f35ecbede1 = L.tileLayer(
+            var tile_layer_504dffa1df96386d412928ce991f45ac = L.tileLayer(
                 "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
                 {
   "minZoom": 0,
@@ -411,10 +416,10 @@
             );
         
     
-            tile_layer_01c8719e7e463bc03e8d62f35ecbede1.addTo(map_76c7f36a667a836e8d25f8907a139a83);
+            tile_layer_504dffa1df96386d412928ce991f45ac.addTo(map_0f0e02dbe98f3b353f576a075757175c);
         
     
-            var tile_layer_44e237466235eb6a170709505d5ba0e5 = L.tileLayer(
+            var tile_layer_43d47b40d5ab755ed6a909ec0aeaa917 = L.tileLayer(
                 "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
                 {
   "minZoom": 0,
@@ -431,7 +436,7 @@
             );
         
     
-            var tile_layer_9c103e9540d8ba1981e09b22684e889a = L.tileLayer(
+            var tile_layer_c55708bcfcf58668d22f08d3bb3ce1d6 = L.tileLayer(
                 "https://tile.openstreetmap.de/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
@@ -448,7 +453,7 @@
             );
         
     
-            var tile_layer_d4283c5c2a131a4ab1440b745b5f6959 = L.tileLayer(
+            var tile_layer_51071b1d6b3cf6d11aa9e3aaeb603bc0 = L.tileLayer(
                 "data/tiles/s2_tci/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -475,10 +480,10 @@
             );
         
     
-            tile_layer_d4283c5c2a131a4ab1440b745b5f6959.addTo(map_76c7f36a667a836e8d25f8907a139a83);
+            tile_layer_51071b1d6b3cf6d11aa9e3aaeb603bc0.addTo(map_0f0e02dbe98f3b353f576a075757175c);
         
     
-            var tile_layer_d8bf916264459619a6aea5a97e4a435a = L.tileLayer(
+            var tile_layer_8d9754246b8800374eb65eb65dc691d1 = L.tileLayer(
                 "data/tiles/s2_ndsi/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -505,7 +510,7 @@
             );
         
     
-            var tile_layer_a133c6cdd10e5afaa04be21d4587d956 = L.tileLayer(
+            var tile_layer_6a4618399137dd07a50efbec5a39f6ad = L.tileLayer(
                 "data/tiles/landsat_tci_20261028/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -532,7 +537,7 @@
             );
         
     
-            var tile_layer_c09020a6bba6f56dd90b8c7e35cfcdbf = L.tileLayer(
+            var tile_layer_c3867ac842383c8c5d14d129b2365af0 = L.tileLayer(
                 "data/tiles/landsat_ndsi_20261028/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -559,7 +564,7 @@
             );
         
     
-            var tile_layer_6608fb23bd0b8ea805dbb8e3a7b0b45e = L.tileLayer(
+            var tile_layer_a90054e3b1b733e327875c09a58018cc = L.tileLayer(
                 "data/tiles/landsat_tci_20261027/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -586,7 +591,7 @@
             );
         
     
-            var tile_layer_a87eadfa77f5ac6acbacd92ef56fa690 = L.tileLayer(
+            var tile_layer_815a7bd017d9a9cf640b4ba55c3ed8e9 = L.tileLayer(
                 "data/tiles/landsat_ndsi_20261027/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -613,7 +618,7 @@
             );
         
     
-            var tile_layer_a62578641d1d1710515ed5bc032917a7 = L.tileLayer(
+            var tile_layer_937986428fec1f84d8ddf0fef9d9c2ff = L.tileLayer(
                 "data/tiles/landsat_tci_20261026/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -640,7 +645,7 @@
             );
         
     
-            var tile_layer_a77d36525a0c6e4b20825645b45a117a = L.tileLayer(
+            var tile_layer_8f738a5f8279196e6c1f76363be84b5e = L.tileLayer(
                 "data/tiles/landsat_ndsi_20261026/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -667,7 +672,7 @@
             );
         
     
-            var tile_layer_459c6ad43d68d9d464d77554aa5ca784 = L.tileLayer(
+            var tile_layer_3c3fb0ade6626ca5cf42d4cde29bc31a = L.tileLayer(
                 "data/tiles/modis_lst_day_20261203/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -694,7 +699,7 @@
             );
         
     
-            var tile_layer_ced0d2661dd12483ae575b159c9cf969 = L.tileLayer(
+            var tile_layer_a74006bff8eaf5319e88fb99ed93146d = L.tileLayer(
                 "data/tiles/modis_lst_night_20261203/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -721,7 +726,7 @@
             );
         
     
-            var tile_layer_40530506c148dac7e60de3f8ec54c1b6 = L.tileLayer(
+            var tile_layer_2fdd97eb6977b1d6979ea288e29162af = L.tileLayer(
                 "data/tiles/s1_vv_db_20261205/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -748,7 +753,7 @@
             );
         
     
-            var tile_layer_6960e54581aaa8afc5857c2056ef3870 = L.tileLayer(
+            var tile_layer_78a3d2e9ca2511f4420b6cfb3032278c = L.tileLayer(
                 "data/tiles/s1_vh_db_20261205/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -775,7 +780,7 @@
             );
         
     
-            var tile_layer_8a38992e14abdc88d3e05a5ef7921b0c = L.tileLayer(
+            var tile_layer_2434b971eb28c020943480c414cdc129 = L.tileLayer(
                 "data/tiles/s1_dualpol_rgb_20261205/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -802,7 +807,7 @@
             );
         
     
-            var tile_layer_8a4d5d30b4a4f55e7d6e5df373186ca7 = L.tileLayer(
+            var tile_layer_57a6ea14077e6d167a8cc35a707e800f = L.tileLayer(
                 "data/tiles/s1_vv_db_20261123/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -829,7 +834,7 @@
             );
         
     
-            var tile_layer_102316fee74fe9f375e88a24fff292a8 = L.tileLayer(
+            var tile_layer_73317ddd38128b43eecfb3bcb955d656 = L.tileLayer(
                 "data/tiles/s1_vh_db_20261123/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -856,7 +861,7 @@
             );
         
     
-            var tile_layer_a4985465928746c8b955500031f29027 = L.tileLayer(
+            var tile_layer_a0ce80be1f01d94c9fbbc441a2c6a3a0 = L.tileLayer(
                 "data/tiles/s1_dualpol_rgb_20261123/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -883,7 +888,7 @@
             );
         
     
-            var tile_layer_5be4baf216619c330b1dac8b5d7e8afb = L.tileLayer(
+            var tile_layer_9abe79a45a1e6fae9054b1774ba749fa = L.tileLayer(
                 "data/tiles/nisar_hh_db_20261130/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -910,7 +915,7 @@
             );
         
     
-            var tile_layer_88f2be8d6a39ad05a358b834213e0a07 = L.tileLayer(
+            var tile_layer_4552f4611126f3bdacc3e83a9e9df987 = L.tileLayer(
                 "data/tiles/nisar_hv_db_20261130/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -937,7 +942,7 @@
             );
         
     
-            var tile_layer_b75f2db566a523426cceda3d210c8056 = L.tileLayer(
+            var tile_layer_526db72e72f2e64dad7aa209726dc6c9 = L.tileLayer(
                 "data/tiles/nisar_dualpol_rgb_20261130/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -964,7 +969,7 @@
             );
         
     
-            var tile_layer_b66ca38545b0211517fc54c15e13a230 = L.tileLayer(
+            var tile_layer_0fe5a3db210fec526b77043f5987426a = L.tileLayer(
                 "data/tiles/nisar_hh_db_20261207/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -991,7 +996,7 @@
             );
         
     
-            var tile_layer_a4f8fd8d9246be946b06d6cdabbcf478 = L.tileLayer(
+            var tile_layer_4273ed85d6ccd23aabcaab1d2fa9307d = L.tileLayer(
                 "data/tiles/nisar_hv_db_20261207/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -1018,7 +1023,7 @@
             );
         
     
-            var tile_layer_28514c34f37d383ef8b4f3083a71068f = L.tileLayer(
+            var tile_layer_c0a13d28fe7b7446aebf7fc83cd9e618 = L.tileLayer(
                 "data/tiles/nisar_dualpol_rgb_20261207/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -1045,7 +1050,7 @@
             );
         
     
-            var tile_layer_d7265b0788273b544a967f48b0837598 = L.tileLayer(
+            var tile_layer_e824bde540b818c08c024ae9f782bd56 = L.tileLayer(
                 "data/tiles/fusion_optics_sar/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -1072,38 +1077,38 @@
             );
         
     
-            var feature_group_6ff3c59a572aaa899eda2a8360447340 = L.featureGroup(
+            var feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b = L.featureGroup(
                 {
 }
             );
         
     
-            var circle_marker_d6417941af2edddc89b9309e2cea0799 = L.circleMarker(
+            var circle_marker_dff6fe92f03523d4e55f291ac7fcdbcf = L.circleMarker(
                 [58.027, 56.759],
                 {"bubblingMouseEvents": true, "color": "#1e6fd9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1e6fd9", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
-            ).addTo(feature_group_6ff3c59a572aaa899eda2a8360447340);
+            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
         
     
-        var popup_6bd7ac58c3e2d6d6a12a18454c7723b7 = L.popup({
+        var popup_cdb603ba80cb0b4631d5b0677474802e = L.popup({
   "maxWidth": 330,
 });
 
         
             
-                var html_28f44ac39e4dbc6c4f3057ddf97430db = $(`<div id="html_28f44ac39e4dbc6c4f3057ddf97430db" style="width: 100.0%; height: 100.0%;"><b>Мост в пос. Сылва</b><br><i>информация</i><br>Граница между более старым заснеженным льдом выше по течению и свежим льдом ниже.<br><small>58.0270 N, 56.7590 E</small></div>`)[0];
-                popup_6bd7ac58c3e2d6d6a12a18454c7723b7.setContent(html_28f44ac39e4dbc6c4f3057ddf97430db);
+                var html_37789959c1e4d02ecb2f07b10e0e4616 = $(`<div id="html_37789959c1e4d02ecb2f07b10e0e4616" style="width: 100.0%; height: 100.0%;"><b>Сылвенский залив</b><br><i>информация</i><br>Граница между более старым заснеженным льдом выше по течению и свежим льдом ниже.<br><small>58.0270 N, 56.7590 E</small></div>`)[0];
+                popup_cdb603ba80cb0b4631d5b0677474802e.setContent(html_37789959c1e4d02ecb2f07b10e0e4616);
             
         
 
-        circle_marker_d6417941af2edddc89b9309e2cea0799.bindPopup(popup_6bd7ac58c3e2d6d6a12a18454c7723b7)
+        circle_marker_dff6fe92f03523d4e55f291ac7fcdbcf.bindPopup(popup_cdb603ba80cb0b4631d5b0677474802e)
         ;
 
         
     
     
-            circle_marker_d6417941af2edddc89b9309e2cea0799.bindTooltip(
+            circle_marker_dff6fe92f03523d4e55f291ac7fcdbcf.bindTooltip(
                 `<div>
-                     Мост в пос. Сылва
+                     Сылвенский залив
                  </div>`,
                 {
   "sticky": true,
@@ -1111,32 +1116,32 @@
             );
         
     
-            var circle_marker_1df01d78cf7460540edcc9e946cf878b = L.circleMarker(
+            var circle_marker_5a17606105269cbf4b913c77f9ebfd37 = L.circleMarker(
                 [58.135, 56.37],
                 {"bubblingMouseEvents": true, "color": "#e08a00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e08a00", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
-            ).addTo(feature_group_6ff3c59a572aaa899eda2a8360447340);
+            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
         
     
-        var popup_b30778e4c417d510fc0e3533c4889784 = L.popup({
+        var popup_fd32d87b2a7baa039faf087428157834 = L.popup({
   "maxWidth": 330,
 });
 
         
             
-                var html_3d69f8d6b5491a503853d64e9c9250ef = $(`<div id="html_3d69f8d6b5491a503853d64e9c9250ef" style="width: 100.0%; height: 100.0%;"><b>Голованово / Левшино (ж-д мост через Чусовую)</b><br><i>осторожно</i><br>Зона поступления тёплой воды — тонкий лёд и полыньи.<br><small>58.1350 N, 56.3700 E</small></div>`)[0];
-                popup_b30778e4c417d510fc0e3533c4889784.setContent(html_3d69f8d6b5491a503853d64e9c9250ef);
+                var html_3a85c8308c566beb36236cedaa10f491 = $(`<div id="html_3a85c8308c566beb36236cedaa10f491" style="width: 100.0%; height: 100.0%;"><b>Левшино / шлюзы КамГЭС</b><br><i>осторожно</i><br>Зона поступления тёплой воды — тонкий лёд и полыньи.<br><small>58.1350 N, 56.3700 E</small></div>`)[0];
+                popup_fd32d87b2a7baa039faf087428157834.setContent(html_3a85c8308c566beb36236cedaa10f491);
             
         
 
-        circle_marker_1df01d78cf7460540edcc9e946cf878b.bindPopup(popup_b30778e4c417d510fc0e3533c4889784)
+        circle_marker_5a17606105269cbf4b913c77f9ebfd37.bindPopup(popup_fd32d87b2a7baa039faf087428157834)
         ;
 
         
     
     
-            circle_marker_1df01d78cf7460540edcc9e946cf878b.bindTooltip(
+            circle_marker_5a17606105269cbf4b913c77f9ebfd37.bindTooltip(
                 `<div>
-                     Голованово / Левшино (ж-д мост через Чусовую)
+                     Левшино / шлюзы КамГЭС
                  </div>`,
                 {
   "sticky": true,
@@ -1144,38 +1149,38 @@
             );
         
     
-            var circle_17f9f3254631143547e208148f9a6a34 = L.circle(
+            var circle_f622bd959ebb2761dcb528a75fd1e2a6 = L.circle(
                 [58.135, 56.37],
                 {"bubblingMouseEvents": true, "color": "#e08a00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e08a00", "fillOpacity": 0.08, "fillRule": "evenodd", "interactive": false, "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500.0, "stroke": true, "weight": 1}
-            ).addTo(feature_group_6ff3c59a572aaa899eda2a8360447340);
+            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
         
     
-            var circle_marker_825a9899d71450387042d779e3e2acd9 = L.circleMarker(
+            var circle_marker_63108c5f010905a676296f3bf3834594 = L.circleMarker(
                 [58.13, 56.34],
                 {"bubblingMouseEvents": true, "color": "#c62828", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c62828", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
-            ).addTo(feature_group_6ff3c59a572aaa899eda2a8360447340);
+            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
         
     
-        var popup_ac6ce87323ca625fd16d9734a73683cc = L.popup({
+        var popup_ab5ef842ee7c09cb36c5c7877c3f557b = L.popup({
   "maxWidth": 330,
 });
 
         
             
-                var html_6161b82089ca5a7670a2563d67a27b14 = $(`<div id="html_6161b82089ca5a7670a2563d67a27b14" style="width: 100.0%; height: 100.0%;"><b>Нижняя часть Чусовского залива (автомост — Переволоки)</b><br><i>повышенная опасность</i><br>Зона повышенной опасности — тёплый шлейф Пермской ГРЭС, частые провалы.<br><small>58.1300 N, 56.3400 E</small></div>`)[0];
-                popup_ac6ce87323ca625fd16d9734a73683cc.setContent(html_6161b82089ca5a7670a2563d67a27b14);
+                var html_7f11a70fff5ce6bcbe8f276a433891ee = $(`<div id="html_7f11a70fff5ce6bcbe8f276a433891ee" style="width: 100.0%; height: 100.0%;"><b>Чусовской залив, низовье</b><br><i>повышенная опасность</i><br>Зона повышенной опасности — тёплый шлейф Пермской ГРЭС, частые провалы.<br><small>58.1300 N, 56.3400 E</small></div>`)[0];
+                popup_ab5ef842ee7c09cb36c5c7877c3f557b.setContent(html_7f11a70fff5ce6bcbe8f276a433891ee);
             
         
 
-        circle_marker_825a9899d71450387042d779e3e2acd9.bindPopup(popup_ac6ce87323ca625fd16d9734a73683cc)
+        circle_marker_63108c5f010905a676296f3bf3834594.bindPopup(popup_ab5ef842ee7c09cb36c5c7877c3f557b)
         ;
 
         
     
     
-            circle_marker_825a9899d71450387042d779e3e2acd9.bindTooltip(
+            circle_marker_63108c5f010905a676296f3bf3834594.bindTooltip(
                 `<div>
-                     Нижняя часть Чусовского залива (автомост — Переволоки)
+                     Чусовской залив, низовье
                  </div>`,
                 {
   "sticky": true,
@@ -1183,36 +1188,36 @@
             );
         
     
-            var circle_aca8cee1a6cbaea82dbf6c60a7f5d61a = L.circle(
+            var circle_55d32de771c8c854791c54159c577fb1 = L.circle(
                 [58.13, 56.34],
                 {"bubblingMouseEvents": true, "color": "#c62828", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c62828", "fillOpacity": 0.08, "fillRule": "evenodd", "interactive": false, "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2500.0, "stroke": true, "weight": 1}
-            ).addTo(feature_group_6ff3c59a572aaa899eda2a8360447340);
+            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
         
     
-            var circle_marker_f26c97f73ec9201fe40fb809b6b0efdc = L.circleMarker(
+            var circle_marker_3a963cddc98defc2e3b66a9d8a883281 = L.circleMarker(
                 [58.46, 56.41],
                 {"bubblingMouseEvents": true, "color": "#c62828", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c62828", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
-            ).addTo(feature_group_6ff3c59a572aaa899eda2a8360447340);
+            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
         
     
-        var popup_0526646a3e858eb53eb3d30febf30331 = L.popup({
+        var popup_1af14b73eed1e4ef84993a0bfb6a0336 = L.popup({
   "maxWidth": 330,
 });
 
         
             
-                var html_2876d83738dd9d60e7cf6a59ec0f9272 = $(`<div id="html_2876d83738dd9d60e7cf6a59ec0f9272" style="width: 100.0%; height: 100.0%;"><b>Участок Камы от Пермской ГРЭС до Добрянки</b><br><i>повышенная опасность</i><br>Зона повышенной опасности — подогретая вода, минимальная толщина льда, полыньи.<br><small>58.4600 N, 56.4100 E</small></div>`)[0];
-                popup_0526646a3e858eb53eb3d30febf30331.setContent(html_2876d83738dd9d60e7cf6a59ec0f9272);
+                var html_8db0c7ef35ce45a8e591f9a0d3760958 = $(`<div id="html_8db0c7ef35ce45a8e591f9a0d3760958" style="width: 100.0%; height: 100.0%;"><b>Участок Камы от Пермской ГРЭС до Добрянки</b><br><i>повышенная опасность</i><br>Зона повышенной опасности — подогретая вода, минимальная толщина льда, полыньи.<br><small>58.4600 N, 56.4100 E</small></div>`)[0];
+                popup_1af14b73eed1e4ef84993a0bfb6a0336.setContent(html_8db0c7ef35ce45a8e591f9a0d3760958);
             
         
 
-        circle_marker_f26c97f73ec9201fe40fb809b6b0efdc.bindPopup(popup_0526646a3e858eb53eb3d30febf30331)
+        circle_marker_3a963cddc98defc2e3b66a9d8a883281.bindPopup(popup_1af14b73eed1e4ef84993a0bfb6a0336)
         ;
 
         
     
     
-            circle_marker_f26c97f73ec9201fe40fb809b6b0efdc.bindTooltip(
+            circle_marker_3a963cddc98defc2e3b66a9d8a883281.bindTooltip(
                 `<div>
                      Участок Камы от Пермской ГРЭС до Добрянки
                  </div>`,
@@ -1222,13 +1227,13 @@
             );
         
     
-            var poly_line_1718fdec34ac8771d421495fb4747a12 = L.polyline(
+            var poly_line_e2ffe269d66c3072e33c02102d6f0470 = L.polyline(
                 [[58.497, 56.345], [58.468, 56.417]],
                 {"bubblingMouseEvents": true, "color": "#c62828", "dashArray": "6,4", "dashOffset": null, "fill": false, "fillColor": "#c62828", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
-            ).addTo(feature_group_6ff3c59a572aaa899eda2a8360447340);
+            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
         
     
-            poly_line_1718fdec34ac8771d421495fb4747a12.bindTooltip(
+            poly_line_e2ffe269d66c3072e33c02102d6f0470.bindTooltip(
                 `<div>
                      Участок Камы от Пермской ГРЭС до Добрянки
                  </div>`,
@@ -1238,42 +1243,42 @@
             );
         
     
-            var circle_4729868b5831a8402c8f08f2b9a4766e = L.circle(
+            var circle_48f73a7139fd0f402a2b66d29651fe81 = L.circle(
                 [58.497, 56.345],
                 {"bubblingMouseEvents": true, "color": "#c62828", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c62828", "fillOpacity": 0.08, "fillRule": "evenodd", "interactive": false, "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000.0, "stroke": true, "weight": 1}
-            ).addTo(feature_group_6ff3c59a572aaa899eda2a8360447340);
+            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
         
     
-            var circle_555b446ed37d33d45649fa298d330f53 = L.circle(
+            var circle_31781acd23727d7c5772ca461df670be = L.circle(
                 [58.468, 56.417],
                 {"bubblingMouseEvents": true, "color": "#c62828", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c62828", "fillOpacity": 0.08, "fillRule": "evenodd", "interactive": false, "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000.0, "stroke": true, "weight": 1}
-            ).addTo(feature_group_6ff3c59a572aaa899eda2a8360447340);
+            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
         
     
-            var circle_marker_f9529eae7af134ef27cf51a3307a89af = L.circleMarker(
+            var circle_marker_ef37e2bb50c3fe2fee14cbd5f0b3de38 = L.circleMarker(
                 [58.5, 56.1],
                 {"bubblingMouseEvents": true, "color": "#e08a00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e08a00", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
-            ).addTo(feature_group_6ff3c59a572aaa899eda2a8360447340);
+            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
         
     
-        var popup_db56f4a2f21e3942a0b06658a6e3d953 = L.popup({
+        var popup_569d020e504a74815f8ff589d0b18e50 = L.popup({
   "maxWidth": 330,
 });
 
         
             
-                var html_5ddc49faf315b6d4f04b1868e15dd451 = $(`<div id="html_5ddc49faf315b6d4f04b1868e15dd451" style="width: 100.0%; height: 100.0%;"><b>Слудка / нижняя часть Обвинского залива</b><br><i>осторожно</i><br>Участки прозрачного чёрного льда.<br><small>58.5000 N, 56.1000 E</small></div>`)[0];
-                popup_db56f4a2f21e3942a0b06658a6e3d953.setContent(html_5ddc49faf315b6d4f04b1868e15dd451);
+                var html_000c2016731b63d61c8faab0f6e5a333 = $(`<div id="html_000c2016731b63d61c8faab0f6e5a333" style="width: 100.0%; height: 100.0%;"><b>Слудка / нижняя часть Обвинского залива</b><br><i>осторожно</i><br>Участки прозрачного чёрного льда.<br><small>58.5000 N, 56.1000 E</small></div>`)[0];
+                popup_569d020e504a74815f8ff589d0b18e50.setContent(html_000c2016731b63d61c8faab0f6e5a333);
             
         
 
-        circle_marker_f9529eae7af134ef27cf51a3307a89af.bindPopup(popup_db56f4a2f21e3942a0b06658a6e3d953)
+        circle_marker_ef37e2bb50c3fe2fee14cbd5f0b3de38.bindPopup(popup_569d020e504a74815f8ff589d0b18e50)
         ;
 
         
     
     
-            circle_marker_f9529eae7af134ef27cf51a3307a89af.bindTooltip(
+            circle_marker_ef37e2bb50c3fe2fee14cbd5f0b3de38.bindTooltip(
                 `<div>
                      Слудка / нижняя часть Обвинского залива
                  </div>`,
@@ -1283,91 +1288,91 @@
             );
         
     
-            feature_group_6ff3c59a572aaa899eda2a8360447340.addTo(map_76c7f36a667a836e8d25f8907a139a83);
+            feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b.addTo(map_0f0e02dbe98f3b353f576a075757175c);
         
     
 
             L.control.groupedLayers(
                 {
-                    "Esri World Imagery" : tile_layer_01c8719e7e463bc03e8d62f35ecbede1,
-                    "Esri World Street Map" : tile_layer_44e237466235eb6a170709505d5ba0e5,
-                    "OpenStreetMap (DE)" : tile_layer_9c103e9540d8ba1981e09b22684e889a,
+                    "Esri World Imagery" : tile_layer_504dffa1df96386d412928ce991f45ac,
+                    "Esri World Street Map" : tile_layer_43d47b40d5ab755ed6a909ec0aeaa917,
+                    "OpenStreetMap (DE)" : tile_layer_c55708bcfcf58668d22f08d3bb3ce1d6,
                 },
                 {
                     "Sentinel-2" : {
-                        "TCI (\u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0439 ESA) \u2014 03.12" : tile_layer_d4283c5c2a131a4ab1440b745b5f6959,
-                        "NDSI \u2014 03.12" : tile_layer_d8bf916264459619a6aea5a97e4a435a,
+                        "TCI (\u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0439 ESA) \u2014 03.12" : tile_layer_51071b1d6b3cf6d11aa9e3aaeb603bc0,
+                        "NDSI \u2014 03.12" : tile_layer_8d9754246b8800374eb65eb65dc691d1,
                     },
                     "Landsat" : {
-                        "TCI (Landsat) \u2014 28.10" : tile_layer_a133c6cdd10e5afaa04be21d4587d956,
-                        "NDSI (Landsat) \u2014 28.10" : tile_layer_c09020a6bba6f56dd90b8c7e35cfcdbf,
-                        "TCI (Landsat) \u2014 27.10" : tile_layer_6608fb23bd0b8ea805dbb8e3a7b0b45e,
-                        "NDSI (Landsat) \u2014 27.10" : tile_layer_a87eadfa77f5ac6acbacd92ef56fa690,
-                        "TCI (Landsat) \u2014 26.10" : tile_layer_a62578641d1d1710515ed5bc032917a7,
-                        "NDSI (Landsat) \u2014 26.10" : tile_layer_a77d36525a0c6e4b20825645b45a117a,
+                        "TCI (Landsat) \u2014 28.10" : tile_layer_6a4618399137dd07a50efbec5a39f6ad,
+                        "NDSI (Landsat) \u2014 28.10" : tile_layer_c3867ac842383c8c5d14d129b2365af0,
+                        "TCI (Landsat) \u2014 27.10" : tile_layer_a90054e3b1b733e327875c09a58018cc,
+                        "NDSI (Landsat) \u2014 27.10" : tile_layer_815a7bd017d9a9cf640b4ba55c3ed8e9,
+                        "TCI (Landsat) \u2014 26.10" : tile_layer_937986428fec1f84d8ddf0fef9d9c2ff,
+                        "NDSI (Landsat) \u2014 26.10" : tile_layer_8f738a5f8279196e6c1f76363be84b5e,
                     },
                     "MODIS Aqua" : {
-                        "\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u0434\u0435\u043d\u044c \u2014 03.12" : tile_layer_459c6ad43d68d9d464d77554aa5ca784,
-                        "\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u043d\u043e\u0447\u044c \u2014 03.12" : tile_layer_ced0d2661dd12483ae575b159c9cf969,
+                        "\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u0434\u0435\u043d\u044c \u2014 03.12" : tile_layer_3c3fb0ade6626ca5cf42d4cde29bc31a,
+                        "\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u043d\u043e\u0447\u044c \u2014 03.12" : tile_layer_a74006bff8eaf5319e88fb99ed93146d,
                     },
                     "Sentinel-1" : {
-                        "VV, \u0434\u0411 \u2014 05.12" : tile_layer_40530506c148dac7e60de3f8ec54c1b6,
-                        "VH, \u0434\u0411 \u2014 05.12" : tile_layer_6960e54581aaa8afc5857c2056ef3870,
-                        "Dual-Pol RGB \u2014 05.12" : tile_layer_8a38992e14abdc88d3e05a5ef7921b0c,
-                        "VV, \u0434\u0411 \u2014 23.11" : tile_layer_8a4d5d30b4a4f55e7d6e5df373186ca7,
-                        "VH, \u0434\u0411 \u2014 23.11" : tile_layer_102316fee74fe9f375e88a24fff292a8,
-                        "Dual-Pol RGB \u2014 23.11" : tile_layer_a4985465928746c8b955500031f29027,
+                        "VV, \u0434\u0411 \u2014 05.12" : tile_layer_2fdd97eb6977b1d6979ea288e29162af,
+                        "VH, \u0434\u0411 \u2014 05.12" : tile_layer_78a3d2e9ca2511f4420b6cfb3032278c,
+                        "Dual-Pol RGB \u2014 05.12" : tile_layer_2434b971eb28c020943480c414cdc129,
+                        "VV, \u0434\u0411 \u2014 23.11" : tile_layer_57a6ea14077e6d167a8cc35a707e800f,
+                        "VH, \u0434\u0411 \u2014 23.11" : tile_layer_73317ddd38128b43eecfb3bcb955d656,
+                        "Dual-Pol RGB \u2014 23.11" : tile_layer_a0ce80be1f01d94c9fbbc441a2c6a3a0,
                     },
                     "NISAR" : {
-                        "HH, \u0434\u0411 \u2014 30.11" : tile_layer_5be4baf216619c330b1dac8b5d7e8afb,
-                        "HV, \u0434\u0411 \u2014 30.11" : tile_layer_88f2be8d6a39ad05a358b834213e0a07,
-                        "Dual-Pol RGB \u2014 30.11" : tile_layer_b75f2db566a523426cceda3d210c8056,
-                        "HH, \u0434\u0411 \u2014 07.12" : tile_layer_b66ca38545b0211517fc54c15e13a230,
-                        "HV, \u0434\u0411 \u2014 07.12" : tile_layer_a4f8fd8d9246be946b06d6cdabbcf478,
-                        "Dual-Pol RGB \u2014 07.12" : tile_layer_28514c34f37d383ef8b4f3083a71068f,
+                        "HH, \u0434\u0411 \u2014 30.11" : tile_layer_9abe79a45a1e6fae9054b1774ba749fa,
+                        "HV, \u0434\u0411 \u2014 30.11" : tile_layer_4552f4611126f3bdacc3e83a9e9df987,
+                        "Dual-Pol RGB \u2014 30.11" : tile_layer_526db72e72f2e64dad7aa209726dc6c9,
+                        "HH, \u0434\u0411 \u2014 07.12" : tile_layer_0fe5a3db210fec526b77043f5987426a,
+                        "HV, \u0434\u0411 \u2014 07.12" : tile_layer_4273ed85d6ccd23aabcaab1d2fa9307d,
+                        "Dual-Pol RGB \u2014 07.12" : tile_layer_c0a13d28fe7b7446aebf7fc83cd9e618,
                     },
                     "Fusion" : {
-                        "\u041e\u043f\u0442\u0438\u043a\u0430 + \u0420\u0430\u0434\u0430\u0440 (Fusion) \u2014 S1 05.12" : tile_layer_d7265b0788273b544a967f48b0837598,
+                        "\u041e\u043f\u0442\u0438\u043a\u0430 + \u0420\u0430\u0434\u0430\u0440 (Fusion) \u2014 S1 05.12" : tile_layer_e824bde540b818c08c024ae9f782bd56,
                     },
-                    "\u041e\u043f\u0430\u0441\u043d\u044b\u0435 \u0437\u043e\u043d\u044b" : {
-                        "\u041e\u043f\u0430\u0441\u043d\u044b\u0435 \u0437\u043e\u043d\u044b" : feature_group_6ff3c59a572aaa899eda2a8360447340,
+                    "\u041e\u043f\u0430\u0441\u043d\u044b\u0435 \u0442\u043e\u0447\u043a\u0438" : {
+                        "\u041e\u043f\u0430\u0441\u043d\u044b\u0435 \u0442\u043e\u0447\u043a\u0438" : feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b,
                     },
                 },
                 {
-  "collapsed": false,
+  "collapsed": true,
 },
-            ).addTo(map_76c7f36a667a836e8d25f8907a139a83);
-            tile_layer_102316fee74fe9f375e88a24fff292a8.remove();
-            tile_layer_28514c34f37d383ef8b4f3083a71068f.remove();
-            tile_layer_b75f2db566a523426cceda3d210c8056.remove();
-            tile_layer_a87eadfa77f5ac6acbacd92ef56fa690.remove();
-            tile_layer_a4f8fd8d9246be946b06d6cdabbcf478.remove();
-            tile_layer_40530506c148dac7e60de3f8ec54c1b6.remove();
-            tile_layer_6608fb23bd0b8ea805dbb8e3a7b0b45e.remove();
-            tile_layer_d7265b0788273b544a967f48b0837598.remove();
-            tile_layer_8a38992e14abdc88d3e05a5ef7921b0c.remove();
-            tile_layer_ced0d2661dd12483ae575b159c9cf969.remove();
-            tile_layer_b66ca38545b0211517fc54c15e13a230.remove();
-            tile_layer_5be4baf216619c330b1dac8b5d7e8afb.remove();
-            tile_layer_a62578641d1d1710515ed5bc032917a7.remove();
-            tile_layer_8a4d5d30b4a4f55e7d6e5df373186ca7.remove();
-            tile_layer_d8bf916264459619a6aea5a97e4a435a.remove();
-            tile_layer_a77d36525a0c6e4b20825645b45a117a.remove();
-            tile_layer_459c6ad43d68d9d464d77554aa5ca784.remove();
-            tile_layer_a133c6cdd10e5afaa04be21d4587d956.remove();
-            tile_layer_88f2be8d6a39ad05a358b834213e0a07.remove();
-            tile_layer_a4985465928746c8b955500031f29027.remove();
-            tile_layer_c09020a6bba6f56dd90b8c7e35cfcdbf.remove();
-            tile_layer_6960e54581aaa8afc5857c2056ef3870.remove();
+            ).addTo(map_0f0e02dbe98f3b353f576a075757175c);
+            tile_layer_e824bde540b818c08c024ae9f782bd56.remove();
+            tile_layer_78a3d2e9ca2511f4420b6cfb3032278c.remove();
+            tile_layer_a0ce80be1f01d94c9fbbc441a2c6a3a0.remove();
+            tile_layer_8f738a5f8279196e6c1f76363be84b5e.remove();
+            tile_layer_3c3fb0ade6626ca5cf42d4cde29bc31a.remove();
+            tile_layer_9abe79a45a1e6fae9054b1774ba749fa.remove();
+            tile_layer_4273ed85d6ccd23aabcaab1d2fa9307d.remove();
+            tile_layer_73317ddd38128b43eecfb3bcb955d656.remove();
+            tile_layer_6a4618399137dd07a50efbec5a39f6ad.remove();
+            tile_layer_57a6ea14077e6d167a8cc35a707e800f.remove();
+            tile_layer_8d9754246b8800374eb65eb65dc691d1.remove();
+            tile_layer_4552f4611126f3bdacc3e83a9e9df987.remove();
+            tile_layer_2434b971eb28c020943480c414cdc129.remove();
+            tile_layer_2fdd97eb6977b1d6979ea288e29162af.remove();
+            tile_layer_526db72e72f2e64dad7aa209726dc6c9.remove();
+            tile_layer_0fe5a3db210fec526b77043f5987426a.remove();
+            tile_layer_c0a13d28fe7b7446aebf7fc83cd9e618.remove();
+            tile_layer_c3867ac842383c8c5d14d129b2365af0.remove();
+            tile_layer_937986428fec1f84d8ddf0fef9d9c2ff.remove();
+            tile_layer_a90054e3b1b733e327875c09a58018cc.remove();
+            tile_layer_815a7bd017d9a9cf640b4ba55c3ed8e9.remove();
+            tile_layer_a74006bff8eaf5319e88fb99ed93146d.remove();
 
         
     
-            var side_by_side_layers_e1223a9ccd0c5f93df2563bd2b3f8543 = L.control.sideBySide(
-                tile_layer_d4283c5c2a131a4ab1440b745b5f6959, tile_layer_8a38992e14abdc88d3e05a5ef7921b0c
-            ).addTo(map_76c7f36a667a836e8d25f8907a139a83);
+            var side_by_side_layers_6acb09428db5db1d35bf63e5a1c44311 = L.control.sideBySide(
+                tile_layer_51071b1d6b3cf6d11aa9e3aaeb603bc0, tile_layer_2434b971eb28c020943480c414cdc129
+            ).addTo(map_0f0e02dbe98f3b353f576a075757175c);
         
     
-            map_76c7f36a667a836e8d25f8907a139a83.fitBounds(
+            map_0f0e02dbe98f3b353f576a075757175c.fitBounds(
                 [[58.0, 55.85], [58.65, 56.85]],
                 {}
             );
