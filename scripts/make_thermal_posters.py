@@ -1,0 +1,138 @@
+"""Два плаката для соцсетей: ASTER (утрачен) и MODIS Aqua (работает).
+
+1. ASTER: тепловой канал 90 м, сцена 08.12.2025 (архив) — как мог бы выглядеть мониторинг.
+2. MODIS Aqua: LST 1 км за 03.12.2026, день и ночь — что доступно сейчас.
+
+Запуск: .venv\Scripts\python.exe scripts\make_thermal_posters.py
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import rasterio
+from rasterio.warp import transform as warp_transform
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import kama_common as kc  # noqa: E402
+from aster_thermal_demo import download, find_granule, to_grid  # noqa: E402
+
+POSTER_SIZE = (10.8, 10.8)
+DPI = 100
+
+
+def crop_window(array: np.ndarray, grid: dict, x0: float, x1: float, y0: float, y1: float):
+    """Вырезает область по координатам UTM (км) и возвращает массив и extent (км)."""
+    tf = grid["transform"]
+    col0 = max(int((x0 * 1000.0 - tf.c) / tf.a), 0)
+    col1 = min(int((x1 * 1000.0 - tf.c) / tf.a), grid["width"])
+    row0 = max(int((tf.f - y1 * 1000.0) / tf.a), 0)
+    row1 = min(int((tf.f - y0 * 1000.0) / tf.a), grid["height"])
+    extent = (tf.c / 1000.0 + col0 * tf.a / 1000.0, tf.c / 1000.0 + col1 * tf.a / 1000.0,
+              tf.f / 1000.0 - row1 * tf.a / 1000.0, tf.f / 1000.0 - row0 * tf.a / 1000.0)
+    return array[row0:row1, col0:col1], extent
+
+
+SITE_LABELS = {"golovanovo": "Левшино", "chusovoy_lower": "Переволоки",
+               "kama_gres_dobryanka": "ГРЭС–Добрянка"}
+
+
+def annotate_sites(ax, grid, sites):
+    if not sites:
+        return
+    cols, rows = warp_transform("EPSG:4326", grid["crs"],
+                                [site["lon"] for site in sites], [site["lat"] for site in sites])
+    for index, (site, col, row) in enumerate(zip(sites, cols, rows)):
+        ax.scatter([col / 1000.0], [row / 1000.0], s=70, c="black", marker="+", linewidths=1.6)
+        label = SITE_LABELS.get(site["id"], site["name"][:18])
+        ax.annotate(label, (col / 1000.0, row / 1000.0), fontsize=9,
+                    xytext=(7, 9 if index == 0 else -16), textcoords="offset points",
+                    bbox=dict(boxstyle="round,pad=0.2", fc="white", alpha=0.8, lw=0))
+
+
+def poster_aster(cfg, grid, path: Path) -> None:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    granule = find_granule(kc.aoi_bbox(cfg), "2025-12-08")
+    files = download(granule, kc.RAW_DIR / "aster" / granule["title"], kc.load_earthdata_credentials(cfg).token)
+    celsius = to_grid(files["skt"], grid)
+    chunk, extent = crop_window(celsius, grid, 452, 493, 6428, 6463)
+
+    fig = plt.figure(figsize=POSTER_SIZE, dpi=DPI, facecolor="white")
+    ax = fig.add_axes([0.055, 0.185, 0.70, 0.66])
+    image = ax.imshow(chunk, cmap="RdYlBu_r", vmin=-25, vmax=5, extent=extent, origin="upper",
+                      interpolation="nearest")
+    ax.tick_params(labelsize=9)
+    ax.set_xlabel("X, км (UTM 40N)", fontsize=10)
+    annotate_sites(ax, grid, [site for site in cfg["key_sites"]
+                              if site["id"] in ("golovanovo", "chusovoy_lower")])
+    cax = fig.add_axes([0.79, 0.185, 0.025, 0.66])
+    fig.colorbar(image, cax=cax)
+    cax.set_title("°C", fontsize=11)
+    fig.text(0.055, 0.955, "Что мы потеряли: ASTER",
+             fontsize=24, weight="bold", va="top")
+    fig.text(0.055, 0.905, "90 м, тепловой канал: открытая вода −2…−6 °C, заснеженная суша −18…−20 °C",
+             fontsize=12, va="top")
+    fig.text(0.055, 0.10, "Сцена 08.12.2025, ночной проход (21:37 по Перми). Спутник Terra остановлен — "
+             "новых снимков ASTER 90 м больше не будет.",
+             fontsize=11, va="top", wrap=True)
+    fig.text(0.055, 0.045, "Камское водохранилище, Пермский край", fontsize=10, style="italic", va="top")
+    fig.savefig(path)
+    plt.close(fig)
+    print(f"Сохранено: {path.relative_to(kc.ROOT)}")
+
+
+def read_layer(path: Path) -> np.ndarray:
+    with rasterio.open(path) as src:
+        return src.read(1).astype("float32")
+
+
+def poster_aqua(cfg, grid, path: Path) -> None:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    day = read_layer(kc.LAYER_DIR / "modis_lst_day_20261203.tif")
+    night = read_layer(kc.LAYER_DIR / "modis_lst_night_20261203.tif")
+    tf = grid["transform"]
+    extent = (tf.c / 1000.0, (tf.c + tf.a * grid["width"]) / 1000.0,
+              (tf.f - tf.a * grid["height"]) / 1000.0, tf.f / 1000.0)
+
+    fig = plt.figure(figsize=POSTER_SIZE, dpi=DPI, facecolor="white")
+    axes = [fig.add_axes([0.04, 0.19, 0.42, 0.64]), fig.add_axes([0.49, 0.19, 0.42, 0.64])]
+    for ax, array, label in zip(axes, (day, night), ("день, ~14:30", "ночь, ~01:30")):
+        image = ax.imshow(array, cmap="RdYlBu_r", vmin=-25, vmax=5, extent=extent, origin="upper",
+                          interpolation="nearest")
+        ax.set_title(label, fontsize=13)
+        ax.tick_params(labelsize=8)
+        annotate_sites(ax, grid, [site for site in cfg["key_sites"]
+                                  if site["id"] in ("golovanovo", "chusovoy_lower")])
+    cax = fig.add_axes([0.925, 0.19, 0.018, 0.64])
+    fig.colorbar(image, cax=cax)
+    cax.set_title("°C", fontsize=11)
+    fig.text(0.05, 0.935, "Что осталось: MODIS Aqua", fontsize=24, weight="bold", va="top")
+    fig.text(0.05, 0.885, "1 км, каждый день: тёплое русло и шлейф ГРЭС видны, но грубо и только в ясные дни",
+             fontsize=12, va="top")
+    fig.text(0.05, 0.13, "03.12.2026, день и ночь. Облака вырезаны по маске качества. MODIS на Terra "
+             "остановился 01.12, Aqua продолжает съёмку.",
+             fontsize=11, va="top")
+    fig.text(0.05, 0.075, "Камское водохранилище, Пермский край", fontsize=10, style="italic", va="top")
+    fig.savefig(path)
+    plt.close(fig)
+    print(f"Сохранено: {path.relative_to(kc.ROOT)}")
+
+
+def main() -> None:
+    cfg = kc.load_config()
+    grid = kc.master_grid(cfg)
+    poster_aster(cfg, grid, kc.ROOT / "output" / "vk_poster_aster.png")
+    poster_aqua(cfg, grid, kc.ROOT / "output" / "vk_poster_aqua.png")
+
+
+if __name__ == "__main__":
+    main()

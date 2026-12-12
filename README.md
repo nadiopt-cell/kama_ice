@@ -60,6 +60,7 @@ py -3.11 -m venv .venv
 |---|---|---|---|
 | Sentinel-2 L2A | STAC Microsoft Planetary Computer (запасной — Element84 Earth Search) | ±3 дня, облачность < 40 % | мозаика из нескольких снимков, маска облаков по SCL |
 | Landsat 8/9 L2 (surface reflectance) | STAC Microsoft Planetary Computer (`landsat-c2-l2`) | ±7 дней, запасное ±45 | публикация C2 L2 отстаёт от съёмки на 1–3 недели |
+| MODIS Aqua LST (MYD11A1) | STAC Microsoft Planetary Computer (`modis-11A1-061`) | 1 км, по датам из конфига | только Aqua: MODIS на Terra остановился 01.12.2026 |
 | Sentinel-1 GRD IW VV+VH | ASF DAAC (`asf_search`) | ±2 дня, запасное ±12 | над AOI пролёты раз в 12 дней |
 | NISAR GCOV (HH/HV или VV/VH) | ASF DAAC (`asf_search`) | ±6 дней, запасное ±12 (по ТЗ) | 12-дневный цикл повторения орбиты |
 | Маска воды | OpenStreetMap / Geofabrik, `gis_osm_water_a_free_1.shp` | — | запасной источник — JRC Global Surface Water |
@@ -76,6 +77,12 @@ py -3.11 -m venv .venv
   True Color — процентильное растяжение 1–99 % по каждому каналу даты и гамма 0.7
   (фиксированный диапазон для осенних сцен слишком тёмный), NDSI = (B03 − B06)/(B03 + B06).
   На карте все даты из окна поиска, дата в названии слоя.
+* **MODIS Aqua LST**: дневной и ночной проходы, DN × 0.02 K, облака и брак вырезаются по QC
+  (`QC_Day`/`QC_Night`). Слои строятся только за даты из `search.modis.dates` — Aqua снимает
+  ежедневно, но на карту добавляем по запросу, иначе получается свалка.
+* **ASTER**: в пайплайн не входит. Архив LP DAAC (LPCLOUD) доступен, но спутник Terra остановлен
+  01.12.2026, поэтому свежих сцен нет; используется только для демонстраций теплового канала
+  (`scripts/aster_thermal_demo.py`).
 * **Sentinel-1 GRD**: калибровка σ⁰ = (DN² − шум)/Aσ² (Aσ — LUT `sigmaNought`, билинейно по строке и столбцу,
   включая новый IPF с LUT на каждый столбец), медианный фильтр 3×3, геокодирование по геолокационной
   сетке GCP полиномом 2-го порядка (СКП ≈ 22 м), перевод в дБ. Dual-Pol RGB: R = VV, G = VH, B = VV − VH.
@@ -128,6 +135,9 @@ py -3.11 -m venv .venv
   участок Камы (ГРЭС–Добрянка) в полосу не попадает. Полное покрытие дают кадр 012A (восходящий,
   00:37 UTC, 100 %) и кадр 093D (89 %). Fusion поэтому берёт самый свежий NISAR-слой с покрытием
   акватории не хуже 90 %.
+* **Terra остановлена 01.12.2026**: MODIS Terra (MOD*) и ASTER новых данных не дают. MODIS **Aqua**
+  (MYD11A1) продолжает работать, но 1 км и облака: в декабре ясные дни были 02–03.12 (85–96 % AOI),
+  в остальные — 0–40 %.
 * Landsat снимает AOI раз в 8 дней (два спутника), а Collection 2 L2 публикуется с задержкой 1–3 недели
   (измерено по полю `created` каталога: 7–21 день, чаще около двух недель). Задержка возникает
   на стороне USGS при атмосферной коррекции, Planetary Computer лишь зеркалит готовые продукты.
@@ -154,6 +164,11 @@ kama_project/
 │   ├── inspect_nisar_scene.py  # метаданные, RFI, превью сцены (--freq A|B, --grid)
 │   ├── compare_nisar_s1_zoom.py # сравнение NISAR и Sentinel-1 по AOI и зонам
 │   ├── compare_nisar_dates.py  # сравнение двух дат NISAR: A, B и разность
+│   ├── check_landsat.py        # наличие сцен Landsat над AOI
+│   ├── check_aster.py          # наличие сцен ASTER над AOI (NASA CMR)
+│   ├── modis_thermal.py        # карта температуры MODIS Aqua за дату
+│   ├── aster_thermal_demo.py   # демонстрация теплового канала ASTER
+│   ├── make_thermal_posters.py # плакаты ASTER и MODIS Aqua
 │   ├── nisar_coverage_report.py # сколько сцен NISAR над AOI: месяцы, кадры, задержки
 │   └── nisar_meta_diff.py      # сравнение продуктов NISAR: режим, калибровка, шумовой порог
 ├── data/                    # исходные данные, слои, тайлы (в .gitignore)

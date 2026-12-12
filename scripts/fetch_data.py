@@ -415,6 +415,62 @@ def fetch_landsat(cfg: dict, target: dt.date, logger, inventory: dict, download:
     }
 
 
+# ------------------------------------------------------------------ MODIS (Aqua LST)
+
+MODIS_ASSETS = (("lst_day", "LST_Day_1km"), ("lst_night", "LST_Night_1km"),
+                ("qc_day", "QC_Day"), ("qc_night", "QC_Night"))
+
+
+def download_modis_item(day: str, item, bbox, out_dir: Path, logger) -> list[str]:
+    """Вырезает по AOI слои LST (день/ночь) и QC одного тайла MODIS; возвращает пути."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tile = item.id.split(".")[2] if len(item.id.split(".")) > 2 else item.id
+    paths = []
+    for key, asset_name in MODIS_ASSETS:
+        target = out_dir / f"{day}_{tile}_{key}.tif"
+        paths.append(str(target.relative_to(kc.ROOT)).replace("\\", "/"))
+        if target.exists() and target.stat().st_size > 500:
+            continue
+        asset = item.assets.get(asset_name)
+        if asset is None:
+            raise RuntimeError(f"У сцены {item.id} нет канала {asset_name}")
+        with rasterio.Env(**COG_ENV):
+            with _open_cog(getattr(asset, "href", None) or asset.get("href")) as src:
+                data, profile = _read_aoi_window(src, bbox)
+        profile.update(count=1, compress="deflate", predictor=2, tiled=True,
+                       blockxsize=256, blockysize=256)
+        with rasterio.open(target, "w", **profile) as dst:
+            dst.write(data, 1)
+        logger.info("MODIS: %s — %dx%d", target.name, profile["width"], profile["height"])
+    return paths
+
+
+def fetch_modis(cfg: dict, target: dt.date, logger, inventory: dict, download: bool) -> None:
+    """Скачивание LST MODIS Aqua за даты из конфига (ежедневно на карту не тянем)."""
+    mcfg = cfg["search"]["modis"]
+    inventory["warnings"] = [w for w in inventory.get("warnings", []) if not w.startswith("MODIS")]
+    bbox = kc.aoi_bbox(cfg)
+    dates = [str(day) for day in (mcfg.get("dates") or [target.isoformat()])]
+    from pystac_client import Client
+
+    client = Client.open(mcfg["stac_url"], timeout=120, modifier=_pc_modifier(mcfg["stac_url"]))
+    public = []
+    for day in dates:
+        items = list(client.search(collections=[mcfg["collection"]], bbox=list(bbox),
+                                   datetime=f"{day}/{day}", max_items=50).items())
+        if not items:
+            message = f"MODIS: за {day} сцен над AOI нет"
+            logger.warning(message)
+            kc.add_warning(inventory, message)
+            continue
+        entry = {"date": day, "scenes": [item.id for item in items], "files": []}
+        if download:
+            for item in items:
+                entry["files"].append(download_modis_item(day, item, bbox, kc.RAW_DIR / "modis", logger))
+        public.append(entry)
+        logger.info("MODIS: %s — тайлов %d", day, len(items))
+    inventory["modis"] = {"source": mcfg["collection"], "items": public}
+
 # ------------------------------------------------------------------ ASF (S1, NISAR)
 
 def _has_polarization(product, pol: str) -> bool:
@@ -796,7 +852,7 @@ def fetch_water_mask(cfg: dict, logger, inventory: dict) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Поиск и скачивание данных S2, S1, NISAR и маски воды.")
-    parser.add_argument("--only", default="s2,s1,nisar,landsat,water", help="источники через запятую: s2,s1,nisar,landsat,water")
+    parser.add_argument("--only", default="s2,s1,nisar,landsat,modis,water", help="источники через запятую: s2,s1,nisar,landsat,modis,water")
     parser.add_argument("--skip-download", action="store_true", help="только поиск, без загрузки файлов")
     parser.add_argument("--config", default=None, help="путь к config.yaml (по умолчанию — в корне проекта)")
     args = parser.parse_args()
@@ -821,6 +877,13 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001 - источник необязателен для остальных слоёв
             logger.exception("Sentinel-2: источник недоступен")
             errors["sentinel2"] = str(exc)
+
+    if "modis" in only:
+        try:
+            fetch_modis(cfg, target, logger, inventory, download=not args.skip_download)
+        except Exception as exc:  # noqa: BLE001
+            logger.exception("MODIS: источник недоступен")
+            errors["modis"] = str(exc)
 
     if "landsat" in only:
         try:
@@ -866,7 +929,7 @@ def main() -> int:
     kc.save_inventory(inventory)
 
     logger.info("Итог: инвентарий -> %s", kc.INVENTORY_FILE.relative_to(kc.ROOT))
-    for key in ("sentinel2", "sentinel1", "nisar", "landsat", "water_mask"):
+    for key in ("sentinel2", "sentinel1", "nisar", "landsat", "modis", "water_mask"):
         if key in inventory:
             count = len(inventory[key].get("items", [])) if "items" in inventory[key] else inventory[key].get("n_polygons")
             logger.info("  %s: %s объектов", key, count)

@@ -419,6 +419,63 @@ def process_landsat(cfg: dict, grid: dict, inventory: dict, water: np.ndarray | 
         logger.info("Landsat: слои за %s построены", label)
 
 
+# ---------------------------------------------------------------- MODIS Aqua (LST)
+
+def _grid_channel(path: Path, grid: dict) -> np.ndarray:
+    """Переносит канал MODIS (1 км) на единую сетку AOI без сглаживания."""
+    from rasterio.warp import Resampling, reproject
+
+    with rasterio.open(path) as src:
+        destination = np.zeros((grid["height"], grid["width"]), dtype=src.dtypes[0])
+        reproject(source=src.read(1), destination=destination, src_transform=src.transform,
+                  src_crs=src.crs, dst_transform=grid["transform"], dst_crs=grid["crs"],
+                  resampling=Resampling.nearest, dst_nodata=0)
+    return destination
+
+
+def process_modis_lst(cfg: dict, grid: dict, inventory: dict, water: np.ndarray | None,
+                      logger, layers: list) -> None:
+    """Температура поверхности MODIS Aqua (MYD11A1, 1 км): дневной и ночной слои."""
+    items = inventory.get("modis", {}).get("items", [])
+    if not items:
+        raise RuntimeError("Нет скачанных сцен MODIS (запустите fetch_data.py --only modis)")
+    for entry in items:
+        day = str(entry["date"])
+        sid = day.replace("-", "")
+        label = dt.date.fromisoformat(day).strftime("%d.%m")
+        for kind, suffix, description in (
+                ("lst_day", "день", "дневной проход Aqua, около 14:30 местного времени"),
+                ("lst_night", "ночь", "ночной проход Aqua, около 01:30 местного времени")):
+            acc = np.zeros((grid["height"], grid["width"]), dtype="uint16")
+            qc = np.zeros((grid["height"], grid["width"]), dtype="uint8")
+            qc_key = "qc_day" if kind == "lst_day" else "qc_night"
+            for files in entry.get("files", []):
+                data_path = next((name for name in files if name.endswith(f"_{kind}.tif")), None)
+                qc_path = next((name for name in files if name.endswith(f"_{qc_key}.tif")), None)
+                if data_path is None:
+                    continue
+                data = _grid_channel(kc.ROOT / data_path, grid)
+                take = (data > 0) & (acc == 0)
+                acc[take] = data[take]
+                if qc_path is not None:
+                    qc[take] = _grid_channel(kc.ROOT / qc_path, grid)[take]
+            celsius = acc.astype("float32") * 0.02 - 273.15
+            valid = (acc > 0) & ((qc & 0b11) <= 1)
+            celsius[~valid] = np.nan
+            if not valid.any():
+                logger.info("MODIS: %s за %s без данных (облака)", suffix, label)
+                continue
+            short = "day" if kind == "lst_day" else "night"
+            path = kc.LAYER_DIR / f"modis_lst_{short}_{sid}.tif"
+            write_float(path, celsius, grid)
+            layers.append(layer_entry(
+                f"modis_lst_{short}_{sid}", f"Температура, {suffix} — {label}", "MODIS Aqua", "single",
+                path,
+                f"Поверхностная температура MODIS Aqua ({description}), 1 км. Открытая вода теплее, "
+                "лёд и заснеженная суша холоднее. Облака вырезаны по QC.",
+                opacity=0.85, land_alpha=1.0, cmap="RdYlBu_r", vmin=-25, vmax=5, zoom_max=11))
+            logger.info("MODIS: слой %s за %s построен (%.0f %% AOI)", suffix, label, 100 * valid.mean())
+
 # ---------------------------------------------------------------- Sentinel-1
 
 class S1Calibration:
@@ -1036,7 +1093,7 @@ def save_overview(path: Path, panels: list, grid: dict, water: np.ndarray | None
 def main() -> int:
     parser = argparse.ArgumentParser(description="Построение слоёв карты ледостава из скачанных данных.")
     parser.add_argument("--config", default=None, help="путь к config.yaml (по умолчанию - в корне проекта)")
-    parser.add_argument("--only", default=None, help="обработать только сенсоры: s2,landsat,s1,nisar,fusion")
+    parser.add_argument("--only", default=None, help="обработать только сенсоры: s2,landsat,modis,s1,nisar,fusion")
     args = parser.parse_args()
     cfg = kc.load_config(args.config)
     logger = kc.setup_logging("process_layers")
@@ -1052,6 +1109,7 @@ def main() -> int:
     water = build_water_mask(cfg, grid, inventory, logger)
     stages = (
         ("Sentinel-2", "s2", process_sentinel2), ("Landsat", "landsat", process_landsat),
+        ("MODIS Aqua", "modis", process_modis_lst),
         ("Sentinel-1", "s1", process_sentinel1), ("NISAR", "nisar", process_nisar),
     )
     for title, key, function in stages:
@@ -1087,11 +1145,13 @@ def main() -> int:
         new_groups = {layer["group"] for layer in layers}
         kept = [layer for layer in previous.get("layers", []) if layer["group"] not in new_groups]
         layers = layers + kept
-        order = {"Sentinel-2": 0, "Landsat": 1, "Sentinel-1": 2, "NISAR": 3, "Fusion": 4}
+        order = {"Sentinel-2": 0, "Landsat": 1, "MODIS Aqua": 2, "Sentinel-1": 3,
+                 "NISAR": 4, "Fusion": 5}
         layers.sort(key=lambda layer: order.get(layer["group"], 9))
 
     available = {group: any(layer["group"] == group for layer in layers)
-                 for group in ("Sentinel-2", "Landsat", "Sentinel-1", "NISAR", "Fusion")}
+                 for group in ("Sentinel-2", "Landsat", "MODIS Aqua", "Sentinel-1",
+                               "NISAR", "Fusion")}
     registry = {
         "target_date": inventory.get("target_date"),
         "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -1102,6 +1162,10 @@ def main() -> int:
         "sensors": {
             "sentinel2": {"available": available["Sentinel-2"], "items": sensor_dates(inventory, "sentinel2")},
             "landsat": {"available": available["Landsat"], "items": sensor_dates(inventory, "landsat")},
+            "modis": {"available": available["MODIS Aqua"],
+                      "items": [{"id": item["date"], "local": "",
+                                 "utc": dt.date.fromisoformat(item["date"]).strftime("%d.%m.%Y")}
+                                for item in inventory.get("modis", {}).get("items", [])]},
             "sentinel1": {"available": available["Sentinel-1"], "items": sensor_dates(inventory, "sentinel1")},
             "nisar": {"available": available["NISAR"], "items": sensor_dates(inventory, "nisar")},
         },

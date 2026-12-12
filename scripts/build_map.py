@@ -306,6 +306,7 @@ def meta_html(registry: dict, inventory: dict, target_date: str) -> str:
              "<div>Местное время — Пермь (UTC+5)</div>"]
     sensors = registry.get("sensors", {})
     titles = {"sentinel2": "Sentinel-2 (оптика, 10 м)", "landsat": "Landsat 8/9 (оптика, 30 м)",
+              "modis": "MODIS Aqua (тепло, 1 км)",
               "sentinel1": "Sentinel-1 (SAR, C-band)", "nisar": "NISAR (SAR, L-band)"}
     for key, title in titles.items():
         info = sensors.get(key, {})
@@ -426,7 +427,7 @@ def build_html(cfg: dict, registry: dict, inventory: dict, grid: dict, zoom_max:
     sites.add_to(m)
     groups["Опасные зоны"] = [sites]
 
-    order = ["Sentinel-2", "Landsat", "Sentinel-1", "NISAR", "Fusion", "Опасные зоны"]
+    order = ["Sentinel-2", "Landsat", "MODIS Aqua", "Sentinel-1", "NISAR", "Fusion", "Опасные зоны"]
     ordered_groups = {k: groups[k] for k in order if k in groups}
     ordered_groups.update({k: v for k, v in groups.items() if k not in ordered_groups})
     folium_plugins.GroupedLayerControl(groups=ordered_groups, exclusive_groups=False, collapsed=False,
