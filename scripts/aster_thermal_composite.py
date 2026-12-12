@@ -117,25 +117,16 @@ def main() -> None:
 
     x0, x1, y0, y1 = 452, 493, 6428, 6463
     panels = []
-    for name, image in (("LST, °C", None), ("TIR RGB: R=B14, G=B12, B=B10", tir_rgb),
+    for name, image in (("TIR RGB: R=B14, G=B12, B=B10", tir_rgb),
                         ("LST + тепловая текстура", blend)):
-        if image is None:
-            chunk, extent = crop_window(celsius, grid, x0, x1, y0, y1)
-            panels.append((name, chunk, extent, "lst"))
-        else:
-            chunk, extent = crop_window(image, grid, x0, x1, y0, y1)
-            panels.append((name, chunk, extent, "rgb"))
+        chunk, extent = crop_window(image, grid, x0, x1, y0, y1)
+        panels.append((name, chunk, extent))
 
     import matplotlib.pyplot as plt
 
-    fig, axes = plt.subplots(1, 3, figsize=(18, 6.2), dpi=110)
-    for ax, (name, chunk, extent, kind) in zip(axes, panels):
-        if kind == "lst":
-            image = ax.imshow(chunk, cmap="RdYlBu_r", vmin=-25, vmax=5, extent=extent,
-                              origin="upper", interpolation="nearest")
-            fig.colorbar(image, ax=ax, shrink=0.8, label="°C")
-        else:
-            ax.imshow(np.clip(chunk, 0, 1), extent=extent, origin="upper", interpolation="nearest")
+    fig, axes = plt.subplots(1, 2, figsize=(13, 6.2), dpi=110)
+    for ax, (name, chunk, extent) in zip(axes, panels):
+        ax.imshow(np.clip(chunk, 0, 1), extent=extent, origin="upper", interpolation="nearest")
         ax.set_title(name, fontsize=10)
         ax.tick_params(labelsize=7)
         ax.set_xlabel("X, км", fontsize=8)
