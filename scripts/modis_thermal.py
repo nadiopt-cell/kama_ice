@@ -82,9 +82,12 @@ def main() -> None:
     tf = grid["transform"]
     extent = (tf.c / 1000.0, (tf.c + tf.a * grid["width"]) / 1000.0,
               (tf.f - tf.a * grid["height"]) / 1000.0, tf.f / 1000.0)
-    fig, axes = plt.subplots(1, 2, figsize=(14, 7.0), dpi=115)
-    for ax, (key, qc_key, label) in zip(axes, (("day", "qc_day", "день (14:30 местн.)"),
-                                               ("night", "qc_night", "ночь (01:30 местн.)"))):
+    fig = plt.figure(figsize=(14, 7.0), dpi=115)
+    left_ax = fig.add_axes([0.05, 0.10, 0.40, 0.80])
+    right_ax = fig.add_axes([0.53, 0.10, 0.40, 0.80])
+    axes = [left_ax, right_ax]
+    for ax, (key, qc_key, label) in zip(axes, (("day", "qc_day", "день (закат, ~16:45)"),
+                                               ("night", "qc_night", "ночь (~03:50)"))):
         celsius = layers[key].astype("float32") * SCALE_K - 273.15
         quality = layers[qc_key] & 0b11
         valid = (layers[key] > 0) & (quality <= 1)
@@ -94,8 +97,8 @@ def main() -> None:
         if water is not None:
             ax.contour(water, levels=[0.5], colors="black", linewidths=0.4, extent=extent,
                        origin="upper")
-        ax.set_title(f"MODIS Aqua LST, °C — {day}, {label}", fontsize=10)
-        ax.tick_params(labelsize=7)
+        ax.set_title(label, fontsize=11)
+        ax.tick_params(labelsize=8)
         if water is not None and (water & valid).any():
             values = celsius[water & valid]
             print(f"  {label}: покрытие AOI {100.0 * valid.mean():.0f} %, над водой медиана "
@@ -111,8 +114,10 @@ def main() -> None:
         for ax in axes:
             ax.scatter([col / 1000.0 for col in cols], [row / 1000.0 for row in rows],
                        s=45, c="black", marker="+", linewidths=1.2)
-    fig.colorbar(image, ax=axes, shrink=0.8, label="°C")
-    fig.suptitle(f"MODIS Aqua, поверхностная температура — {day}", fontsize=11)
+    cax = fig.add_axes([0.955, 0.10, 0.015, 0.80])
+    fig.colorbar(image, cax=cax)
+    cax.set_title("°C", fontsize=10)
+    fig.suptitle(f"MODIS Aqua, поверхностная температура — {day}", fontsize=12)
     fig.tight_layout()
     out = kc.ROOT / (args.out or f"output/modis_thermal_{day.replace('-', '')}.png")
     out.parent.mkdir(parents=True, exist_ok=True)
