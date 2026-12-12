@@ -42,14 +42,14 @@ TEXTS = {
                          "Облака вырезаны по маске качества. MODIS на Terra остановился 01.12,",
                          "Aqua продолжает съёмку."],
         "synth_title": "ASTER: как это выглядело в синтезе",
-        "synth_subtitle": "90 м, ночной проход: температура + тепловая текстура каналов B10, B12, B14",
+        "synth_subtitle": "90 м, ночной проход: температура поверхности и синтез тепловых каналов B10, B12, B14",
         "synth_left": "температура поверхности",
-        "synth_right": "температура + тепловая текстура",
+        "synth_right": "синтез каналов B10, B12, B14",
         "synth_caption": ["Стандартные синтезы ASTER: 3–2–1 — истинный цвет (только днём), 8–6–4 — VNIR/SWIR",
                           "для геологии, 14–12–10 — тепловой RGB. Зимние сцены ночные, поэтому VNIR пуст",
                           "и работает только тепловой вариант."],
         "synth_footer": "Сцена 08.12.2025. Terra остановлена — повторить съёмку невозможно.",
-        "combined_subtitle": "90 м, ночной проход: температура поверхности и тепловой синтез каналов B10, B12, B14",
+        "combined_subtitle": "90 м, ночной проход: температура поверхности и синтез тепловых каналов B10, B12, B14",
         "combined_caption": ["Сцена 08.12.2025, ночной проход: открытая вода −2…−6 °C, заснеженная суша −18…−20 °C.",
                              "Стандартные синтезы ASTER: 3–2–1 — истинный цвет (только днём), 8–6–4 — VNIR/SWIR,",
                              "14–12–10 — тепловой RGB. Terra остановлена — повторить съёмку невозможно."],
@@ -70,14 +70,14 @@ TEXTS = {
                          "Clouds are masked out by the quality flag. MODIS on Terra stopped on 1 Dec;",
                          "Aqua keeps imaging."],
         "synth_title": "ASTER: what it looked like as a composite",
-        "synth_subtitle": "90 m, night pass: temperature + thermal texture from bands B10, B12, B14",
+        "synth_subtitle": "90 m, night pass: surface temperature and a composite of thermal bands B10, B12, B14",
         "synth_left": "surface temperature",
-        "synth_right": "temperature + thermal texture",
+        "synth_right": "band composite B10, B12, B14",
         "synth_caption": ["Standard ASTER composites: 3–2–1 true colour (daytime only), 8–6–4 VNIR/SWIR",
                           "for geology, 14–12–10 thermal RGB. Winter scenes are night-time, so VNIR is",
                           "empty and only the thermal option works."],
         "synth_footer": "Scene of 8 Dec 2025. Terra is retired — the acquisition cannot be repeated.",
-        "combined_subtitle": "90 m, night pass: surface temperature and a thermal composite of bands B10, B12, B14",
+        "combined_subtitle": "90 m, night pass: surface temperature and a composite of thermal bands B10, B12, B14",
         "combined_caption": ["Scene of 8 Dec 2025, night pass: open water −2…−6 °C, snow-covered land −18…−20 °C.",
                              "Standard ASTER composites: 3–2–1 true colour (daytime only), 8–6–4 VNIR/SWIR,",
                              "14–12–10 thermal RGB. Terra is retired — the acquisition cannot be repeated."],
@@ -193,10 +193,10 @@ def poster_aster_synth(cfg, grid, path: Path, text: dict, labels: dict) -> None:
     from aster_thermal_composite import build_synthesis
 
     result = build_synthesis(cfg, grid, "2025-12-08")
-    celsius, blend = result["lst"], result["blend"]
+    celsius, tir_rgb = result["lst"], result["tir_rgb"]
     x0, x1, y0, y1 = 452, 493, 6428, 6463
     lst_chunk, extent = crop_window(celsius, grid, x0, x1, y0, y1)
-    blend_chunk, _ = crop_window(blend, grid, x0, x1, y0, y1)
+    blend_chunk, _ = crop_window(tir_rgb, grid, x0, x1, y0, y1)
 
     fig = plt.figure(figsize=POSTER_SIZE, dpi=DPI, facecolor="white")
     left = fig.add_axes([0.05, 0.25, 0.415, 0.60])
@@ -232,10 +232,10 @@ def poster_aster_combined(cfg, grid, path: Path, text: dict, labels: dict) -> No
     from aster_thermal_composite import build_synthesis
 
     result = build_synthesis(cfg, grid, "2025-12-08")
-    celsius, blend = result["lst"], result["blend"]
+    celsius, tir_rgb = result["lst"], result["tir_rgb"]
     x0, x1, y0, y1 = 452, 493, 6428, 6463
     lst_chunk, extent = crop_window(celsius, grid, x0, x1, y0, y1)
-    blend_chunk, _ = crop_window(blend, grid, x0, x1, y0, y1)
+    blend_chunk, _ = crop_window(tir_rgb, grid, x0, x1, y0, y1)
 
     fig = plt.figure(figsize=POSTER_SIZE, dpi=DPI, facecolor="white")
     left = fig.add_axes([0.05, 0.28, 0.415, 0.57])
