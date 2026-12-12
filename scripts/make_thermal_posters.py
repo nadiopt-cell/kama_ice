@@ -104,24 +104,29 @@ def poster_aqua(cfg, grid, path: Path) -> None:
               (tf.f - tf.a * grid["height"]) / 1000.0, tf.f / 1000.0)
 
     fig = plt.figure(figsize=POSTER_SIZE, dpi=DPI, facecolor="white")
-    axes = [fig.add_axes([0.04, 0.19, 0.42, 0.64]), fig.add_axes([0.49, 0.19, 0.42, 0.64])]
-    for ax, array, label in zip(axes, (day, night), ("день, ~14:30", "ночь, ~01:30")):
+    axes = [fig.add_axes([0.03, 0.19, 0.40, 0.64]), fig.add_axes([0.565, 0.19, 0.40, 0.64])]
+    for ax, array, label in zip(axes, (day, night), ("день — закат, ~16:45", "ночь, ~03:50")):
         image = ax.imshow(array, cmap="RdYlBu_r", vmin=-25, vmax=5, extent=extent, origin="upper",
                           interpolation="nearest")
         ax.set_title(label, fontsize=13)
         ax.tick_params(labelsize=8)
         annotate_sites(ax, grid, [site for site in cfg["key_sites"]
                                   if site["id"] in ("golovanovo", "chusovoy_lower")])
-    cax = fig.add_axes([0.925, 0.19, 0.018, 0.64])
+    axes[0].set_yticklabels([])
+    cax = fig.add_axes([0.465, 0.19, 0.018, 0.64])
     fig.colorbar(image, cax=cax)
     cax.set_title("°C", fontsize=11)
     fig.text(0.05, 0.935, "Что осталось: MODIS Aqua", fontsize=24, weight="bold", va="top")
     fig.text(0.05, 0.885, "1 км, каждый день: тёплое русло и шлейф ГРЭС видны, но грубо и только в ясные дни",
              fontsize=12, va="top")
-    fig.text(0.05, 0.13, "03.12.2026, день и ночь. Облака вырезаны по маске качества. MODIS на Terra "
-             "остановился 01.12, Aqua продолжает съёмку.",
-             fontsize=11, va="top")
-    fig.text(0.05, 0.075, "Камское водохранилище, Пермский край", fontsize=10, style="italic", va="top")
+    fig.text(0.05, 0.165, "03.12.2026, день и ночь. В декабре «дневной» пролёт Aqua приходится",
+             fontsize=10.5, va="top")
+    fig.text(0.05, 0.135, "на закат, поэтому день и ночь по температуре почти не отличаются.",
+             fontsize=10.5, va="top")
+    fig.text(0.05, 0.095, "Облака вырезаны по маске качества. MODIS на Terra остановился 01.12,",
+             fontsize=10.5, va="top")
+    fig.text(0.05, 0.065, "Aqua продолжает съёмку.", fontsize=10.5, va="top")
+    fig.text(0.05, 0.02, "Камское водохранилище, Пермский край", fontsize=10, style="italic", va="top")
     fig.savefig(path)
     plt.close(fig)
     print(f"Сохранено: {path.relative_to(kc.ROOT)}")
