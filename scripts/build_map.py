@@ -220,6 +220,34 @@ CSS = """
 JS_TEMPLATE = """
 (function() {
   var map = __MAP__;
+  // Панель слоёв: раскрытие по клику, а не по наведению мыши
+  setTimeout(function () {
+    var layersEl = document.querySelector(".leaflet-control-layers");
+    if (!layersEl) { return; }
+    (map._controls || []).forEach(function (control) {
+      if (!control || !control._container || !control._expand || !control._collapse) { return; }
+      if (control._container !== layersEl) { return; }
+      control._expand = function () { return this; };
+      control._collapse = function () { return this; };
+    });
+    map.on("click", function () {
+      layersEl.classList.remove("leaflet-control-layers-expanded");
+    });
+    var mapEl = map.getContainer();
+    function blockHover(e) {
+      if (e.target && e.target.closest && e.target.closest(".leaflet-control-layers")) {
+        e.stopPropagation();
+      }
+    }
+    mapEl.addEventListener("mouseover", blockHover, true);
+    mapEl.addEventListener("mouseout", blockHover, true);
+    layersEl.addEventListener("click", function (e) {
+      if (e.target.closest(".leaflet-control-layers-list")) { return; }
+      e.preventDefault();
+      e.stopPropagation();
+      layersEl.classList.toggle("leaflet-control-layers-expanded");
+    }, true);
+  }, 0);
   var sbs = __SBS__;
   var overlays = __OVERLAYS__;
   var panelHtml = __PANEL_HTML__;

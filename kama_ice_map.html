@@ -16,7 +16,7 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_0f0e02dbe98f3b353f576a075757175c {
+                #map_1f857b4034e0bc79869f2bcbefaeb4ea {
                     position: relative;
                     width: 100.0vw;
                     height: 100.0vh;
@@ -294,9 +294,37 @@
     <script>document.addEventListener("DOMContentLoaded", function () {
 
 (function() {
-  var map = map_0f0e02dbe98f3b353f576a075757175c;
-  var sbs = side_by_side_layers_6acb09428db5db1d35bf63e5a1c44311;
-  var overlays = {"s2_tci":{"name": "TCI (\u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0439 ESA) \u2014 03.12", "kind": "rgb","layer":tile_layer_51071b1d6b3cf6d11aa9e3aaeb603bc0},"s2_ndsi":{"name": "NDSI \u2014 03.12", "kind": "index","layer":tile_layer_8d9754246b8800374eb65eb65dc691d1},"landsat_tci_20261028":{"name": "TCI (Landsat) \u2014 28.10", "kind": "rgb","layer":tile_layer_6a4618399137dd07a50efbec5a39f6ad},"landsat_ndsi_20261028":{"name": "NDSI (Landsat) \u2014 28.10", "kind": "index","layer":tile_layer_c3867ac842383c8c5d14d129b2365af0},"landsat_tci_20261027":{"name": "TCI (Landsat) \u2014 27.10", "kind": "rgb","layer":tile_layer_a90054e3b1b733e327875c09a58018cc},"landsat_ndsi_20261027":{"name": "NDSI (Landsat) \u2014 27.10", "kind": "index","layer":tile_layer_815a7bd017d9a9cf640b4ba55c3ed8e9},"landsat_tci_20261026":{"name": "TCI (Landsat) \u2014 26.10", "kind": "rgb","layer":tile_layer_937986428fec1f84d8ddf0fef9d9c2ff},"landsat_ndsi_20261026":{"name": "NDSI (Landsat) \u2014 26.10", "kind": "index","layer":tile_layer_8f738a5f8279196e6c1f76363be84b5e},"modis_lst_day_20261203":{"name": "\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u0434\u0435\u043d\u044c \u2014 03.12", "kind": "single","layer":tile_layer_3c3fb0ade6626ca5cf42d4cde29bc31a},"modis_lst_night_20261203":{"name": "\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u043d\u043e\u0447\u044c \u2014 03.12", "kind": "single","layer":tile_layer_a74006bff8eaf5319e88fb99ed93146d},"s1_vv_db_20261205":{"name": "VV, \u0434\u0411 \u2014 05.12", "kind": "single","layer":tile_layer_2fdd97eb6977b1d6979ea288e29162af},"s1_vh_db_20261205":{"name": "VH, \u0434\u0411 \u2014 05.12", "kind": "single","layer":tile_layer_78a3d2e9ca2511f4420b6cfb3032278c},"s1_dualpol_rgb_20261205":{"name": "Dual-Pol RGB \u2014 05.12", "kind": "rgb","layer":tile_layer_2434b971eb28c020943480c414cdc129},"s1_vv_db_20261123":{"name": "VV, \u0434\u0411 \u2014 23.11", "kind": "single","layer":tile_layer_57a6ea14077e6d167a8cc35a707e800f},"s1_vh_db_20261123":{"name": "VH, \u0434\u0411 \u2014 23.11", "kind": "single","layer":tile_layer_73317ddd38128b43eecfb3bcb955d656},"s1_dualpol_rgb_20261123":{"name": "Dual-Pol RGB \u2014 23.11", "kind": "rgb","layer":tile_layer_a0ce80be1f01d94c9fbbc441a2c6a3a0},"nisar_hh_db_20261130":{"name": "HH, \u0434\u0411 \u2014 30.11", "kind": "single","layer":tile_layer_9abe79a45a1e6fae9054b1774ba749fa},"nisar_hv_db_20261130":{"name": "HV, \u0434\u0411 \u2014 30.11", "kind": "single","layer":tile_layer_4552f4611126f3bdacc3e83a9e9df987},"nisar_dualpol_rgb_20261130":{"name": "Dual-Pol RGB \u2014 30.11", "kind": "rgb","layer":tile_layer_526db72e72f2e64dad7aa209726dc6c9},"nisar_hh_db_20261207":{"name": "HH, \u0434\u0411 \u2014 07.12", "kind": "single","layer":tile_layer_0fe5a3db210fec526b77043f5987426a},"nisar_hv_db_20261207":{"name": "HV, \u0434\u0411 \u2014 07.12", "kind": "single","layer":tile_layer_4273ed85d6ccd23aabcaab1d2fa9307d},"nisar_dualpol_rgb_20261207":{"name": "Dual-Pol RGB \u2014 07.12", "kind": "rgb","layer":tile_layer_c0a13d28fe7b7446aebf7fc83cd9e618},"fusion_optics_sar":{"name": "\u041e\u043f\u0442\u0438\u043a\u0430 + \u0420\u0430\u0434\u0430\u0440 (Fusion) \u2014 S1 05.12", "kind": "rgb","layer":tile_layer_e824bde540b818c08c024ae9f782bd56}};
+  var map = map_1f857b4034e0bc79869f2bcbefaeb4ea;
+  // Панель слоёв: раскрытие по клику, а не по наведению мыши
+  setTimeout(function () {
+    var layersEl = document.querySelector(".leaflet-control-layers");
+    if (!layersEl) { return; }
+    (map._controls || []).forEach(function (control) {
+      if (!control || !control._container || !control._expand || !control._collapse) { return; }
+      if (control._container !== layersEl) { return; }
+      control._expand = function () { return this; };
+      control._collapse = function () { return this; };
+    });
+    map.on("click", function () {
+      layersEl.classList.remove("leaflet-control-layers-expanded");
+    });
+    var mapEl = map.getContainer();
+    function blockHover(e) {
+      if (e.target && e.target.closest && e.target.closest(".leaflet-control-layers")) {
+        e.stopPropagation();
+      }
+    }
+    mapEl.addEventListener("mouseover", blockHover, true);
+    mapEl.addEventListener("mouseout", blockHover, true);
+    layersEl.addEventListener("click", function (e) {
+      if (e.target.closest(".leaflet-control-layers-list")) { return; }
+      e.preventDefault();
+      e.stopPropagation();
+      layersEl.classList.toggle("leaflet-control-layers-expanded");
+    }, true);
+  }, 0);
+  var sbs = side_by_side_layers_aed0b4082b1a566e1b7e74e6ffe57264;
+  var overlays = {"s2_tci":{"name": "TCI (\u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0439 ESA) \u2014 03.12", "kind": "rgb","layer":tile_layer_2979b9ff58bd9e6bed3e47e1c1446d05},"s2_ndsi":{"name": "NDSI \u2014 03.12", "kind": "index","layer":tile_layer_903727e961ed53d9db5272cff1e6bb99},"landsat_tci_20261028":{"name": "TCI (Landsat) \u2014 28.10", "kind": "rgb","layer":tile_layer_51d34834a28f3815e49185372242bcd7},"landsat_ndsi_20261028":{"name": "NDSI (Landsat) \u2014 28.10", "kind": "index","layer":tile_layer_54bd8e8f8772dc76f9e4e59b5237d69f},"landsat_tci_20261027":{"name": "TCI (Landsat) \u2014 27.10", "kind": "rgb","layer":tile_layer_651bba3686eb177c549f8df03eaf6ba6},"landsat_ndsi_20261027":{"name": "NDSI (Landsat) \u2014 27.10", "kind": "index","layer":tile_layer_2ea2aa10d5009f03fa1f229dae2a796f},"landsat_tci_20261026":{"name": "TCI (Landsat) \u2014 26.10", "kind": "rgb","layer":tile_layer_4b00a73d748a6c10bdfb7da4d6501885},"landsat_ndsi_20261026":{"name": "NDSI (Landsat) \u2014 26.10", "kind": "index","layer":tile_layer_e67d28b760d07e7648b6a8caa2c7ce5d},"modis_lst_day_20261203":{"name": "\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u0434\u0435\u043d\u044c \u2014 03.12", "kind": "single","layer":tile_layer_87a747d45b307dc904ec6c34b3aed9c0},"modis_lst_night_20261203":{"name": "\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u043d\u043e\u0447\u044c \u2014 03.12", "kind": "single","layer":tile_layer_0b7e9d1136b00ad37e36c13651c658b7},"s1_vv_db_20261205":{"name": "VV, \u0434\u0411 \u2014 05.12", "kind": "single","layer":tile_layer_c47635b49de4157ab9aa3958731b1940},"s1_vh_db_20261205":{"name": "VH, \u0434\u0411 \u2014 05.12", "kind": "single","layer":tile_layer_5647490c69c5f4308ffedb33a59c769c},"s1_dualpol_rgb_20261205":{"name": "Dual-Pol RGB \u2014 05.12", "kind": "rgb","layer":tile_layer_765796a156c44c86018610127a4045d6},"s1_vv_db_20261123":{"name": "VV, \u0434\u0411 \u2014 23.11", "kind": "single","layer":tile_layer_97e066c19a2e784c4a3126e437f2f723},"s1_vh_db_20261123":{"name": "VH, \u0434\u0411 \u2014 23.11", "kind": "single","layer":tile_layer_11c21aa24ef131251180887f5c7991e2},"s1_dualpol_rgb_20261123":{"name": "Dual-Pol RGB \u2014 23.11", "kind": "rgb","layer":tile_layer_b550fbd3c12917e27bd7c4313fadc104},"nisar_hh_db_20261130":{"name": "HH, \u0434\u0411 \u2014 30.11", "kind": "single","layer":tile_layer_c7692267b0df9e655328d9e444214056},"nisar_hv_db_20261130":{"name": "HV, \u0434\u0411 \u2014 30.11", "kind": "single","layer":tile_layer_f8dd3fe8c8f16b58b2cd4ea9b290da90},"nisar_dualpol_rgb_20261130":{"name": "Dual-Pol RGB \u2014 30.11", "kind": "rgb","layer":tile_layer_3fc25404e584f1305b80045a256a2915},"nisar_hh_db_20261207":{"name": "HH, \u0434\u0411 \u2014 07.12", "kind": "single","layer":tile_layer_64c51efc07366dedda848049b50e88a4},"nisar_hv_db_20261207":{"name": "HV, \u0434\u0411 \u2014 07.12", "kind": "single","layer":tile_layer_d65ab921ae82bee360051e53d9765fa6},"nisar_dualpol_rgb_20261207":{"name": "Dual-Pol RGB \u2014 07.12", "kind": "rgb","layer":tile_layer_7712a655446351c473d581664e6741c2},"fusion_optics_sar":{"name": "\u041e\u043f\u0442\u0438\u043a\u0430 + \u0420\u0430\u0434\u0430\u0440 (Fusion) \u2014 S1 05.12", "kind": "rgb","layer":tile_layer_43f393cdcd1514345b946021e23c58b3}};
   var panelHtml = "\n<div class=\"kama-title\">\u0421\u043b\u043e\u0438 \u0438 \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u0435</div>\n<label class=\"kama-row\"><input type=\"checkbox\" id=\"kama-sbs-on\"> \u0428\u0442\u043e\u0440\u043a\u0430 \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044f (Split-Map)</label>\n<div class=\"kama-row\"><span>\u0421\u043b\u0435\u0432\u0430</span><select id=\"kama-sbs-left\"></select></div>\n<div class=\"kama-row\"><span>\u0421\u043f\u0440\u0430\u0432\u0430</span><select id=\"kama-sbs-right\"></select></div>\n<hr class=\"kama-hr\">\n<div class=\"kama-row\"><span>\u0421\u043b\u043e\u0439</span><select id=\"kama-opacity-layer\"></select></div>\n<div class=\"kama-row\"><span>\u041f\u0440\u043e\u0437\u0440\u0430\u0447\u043d\u043e\u0441\u0442\u044c</span><input type=\"range\" id=\"kama-opacity\" min=\"0\" max=\"100\" value=\"100\"></div>\n";
   var LEFT_ID = "s2_tci";
   var RIGHT_ID = "s1_dualpol_rgb_20261205";
@@ -373,14 +401,14 @@
 
 });</script>
     
-            <div class="folium-map" id="map_0f0e02dbe98f3b353f576a075757175c" ></div>
+            <div class="folium-map" id="map_1f857b4034e0bc79869f2bcbefaeb4ea" ></div>
         
 </body>
 <script>
     
     
-            var map_0f0e02dbe98f3b353f576a075757175c = L.map(
-                "map_0f0e02dbe98f3b353f576a075757175c",
+            var map_1f857b4034e0bc79869f2bcbefaeb4ea = L.map(
+                "map_1f857b4034e0bc79869f2bcbefaeb4ea",
                 {
                     center: [58.325, 56.35],
                     crs: L.CRS.EPSG3857,
@@ -393,13 +421,13 @@
 
                 }
             );
-            L.control.scale().addTo(map_0f0e02dbe98f3b353f576a075757175c);
+            L.control.scale().addTo(map_1f857b4034e0bc79869f2bcbefaeb4ea);
 
             
 
         
     
-            var tile_layer_504dffa1df96386d412928ce991f45ac = L.tileLayer(
+            var tile_layer_773b11068f69024fb9017d30c877b1cc = L.tileLayer(
                 "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
                 {
   "minZoom": 0,
@@ -416,10 +444,10 @@
             );
         
     
-            tile_layer_504dffa1df96386d412928ce991f45ac.addTo(map_0f0e02dbe98f3b353f576a075757175c);
+            tile_layer_773b11068f69024fb9017d30c877b1cc.addTo(map_1f857b4034e0bc79869f2bcbefaeb4ea);
         
     
-            var tile_layer_43d47b40d5ab755ed6a909ec0aeaa917 = L.tileLayer(
+            var tile_layer_ea235028e3c1e3263509e54c14b24387 = L.tileLayer(
                 "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
                 {
   "minZoom": 0,
@@ -436,7 +464,7 @@
             );
         
     
-            var tile_layer_c55708bcfcf58668d22f08d3bb3ce1d6 = L.tileLayer(
+            var tile_layer_d942fad9590b2d473122624adf1ddd17 = L.tileLayer(
                 "https://tile.openstreetmap.de/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
@@ -453,7 +481,7 @@
             );
         
     
-            var tile_layer_51071b1d6b3cf6d11aa9e3aaeb603bc0 = L.tileLayer(
+            var tile_layer_2979b9ff58bd9e6bed3e47e1c1446d05 = L.tileLayer(
                 "data/tiles/s2_tci/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -480,10 +508,10 @@
             );
         
     
-            tile_layer_51071b1d6b3cf6d11aa9e3aaeb603bc0.addTo(map_0f0e02dbe98f3b353f576a075757175c);
+            tile_layer_2979b9ff58bd9e6bed3e47e1c1446d05.addTo(map_1f857b4034e0bc79869f2bcbefaeb4ea);
         
     
-            var tile_layer_8d9754246b8800374eb65eb65dc691d1 = L.tileLayer(
+            var tile_layer_903727e961ed53d9db5272cff1e6bb99 = L.tileLayer(
                 "data/tiles/s2_ndsi/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -510,7 +538,7 @@
             );
         
     
-            var tile_layer_6a4618399137dd07a50efbec5a39f6ad = L.tileLayer(
+            var tile_layer_51d34834a28f3815e49185372242bcd7 = L.tileLayer(
                 "data/tiles/landsat_tci_20261028/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -537,7 +565,7 @@
             );
         
     
-            var tile_layer_c3867ac842383c8c5d14d129b2365af0 = L.tileLayer(
+            var tile_layer_54bd8e8f8772dc76f9e4e59b5237d69f = L.tileLayer(
                 "data/tiles/landsat_ndsi_20261028/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -564,7 +592,7 @@
             );
         
     
-            var tile_layer_a90054e3b1b733e327875c09a58018cc = L.tileLayer(
+            var tile_layer_651bba3686eb177c549f8df03eaf6ba6 = L.tileLayer(
                 "data/tiles/landsat_tci_20261027/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -591,7 +619,7 @@
             );
         
     
-            var tile_layer_815a7bd017d9a9cf640b4ba55c3ed8e9 = L.tileLayer(
+            var tile_layer_2ea2aa10d5009f03fa1f229dae2a796f = L.tileLayer(
                 "data/tiles/landsat_ndsi_20261027/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -618,7 +646,7 @@
             );
         
     
-            var tile_layer_937986428fec1f84d8ddf0fef9d9c2ff = L.tileLayer(
+            var tile_layer_4b00a73d748a6c10bdfb7da4d6501885 = L.tileLayer(
                 "data/tiles/landsat_tci_20261026/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -645,7 +673,7 @@
             );
         
     
-            var tile_layer_8f738a5f8279196e6c1f76363be84b5e = L.tileLayer(
+            var tile_layer_e67d28b760d07e7648b6a8caa2c7ce5d = L.tileLayer(
                 "data/tiles/landsat_ndsi_20261026/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -672,7 +700,7 @@
             );
         
     
-            var tile_layer_3c3fb0ade6626ca5cf42d4cde29bc31a = L.tileLayer(
+            var tile_layer_87a747d45b307dc904ec6c34b3aed9c0 = L.tileLayer(
                 "data/tiles/modis_lst_day_20261203/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -699,7 +727,7 @@
             );
         
     
-            var tile_layer_a74006bff8eaf5319e88fb99ed93146d = L.tileLayer(
+            var tile_layer_0b7e9d1136b00ad37e36c13651c658b7 = L.tileLayer(
                 "data/tiles/modis_lst_night_20261203/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -726,7 +754,7 @@
             );
         
     
-            var tile_layer_2fdd97eb6977b1d6979ea288e29162af = L.tileLayer(
+            var tile_layer_c47635b49de4157ab9aa3958731b1940 = L.tileLayer(
                 "data/tiles/s1_vv_db_20261205/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -753,7 +781,7 @@
             );
         
     
-            var tile_layer_78a3d2e9ca2511f4420b6cfb3032278c = L.tileLayer(
+            var tile_layer_5647490c69c5f4308ffedb33a59c769c = L.tileLayer(
                 "data/tiles/s1_vh_db_20261205/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -780,7 +808,7 @@
             );
         
     
-            var tile_layer_2434b971eb28c020943480c414cdc129 = L.tileLayer(
+            var tile_layer_765796a156c44c86018610127a4045d6 = L.tileLayer(
                 "data/tiles/s1_dualpol_rgb_20261205/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -807,7 +835,7 @@
             );
         
     
-            var tile_layer_57a6ea14077e6d167a8cc35a707e800f = L.tileLayer(
+            var tile_layer_97e066c19a2e784c4a3126e437f2f723 = L.tileLayer(
                 "data/tiles/s1_vv_db_20261123/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -834,7 +862,7 @@
             );
         
     
-            var tile_layer_73317ddd38128b43eecfb3bcb955d656 = L.tileLayer(
+            var tile_layer_11c21aa24ef131251180887f5c7991e2 = L.tileLayer(
                 "data/tiles/s1_vh_db_20261123/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -861,7 +889,7 @@
             );
         
     
-            var tile_layer_a0ce80be1f01d94c9fbbc441a2c6a3a0 = L.tileLayer(
+            var tile_layer_b550fbd3c12917e27bd7c4313fadc104 = L.tileLayer(
                 "data/tiles/s1_dualpol_rgb_20261123/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -888,7 +916,7 @@
             );
         
     
-            var tile_layer_9abe79a45a1e6fae9054b1774ba749fa = L.tileLayer(
+            var tile_layer_c7692267b0df9e655328d9e444214056 = L.tileLayer(
                 "data/tiles/nisar_hh_db_20261130/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -915,7 +943,7 @@
             );
         
     
-            var tile_layer_4552f4611126f3bdacc3e83a9e9df987 = L.tileLayer(
+            var tile_layer_f8dd3fe8c8f16b58b2cd4ea9b290da90 = L.tileLayer(
                 "data/tiles/nisar_hv_db_20261130/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -942,7 +970,7 @@
             );
         
     
-            var tile_layer_526db72e72f2e64dad7aa209726dc6c9 = L.tileLayer(
+            var tile_layer_3fc25404e584f1305b80045a256a2915 = L.tileLayer(
                 "data/tiles/nisar_dualpol_rgb_20261130/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -969,7 +997,7 @@
             );
         
     
-            var tile_layer_0fe5a3db210fec526b77043f5987426a = L.tileLayer(
+            var tile_layer_64c51efc07366dedda848049b50e88a4 = L.tileLayer(
                 "data/tiles/nisar_hh_db_20261207/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -996,7 +1024,7 @@
             );
         
     
-            var tile_layer_4273ed85d6ccd23aabcaab1d2fa9307d = L.tileLayer(
+            var tile_layer_d65ab921ae82bee360051e53d9765fa6 = L.tileLayer(
                 "data/tiles/nisar_hv_db_20261207/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -1023,7 +1051,7 @@
             );
         
     
-            var tile_layer_c0a13d28fe7b7446aebf7fc83cd9e618 = L.tileLayer(
+            var tile_layer_7712a655446351c473d581664e6741c2 = L.tileLayer(
                 "data/tiles/nisar_dualpol_rgb_20261207/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -1050,7 +1078,7 @@
             );
         
     
-            var tile_layer_e824bde540b818c08c024ae9f782bd56 = L.tileLayer(
+            var tile_layer_43f393cdcd1514345b946021e23c58b3 = L.tileLayer(
                 "data/tiles/fusion_optics_sar/{z}/{x}/{y}.webp",
                 {
   "minZoom": 8,
@@ -1077,36 +1105,36 @@
             );
         
     
-            var feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b = L.featureGroup(
+            var feature_group_6833d3d25af9699f2e66a1466c85140e = L.featureGroup(
                 {
 }
             );
         
     
-            var circle_marker_dff6fe92f03523d4e55f291ac7fcdbcf = L.circleMarker(
+            var circle_marker_2576d43a8718693e008f278fc472eefe = L.circleMarker(
                 [58.027, 56.759],
                 {"bubblingMouseEvents": true, "color": "#1e6fd9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1e6fd9", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
-            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
+            ).addTo(feature_group_6833d3d25af9699f2e66a1466c85140e);
         
     
-        var popup_cdb603ba80cb0b4631d5b0677474802e = L.popup({
+        var popup_26b8df77aa095559dd1ead8fa184a077 = L.popup({
   "maxWidth": 330,
 });
 
         
             
-                var html_37789959c1e4d02ecb2f07b10e0e4616 = $(`<div id="html_37789959c1e4d02ecb2f07b10e0e4616" style="width: 100.0%; height: 100.0%;"><b>Сылвенский залив</b><br><i>информация</i><br>Граница между более старым заснеженным льдом выше по течению и свежим льдом ниже.<br><small>58.0270 N, 56.7590 E</small></div>`)[0];
-                popup_cdb603ba80cb0b4631d5b0677474802e.setContent(html_37789959c1e4d02ecb2f07b10e0e4616);
+                var html_3e27468c24afbc9a15d75ea6be0b4f55 = $(`<div id="html_3e27468c24afbc9a15d75ea6be0b4f55" style="width: 100.0%; height: 100.0%;"><b>Сылвенский залив</b><br><i>информация</i><br>Граница между более старым заснеженным льдом выше по течению и свежим льдом ниже.<br><small>58.0270 N, 56.7590 E</small></div>`)[0];
+                popup_26b8df77aa095559dd1ead8fa184a077.setContent(html_3e27468c24afbc9a15d75ea6be0b4f55);
             
         
 
-        circle_marker_dff6fe92f03523d4e55f291ac7fcdbcf.bindPopup(popup_cdb603ba80cb0b4631d5b0677474802e)
+        circle_marker_2576d43a8718693e008f278fc472eefe.bindPopup(popup_26b8df77aa095559dd1ead8fa184a077)
         ;
 
         
     
     
-            circle_marker_dff6fe92f03523d4e55f291ac7fcdbcf.bindTooltip(
+            circle_marker_2576d43a8718693e008f278fc472eefe.bindTooltip(
                 `<div>
                      Сылвенский залив
                  </div>`,
@@ -1116,30 +1144,30 @@
             );
         
     
-            var circle_marker_5a17606105269cbf4b913c77f9ebfd37 = L.circleMarker(
+            var circle_marker_e6f6629e6ad956eb6c4c7163a8e5435a = L.circleMarker(
                 [58.135, 56.37],
                 {"bubblingMouseEvents": true, "color": "#e08a00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e08a00", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
-            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
+            ).addTo(feature_group_6833d3d25af9699f2e66a1466c85140e);
         
     
-        var popup_fd32d87b2a7baa039faf087428157834 = L.popup({
+        var popup_64b6eb4f44d41bbab8c1510ff9ca7d3c = L.popup({
   "maxWidth": 330,
 });
 
         
             
-                var html_3a85c8308c566beb36236cedaa10f491 = $(`<div id="html_3a85c8308c566beb36236cedaa10f491" style="width: 100.0%; height: 100.0%;"><b>Левшино / шлюзы КамГЭС</b><br><i>осторожно</i><br>Зона поступления тёплой воды — тонкий лёд и полыньи.<br><small>58.1350 N, 56.3700 E</small></div>`)[0];
-                popup_fd32d87b2a7baa039faf087428157834.setContent(html_3a85c8308c566beb36236cedaa10f491);
+                var html_2b5d1dc92c50018081c93870df57dac5 = $(`<div id="html_2b5d1dc92c50018081c93870df57dac5" style="width: 100.0%; height: 100.0%;"><b>Левшино / шлюзы КамГЭС</b><br><i>осторожно</i><br>Зона поступления тёплой воды — тонкий лёд и полыньи.<br><small>58.1350 N, 56.3700 E</small></div>`)[0];
+                popup_64b6eb4f44d41bbab8c1510ff9ca7d3c.setContent(html_2b5d1dc92c50018081c93870df57dac5);
             
         
 
-        circle_marker_5a17606105269cbf4b913c77f9ebfd37.bindPopup(popup_fd32d87b2a7baa039faf087428157834)
+        circle_marker_e6f6629e6ad956eb6c4c7163a8e5435a.bindPopup(popup_64b6eb4f44d41bbab8c1510ff9ca7d3c)
         ;
 
         
     
     
-            circle_marker_5a17606105269cbf4b913c77f9ebfd37.bindTooltip(
+            circle_marker_e6f6629e6ad956eb6c4c7163a8e5435a.bindTooltip(
                 `<div>
                      Левшино / шлюзы КамГЭС
                  </div>`,
@@ -1149,36 +1177,36 @@
             );
         
     
-            var circle_f622bd959ebb2761dcb528a75fd1e2a6 = L.circle(
+            var circle_fe728fb8c4c14764edd89389229627fc = L.circle(
                 [58.135, 56.37],
                 {"bubblingMouseEvents": true, "color": "#e08a00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e08a00", "fillOpacity": 0.08, "fillRule": "evenodd", "interactive": false, "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500.0, "stroke": true, "weight": 1}
-            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
+            ).addTo(feature_group_6833d3d25af9699f2e66a1466c85140e);
         
     
-            var circle_marker_63108c5f010905a676296f3bf3834594 = L.circleMarker(
+            var circle_marker_8eeba8c013a8fb4bd7a3e4d7a2030893 = L.circleMarker(
                 [58.13, 56.34],
                 {"bubblingMouseEvents": true, "color": "#c62828", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c62828", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
-            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
+            ).addTo(feature_group_6833d3d25af9699f2e66a1466c85140e);
         
     
-        var popup_ab5ef842ee7c09cb36c5c7877c3f557b = L.popup({
+        var popup_353e03917fe84c87f159e2cdea62bc8d = L.popup({
   "maxWidth": 330,
 });
 
         
             
-                var html_7f11a70fff5ce6bcbe8f276a433891ee = $(`<div id="html_7f11a70fff5ce6bcbe8f276a433891ee" style="width: 100.0%; height: 100.0%;"><b>Чусовской залив, низовье</b><br><i>повышенная опасность</i><br>Зона повышенной опасности — тёплый шлейф Пермской ГРЭС, частые провалы.<br><small>58.1300 N, 56.3400 E</small></div>`)[0];
-                popup_ab5ef842ee7c09cb36c5c7877c3f557b.setContent(html_7f11a70fff5ce6bcbe8f276a433891ee);
+                var html_e7863fbde425d9f4a626e6025cceb045 = $(`<div id="html_e7863fbde425d9f4a626e6025cceb045" style="width: 100.0%; height: 100.0%;"><b>Чусовской залив, низовье</b><br><i>повышенная опасность</i><br>Зона повышенной опасности — тёплый шлейф Пермской ГРЭС, частые провалы.<br><small>58.1300 N, 56.3400 E</small></div>`)[0];
+                popup_353e03917fe84c87f159e2cdea62bc8d.setContent(html_e7863fbde425d9f4a626e6025cceb045);
             
         
 
-        circle_marker_63108c5f010905a676296f3bf3834594.bindPopup(popup_ab5ef842ee7c09cb36c5c7877c3f557b)
+        circle_marker_8eeba8c013a8fb4bd7a3e4d7a2030893.bindPopup(popup_353e03917fe84c87f159e2cdea62bc8d)
         ;
 
         
     
     
-            circle_marker_63108c5f010905a676296f3bf3834594.bindTooltip(
+            circle_marker_8eeba8c013a8fb4bd7a3e4d7a2030893.bindTooltip(
                 `<div>
                      Чусовской залив, низовье
                  </div>`,
@@ -1188,36 +1216,36 @@
             );
         
     
-            var circle_55d32de771c8c854791c54159c577fb1 = L.circle(
+            var circle_132a1570d34e4b8504a5d3930053962f = L.circle(
                 [58.13, 56.34],
                 {"bubblingMouseEvents": true, "color": "#c62828", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c62828", "fillOpacity": 0.08, "fillRule": "evenodd", "interactive": false, "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2500.0, "stroke": true, "weight": 1}
-            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
+            ).addTo(feature_group_6833d3d25af9699f2e66a1466c85140e);
         
     
-            var circle_marker_3a963cddc98defc2e3b66a9d8a883281 = L.circleMarker(
+            var circle_marker_95b72d708a5b0d844425cc4891357d1a = L.circleMarker(
                 [58.46, 56.41],
                 {"bubblingMouseEvents": true, "color": "#c62828", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c62828", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
-            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
+            ).addTo(feature_group_6833d3d25af9699f2e66a1466c85140e);
         
     
-        var popup_1af14b73eed1e4ef84993a0bfb6a0336 = L.popup({
+        var popup_c66d2df5eff384450c6c4ed399da6485 = L.popup({
   "maxWidth": 330,
 });
 
         
             
-                var html_8db0c7ef35ce45a8e591f9a0d3760958 = $(`<div id="html_8db0c7ef35ce45a8e591f9a0d3760958" style="width: 100.0%; height: 100.0%;"><b>Участок Камы от Пермской ГРЭС до Добрянки</b><br><i>повышенная опасность</i><br>Зона повышенной опасности — подогретая вода, минимальная толщина льда, полыньи.<br><small>58.4600 N, 56.4100 E</small></div>`)[0];
-                popup_1af14b73eed1e4ef84993a0bfb6a0336.setContent(html_8db0c7ef35ce45a8e591f9a0d3760958);
+                var html_d64da30de3c8cba41d222932eccb79e1 = $(`<div id="html_d64da30de3c8cba41d222932eccb79e1" style="width: 100.0%; height: 100.0%;"><b>Участок Камы от Пермской ГРЭС до Добрянки</b><br><i>повышенная опасность</i><br>Зона повышенной опасности — подогретая вода, минимальная толщина льда, полыньи.<br><small>58.4600 N, 56.4100 E</small></div>`)[0];
+                popup_c66d2df5eff384450c6c4ed399da6485.setContent(html_d64da30de3c8cba41d222932eccb79e1);
             
         
 
-        circle_marker_3a963cddc98defc2e3b66a9d8a883281.bindPopup(popup_1af14b73eed1e4ef84993a0bfb6a0336)
+        circle_marker_95b72d708a5b0d844425cc4891357d1a.bindPopup(popup_c66d2df5eff384450c6c4ed399da6485)
         ;
 
         
     
     
-            circle_marker_3a963cddc98defc2e3b66a9d8a883281.bindTooltip(
+            circle_marker_95b72d708a5b0d844425cc4891357d1a.bindTooltip(
                 `<div>
                      Участок Камы от Пермской ГРЭС до Добрянки
                  </div>`,
@@ -1227,13 +1255,13 @@
             );
         
     
-            var poly_line_e2ffe269d66c3072e33c02102d6f0470 = L.polyline(
+            var poly_line_6ef988e24219def1937953133ec7b32c = L.polyline(
                 [[58.497, 56.345], [58.468, 56.417]],
                 {"bubblingMouseEvents": true, "color": "#c62828", "dashArray": "6,4", "dashOffset": null, "fill": false, "fillColor": "#c62828", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
-            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
+            ).addTo(feature_group_6833d3d25af9699f2e66a1466c85140e);
         
     
-            poly_line_e2ffe269d66c3072e33c02102d6f0470.bindTooltip(
+            poly_line_6ef988e24219def1937953133ec7b32c.bindTooltip(
                 `<div>
                      Участок Камы от Пермской ГРЭС до Добрянки
                  </div>`,
@@ -1243,42 +1271,42 @@
             );
         
     
-            var circle_48f73a7139fd0f402a2b66d29651fe81 = L.circle(
+            var circle_b326699d4f4f07c7710bb1a6f8bd9b32 = L.circle(
                 [58.497, 56.345],
                 {"bubblingMouseEvents": true, "color": "#c62828", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c62828", "fillOpacity": 0.08, "fillRule": "evenodd", "interactive": false, "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000.0, "stroke": true, "weight": 1}
-            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
+            ).addTo(feature_group_6833d3d25af9699f2e66a1466c85140e);
         
     
-            var circle_31781acd23727d7c5772ca461df670be = L.circle(
+            var circle_0bbecec477db20a2fcf2c9c1a9c0790c = L.circle(
                 [58.468, 56.417],
                 {"bubblingMouseEvents": true, "color": "#c62828", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c62828", "fillOpacity": 0.08, "fillRule": "evenodd", "interactive": false, "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000.0, "stroke": true, "weight": 1}
-            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
+            ).addTo(feature_group_6833d3d25af9699f2e66a1466c85140e);
         
     
-            var circle_marker_ef37e2bb50c3fe2fee14cbd5f0b3de38 = L.circleMarker(
+            var circle_marker_0101e8a74533a62b9ef7c425a25c9f83 = L.circleMarker(
                 [58.5, 56.1],
                 {"bubblingMouseEvents": true, "color": "#e08a00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e08a00", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
-            ).addTo(feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b);
+            ).addTo(feature_group_6833d3d25af9699f2e66a1466c85140e);
         
     
-        var popup_569d020e504a74815f8ff589d0b18e50 = L.popup({
+        var popup_d76468fad028e06ae4d721e450e934ac = L.popup({
   "maxWidth": 330,
 });
 
         
             
-                var html_000c2016731b63d61c8faab0f6e5a333 = $(`<div id="html_000c2016731b63d61c8faab0f6e5a333" style="width: 100.0%; height: 100.0%;"><b>Слудка / нижняя часть Обвинского залива</b><br><i>осторожно</i><br>Участки прозрачного чёрного льда.<br><small>58.5000 N, 56.1000 E</small></div>`)[0];
-                popup_569d020e504a74815f8ff589d0b18e50.setContent(html_000c2016731b63d61c8faab0f6e5a333);
+                var html_e5e50ddcef80b2088c4e5328ee0181b5 = $(`<div id="html_e5e50ddcef80b2088c4e5328ee0181b5" style="width: 100.0%; height: 100.0%;"><b>Слудка / нижняя часть Обвинского залива</b><br><i>осторожно</i><br>Участки прозрачного чёрного льда.<br><small>58.5000 N, 56.1000 E</small></div>`)[0];
+                popup_d76468fad028e06ae4d721e450e934ac.setContent(html_e5e50ddcef80b2088c4e5328ee0181b5);
             
         
 
-        circle_marker_ef37e2bb50c3fe2fee14cbd5f0b3de38.bindPopup(popup_569d020e504a74815f8ff589d0b18e50)
+        circle_marker_0101e8a74533a62b9ef7c425a25c9f83.bindPopup(popup_d76468fad028e06ae4d721e450e934ac)
         ;
 
         
     
     
-            circle_marker_ef37e2bb50c3fe2fee14cbd5f0b3de38.bindTooltip(
+            circle_marker_0101e8a74533a62b9ef7c425a25c9f83.bindTooltip(
                 `<div>
                      Слудка / нижняя часть Обвинского залива
                  </div>`,
@@ -1288,91 +1316,91 @@
             );
         
     
-            feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b.addTo(map_0f0e02dbe98f3b353f576a075757175c);
+            feature_group_6833d3d25af9699f2e66a1466c85140e.addTo(map_1f857b4034e0bc79869f2bcbefaeb4ea);
         
     
 
             L.control.groupedLayers(
                 {
-                    "Esri World Imagery" : tile_layer_504dffa1df96386d412928ce991f45ac,
-                    "Esri World Street Map" : tile_layer_43d47b40d5ab755ed6a909ec0aeaa917,
-                    "OpenStreetMap (DE)" : tile_layer_c55708bcfcf58668d22f08d3bb3ce1d6,
+                    "Esri World Imagery" : tile_layer_773b11068f69024fb9017d30c877b1cc,
+                    "Esri World Street Map" : tile_layer_ea235028e3c1e3263509e54c14b24387,
+                    "OpenStreetMap (DE)" : tile_layer_d942fad9590b2d473122624adf1ddd17,
                 },
                 {
                     "Sentinel-2" : {
-                        "TCI (\u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0439 ESA) \u2014 03.12" : tile_layer_51071b1d6b3cf6d11aa9e3aaeb603bc0,
-                        "NDSI \u2014 03.12" : tile_layer_8d9754246b8800374eb65eb65dc691d1,
+                        "TCI (\u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0439 ESA) \u2014 03.12" : tile_layer_2979b9ff58bd9e6bed3e47e1c1446d05,
+                        "NDSI \u2014 03.12" : tile_layer_903727e961ed53d9db5272cff1e6bb99,
                     },
                     "Landsat" : {
-                        "TCI (Landsat) \u2014 28.10" : tile_layer_6a4618399137dd07a50efbec5a39f6ad,
-                        "NDSI (Landsat) \u2014 28.10" : tile_layer_c3867ac842383c8c5d14d129b2365af0,
-                        "TCI (Landsat) \u2014 27.10" : tile_layer_a90054e3b1b733e327875c09a58018cc,
-                        "NDSI (Landsat) \u2014 27.10" : tile_layer_815a7bd017d9a9cf640b4ba55c3ed8e9,
-                        "TCI (Landsat) \u2014 26.10" : tile_layer_937986428fec1f84d8ddf0fef9d9c2ff,
-                        "NDSI (Landsat) \u2014 26.10" : tile_layer_8f738a5f8279196e6c1f76363be84b5e,
+                        "TCI (Landsat) \u2014 28.10" : tile_layer_51d34834a28f3815e49185372242bcd7,
+                        "NDSI (Landsat) \u2014 28.10" : tile_layer_54bd8e8f8772dc76f9e4e59b5237d69f,
+                        "TCI (Landsat) \u2014 27.10" : tile_layer_651bba3686eb177c549f8df03eaf6ba6,
+                        "NDSI (Landsat) \u2014 27.10" : tile_layer_2ea2aa10d5009f03fa1f229dae2a796f,
+                        "TCI (Landsat) \u2014 26.10" : tile_layer_4b00a73d748a6c10bdfb7da4d6501885,
+                        "NDSI (Landsat) \u2014 26.10" : tile_layer_e67d28b760d07e7648b6a8caa2c7ce5d,
                     },
                     "MODIS Aqua" : {
-                        "\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u0434\u0435\u043d\u044c \u2014 03.12" : tile_layer_3c3fb0ade6626ca5cf42d4cde29bc31a,
-                        "\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u043d\u043e\u0447\u044c \u2014 03.12" : tile_layer_a74006bff8eaf5319e88fb99ed93146d,
+                        "\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u0434\u0435\u043d\u044c \u2014 03.12" : tile_layer_87a747d45b307dc904ec6c34b3aed9c0,
+                        "\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u043d\u043e\u0447\u044c \u2014 03.12" : tile_layer_0b7e9d1136b00ad37e36c13651c658b7,
                     },
                     "Sentinel-1" : {
-                        "VV, \u0434\u0411 \u2014 05.12" : tile_layer_2fdd97eb6977b1d6979ea288e29162af,
-                        "VH, \u0434\u0411 \u2014 05.12" : tile_layer_78a3d2e9ca2511f4420b6cfb3032278c,
-                        "Dual-Pol RGB \u2014 05.12" : tile_layer_2434b971eb28c020943480c414cdc129,
-                        "VV, \u0434\u0411 \u2014 23.11" : tile_layer_57a6ea14077e6d167a8cc35a707e800f,
-                        "VH, \u0434\u0411 \u2014 23.11" : tile_layer_73317ddd38128b43eecfb3bcb955d656,
-                        "Dual-Pol RGB \u2014 23.11" : tile_layer_a0ce80be1f01d94c9fbbc441a2c6a3a0,
+                        "VV, \u0434\u0411 \u2014 05.12" : tile_layer_c47635b49de4157ab9aa3958731b1940,
+                        "VH, \u0434\u0411 \u2014 05.12" : tile_layer_5647490c69c5f4308ffedb33a59c769c,
+                        "Dual-Pol RGB \u2014 05.12" : tile_layer_765796a156c44c86018610127a4045d6,
+                        "VV, \u0434\u0411 \u2014 23.11" : tile_layer_97e066c19a2e784c4a3126e437f2f723,
+                        "VH, \u0434\u0411 \u2014 23.11" : tile_layer_11c21aa24ef131251180887f5c7991e2,
+                        "Dual-Pol RGB \u2014 23.11" : tile_layer_b550fbd3c12917e27bd7c4313fadc104,
                     },
                     "NISAR" : {
-                        "HH, \u0434\u0411 \u2014 30.11" : tile_layer_9abe79a45a1e6fae9054b1774ba749fa,
-                        "HV, \u0434\u0411 \u2014 30.11" : tile_layer_4552f4611126f3bdacc3e83a9e9df987,
-                        "Dual-Pol RGB \u2014 30.11" : tile_layer_526db72e72f2e64dad7aa209726dc6c9,
-                        "HH, \u0434\u0411 \u2014 07.12" : tile_layer_0fe5a3db210fec526b77043f5987426a,
-                        "HV, \u0434\u0411 \u2014 07.12" : tile_layer_4273ed85d6ccd23aabcaab1d2fa9307d,
-                        "Dual-Pol RGB \u2014 07.12" : tile_layer_c0a13d28fe7b7446aebf7fc83cd9e618,
+                        "HH, \u0434\u0411 \u2014 30.11" : tile_layer_c7692267b0df9e655328d9e444214056,
+                        "HV, \u0434\u0411 \u2014 30.11" : tile_layer_f8dd3fe8c8f16b58b2cd4ea9b290da90,
+                        "Dual-Pol RGB \u2014 30.11" : tile_layer_3fc25404e584f1305b80045a256a2915,
+                        "HH, \u0434\u0411 \u2014 07.12" : tile_layer_64c51efc07366dedda848049b50e88a4,
+                        "HV, \u0434\u0411 \u2014 07.12" : tile_layer_d65ab921ae82bee360051e53d9765fa6,
+                        "Dual-Pol RGB \u2014 07.12" : tile_layer_7712a655446351c473d581664e6741c2,
                     },
                     "Fusion" : {
-                        "\u041e\u043f\u0442\u0438\u043a\u0430 + \u0420\u0430\u0434\u0430\u0440 (Fusion) \u2014 S1 05.12" : tile_layer_e824bde540b818c08c024ae9f782bd56,
+                        "\u041e\u043f\u0442\u0438\u043a\u0430 + \u0420\u0430\u0434\u0430\u0440 (Fusion) \u2014 S1 05.12" : tile_layer_43f393cdcd1514345b946021e23c58b3,
                     },
                     "\u041e\u043f\u0430\u0441\u043d\u044b\u0435 \u0442\u043e\u0447\u043a\u0438" : {
-                        "\u041e\u043f\u0430\u0441\u043d\u044b\u0435 \u0442\u043e\u0447\u043a\u0438" : feature_group_4ccb69f7ab9e34ce43a0bfe1607a447b,
+                        "\u041e\u043f\u0430\u0441\u043d\u044b\u0435 \u0442\u043e\u0447\u043a\u0438" : feature_group_6833d3d25af9699f2e66a1466c85140e,
                     },
                 },
                 {
   "collapsed": true,
 },
-            ).addTo(map_0f0e02dbe98f3b353f576a075757175c);
-            tile_layer_e824bde540b818c08c024ae9f782bd56.remove();
-            tile_layer_78a3d2e9ca2511f4420b6cfb3032278c.remove();
-            tile_layer_a0ce80be1f01d94c9fbbc441a2c6a3a0.remove();
-            tile_layer_8f738a5f8279196e6c1f76363be84b5e.remove();
-            tile_layer_3c3fb0ade6626ca5cf42d4cde29bc31a.remove();
-            tile_layer_9abe79a45a1e6fae9054b1774ba749fa.remove();
-            tile_layer_4273ed85d6ccd23aabcaab1d2fa9307d.remove();
-            tile_layer_73317ddd38128b43eecfb3bcb955d656.remove();
-            tile_layer_6a4618399137dd07a50efbec5a39f6ad.remove();
-            tile_layer_57a6ea14077e6d167a8cc35a707e800f.remove();
-            tile_layer_8d9754246b8800374eb65eb65dc691d1.remove();
-            tile_layer_4552f4611126f3bdacc3e83a9e9df987.remove();
-            tile_layer_2434b971eb28c020943480c414cdc129.remove();
-            tile_layer_2fdd97eb6977b1d6979ea288e29162af.remove();
-            tile_layer_526db72e72f2e64dad7aa209726dc6c9.remove();
-            tile_layer_0fe5a3db210fec526b77043f5987426a.remove();
-            tile_layer_c0a13d28fe7b7446aebf7fc83cd9e618.remove();
-            tile_layer_c3867ac842383c8c5d14d129b2365af0.remove();
-            tile_layer_937986428fec1f84d8ddf0fef9d9c2ff.remove();
-            tile_layer_a90054e3b1b733e327875c09a58018cc.remove();
-            tile_layer_815a7bd017d9a9cf640b4ba55c3ed8e9.remove();
-            tile_layer_a74006bff8eaf5319e88fb99ed93146d.remove();
+            ).addTo(map_1f857b4034e0bc79869f2bcbefaeb4ea);
+            tile_layer_3fc25404e584f1305b80045a256a2915.remove();
+            tile_layer_c47635b49de4157ab9aa3958731b1940.remove();
+            tile_layer_54bd8e8f8772dc76f9e4e59b5237d69f.remove();
+            tile_layer_d65ab921ae82bee360051e53d9765fa6.remove();
+            tile_layer_f8dd3fe8c8f16b58b2cd4ea9b290da90.remove();
+            tile_layer_51d34834a28f3815e49185372242bcd7.remove();
+            tile_layer_7712a655446351c473d581664e6741c2.remove();
+            tile_layer_0b7e9d1136b00ad37e36c13651c658b7.remove();
+            tile_layer_4b00a73d748a6c10bdfb7da4d6501885.remove();
+            tile_layer_11c21aa24ef131251180887f5c7991e2.remove();
+            tile_layer_2ea2aa10d5009f03fa1f229dae2a796f.remove();
+            tile_layer_765796a156c44c86018610127a4045d6.remove();
+            tile_layer_c7692267b0df9e655328d9e444214056.remove();
+            tile_layer_64c51efc07366dedda848049b50e88a4.remove();
+            tile_layer_651bba3686eb177c549f8df03eaf6ba6.remove();
+            tile_layer_5647490c69c5f4308ffedb33a59c769c.remove();
+            tile_layer_b550fbd3c12917e27bd7c4313fadc104.remove();
+            tile_layer_903727e961ed53d9db5272cff1e6bb99.remove();
+            tile_layer_97e066c19a2e784c4a3126e437f2f723.remove();
+            tile_layer_43f393cdcd1514345b946021e23c58b3.remove();
+            tile_layer_e67d28b760d07e7648b6a8caa2c7ce5d.remove();
+            tile_layer_87a747d45b307dc904ec6c34b3aed9c0.remove();
 
         
     
-            var side_by_side_layers_6acb09428db5db1d35bf63e5a1c44311 = L.control.sideBySide(
-                tile_layer_51071b1d6b3cf6d11aa9e3aaeb603bc0, tile_layer_2434b971eb28c020943480c414cdc129
-            ).addTo(map_0f0e02dbe98f3b353f576a075757175c);
+            var side_by_side_layers_aed0b4082b1a566e1b7e74e6ffe57264 = L.control.sideBySide(
+                tile_layer_2979b9ff58bd9e6bed3e47e1c1446d05, tile_layer_765796a156c44c86018610127a4045d6
+            ).addTo(map_1f857b4034e0bc79869f2bcbefaeb4ea);
         
     
-            map_0f0e02dbe98f3b353f576a075757175c.fitBounds(
+            map_1f857b4034e0bc79869f2bcbefaeb4ea.fitBounds(
                 [[58.0, 55.85], [58.65, 56.85]],
                 {}
             );
