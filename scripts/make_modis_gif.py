@@ -168,8 +168,10 @@ def main() -> None:
         image = ax_map.imshow(composite, cmap="RdYlBu_r", vmin=-25, vmax=5, extent=extent,
                               origin="upper", interpolation="nearest")
         ax_map.set_title(f"{args.window}-day composite, {day:%d %B %Y}", fontsize=12, pad=6)
-        ax_map.contour(water_crop, levels=[0.5], colors="#2b2b2b", linewidths=0.7,
-                       extent=extent, origin="upper", alpha=0.85)
+        ax_map.contour(water_crop, levels=[0.5], colors="white", linewidths=3.0,
+                       extent=extent, origin="upper", alpha=0.9)
+        ax_map.contour(water_crop, levels=[0.5], colors="#111111", linewidths=1.5,
+                       extent=extent, origin="upper")
         ax_map.set_xlabel("X, km (UTM 40N)", fontsize=9)
         ax_map.tick_params(labelsize=8)
         cax = fig.add_axes([0.472, 0.09, 0.014, 0.70])
