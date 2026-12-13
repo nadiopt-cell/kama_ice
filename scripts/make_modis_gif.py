@@ -111,6 +111,15 @@ def main() -> None:
     extent = (tf.c / 1000 + col0 * tf.a / 1000, tf.c / 1000 + col1 * tf.a / 1000,
               tf.f / 1000 - row1 * tf.a / 1000, tf.f / 1000 - row0 * tf.a / 1000)
 
+    with rasterio.open(kc.LAYER_DIR / "water_mask.tif") as src:
+        water_full = src.read(1)
+    water = np.zeros((coarse["height"], coarse["width"]), "float32")
+    reproject(source=water_full.astype("float32"), destination=water,
+              src_transform=grid["transform"], src_crs=grid["crs"],
+              dst_transform=coarse["transform"], dst_crs=coarse["crs"],
+              resampling=Resampling.average, dst_nodata=0)
+    water_crop = water[row0:row1, col0:col1]
+
     days_iso, arrays = load_daily(cfg, args, coarse, row0, row1, col0, col1)
     days = [dt.date.fromisoformat(day) for day in days_iso]
     print(f"кадров: {len(days)}, окно композита {args.window} дн.")
@@ -159,6 +168,8 @@ def main() -> None:
         image = ax_map.imshow(composite, cmap="RdYlBu_r", vmin=-25, vmax=5, extent=extent,
                               origin="upper", interpolation="nearest")
         ax_map.set_title(f"{args.window}-day composite, {day:%d %B %Y}", fontsize=12, pad=6)
+        ax_map.contour(water_crop, levels=[0.5], colors="#2b2b2b", linewidths=0.7,
+                       extent=extent, origin="upper", alpha=0.85)
         ax_map.set_xlabel("X, km (UTM 40N)", fontsize=9)
         ax_map.tick_params(labelsize=8)
         cax = fig.add_axes([0.472, 0.09, 0.014, 0.70])
