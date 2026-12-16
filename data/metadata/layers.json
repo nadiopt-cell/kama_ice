@@ -1,6 +1,6 @@
 {
   "target_date": "2026-12-05",
-  "generated_utc": "2026-12-12T08:27:56+00:00",
+  "generated_utc": "2026-12-16T15:08:28+00:00",
   "grid": {
     "crs": "EPSG:32640",
     "width": 5928,
@@ -134,6 +134,62 @@
       "group": "MODIS Aqua",
       "kind": "single",
       "file": "data/layers/modis_lst_night_20261203.tif",
+      "description": "Поверхностная температура MODIS Aqua (ночной проход Aqua, около 01:30 местного времени), 1 км. Открытая вода теплее, лёд и заснеженная суша холоднее. Облака вырезаны по QC.",
+      "opacity": 0.85,
+      "land_alpha": 1.0,
+      "cmap": "RdYlBu_r",
+      "vmin": -25,
+      "vmax": 5,
+      "zoom_max": 11
+    },
+    {
+      "id": "modis_lst_day_20261211",
+      "title": "Температура, день — 11.12",
+      "group": "MODIS Aqua",
+      "kind": "single",
+      "file": "data/layers/modis_lst_day_20261211.tif",
+      "description": "Поверхностная температура MODIS Aqua (дневной проход Aqua, около 14:30 местного времени), 1 км. Открытая вода теплее, лёд и заснеженная суша холоднее. Облака вырезаны по QC.",
+      "opacity": 0.85,
+      "land_alpha": 1.0,
+      "cmap": "RdYlBu_r",
+      "vmin": -25,
+      "vmax": 5,
+      "zoom_max": 11
+    },
+    {
+      "id": "modis_lst_night_20261211",
+      "title": "Температура, ночь — 11.12",
+      "group": "MODIS Aqua",
+      "kind": "single",
+      "file": "data/layers/modis_lst_night_20261211.tif",
+      "description": "Поверхностная температура MODIS Aqua (ночной проход Aqua, около 01:30 местного времени), 1 км. Открытая вода теплее, лёд и заснеженная суша холоднее. Облака вырезаны по QC.",
+      "opacity": 0.85,
+      "land_alpha": 1.0,
+      "cmap": "RdYlBu_r",
+      "vmin": -25,
+      "vmax": 5,
+      "zoom_max": 11
+    },
+    {
+      "id": "modis_lst_day_20261212",
+      "title": "Температура, день — 12.12",
+      "group": "MODIS Aqua",
+      "kind": "single",
+      "file": "data/layers/modis_lst_day_20261212.tif",
+      "description": "Поверхностная температура MODIS Aqua (дневной проход Aqua, около 14:30 местного времени), 1 км. Открытая вода теплее, лёд и заснеженная суша холоднее. Облака вырезаны по QC.",
+      "opacity": 0.85,
+      "land_alpha": 1.0,
+      "cmap": "RdYlBu_r",
+      "vmin": -25,
+      "vmax": 5,
+      "zoom_max": 11
+    },
+    {
+      "id": "modis_lst_night_20261212",
+      "title": "Температура, ночь — 12.12",
+      "group": "MODIS Aqua",
+      "kind": "single",
+      "file": "data/layers/modis_lst_night_20261212.tif",
       "description": "Поверхностная температура MODIS Aqua (ночной проход Aqua, около 01:30 местного времени), 1 км. Открытая вода теплее, лёд и заснеженная суша холоднее. Облака вырезаны по QC.",
       "opacity": 0.85,
       "land_alpha": 1.0,
@@ -388,6 +444,16 @@
           "id": "2026-12-03",
           "local": "",
           "utc": "03.12.2026"
+        },
+        {
+          "id": "2026-12-11",
+          "local": "",
+          "utc": "11.12.2026"
+        },
+        {
+          "id": "2026-12-12",
+          "local": "",
+          "utc": "12.12.2026"
         }
       ]
     },

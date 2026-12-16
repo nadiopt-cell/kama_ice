@@ -1,6 +1,6 @@
 {
   "target_date": "2026-12-05",
-  "generated_utc": "2026-12-12T08:22:09+00:00",
+  "generated_utc": "2026-12-16T15:06:40+00:00",
   "warnings": [
     "Landsat: за окно +- 7 дн. сцен нет, окно расширено до +- 45 дн. (у Collection 2 L2 задержка публикации 3-4 недели)."
   ],
@@ -275,6 +275,48 @@
             "data/raw/modis/2026-12-03_h20v03_lst_night.tif",
             "data/raw/modis/2026-12-03_h20v03_qc_day.tif",
             "data/raw/modis/2026-12-03_h20v03_qc_night.tif"
+          ]
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "scenes": [
+          "MYD11A1.A2026345.h21v03.061.2026349190837",
+          "MYD11A1.A2026345.h20v03.061.2026349190745"
+        ],
+        "files": [
+          [
+            "data/raw/modis/2026-12-11_h21v03_lst_day.tif",
+            "data/raw/modis/2026-12-11_h21v03_lst_night.tif",
+            "data/raw/modis/2026-12-11_h21v03_qc_day.tif",
+            "data/raw/modis/2026-12-11_h21v03_qc_night.tif"
+          ],
+          [
+            "data/raw/modis/2026-12-11_h20v03_lst_day.tif",
+            "data/raw/modis/2026-12-11_h20v03_lst_night.tif",
+            "data/raw/modis/2026-12-11_h20v03_qc_day.tif",
+            "data/raw/modis/2026-12-11_h20v03_qc_night.tif"
+          ]
+        ]
+      },
+      {
+        "date": "2026-12-12",
+        "scenes": [
+          "MYD11A1.A2026346.h21v03.061.2026349193312",
+          "MYD11A1.A2026346.h20v03.061.2026349193333"
+        ],
+        "files": [
+          [
+            "data/raw/modis/2026-12-12_h21v03_lst_day.tif",
+            "data/raw/modis/2026-12-12_h21v03_lst_night.tif",
+            "data/raw/modis/2026-12-12_h21v03_qc_day.tif",
+            "data/raw/modis/2026-12-12_h21v03_qc_night.tif"
+          ],
+          [
+            "data/raw/modis/2026-12-12_h20v03_lst_day.tif",
+            "data/raw/modis/2026-12-12_h20v03_lst_night.tif",
+            "data/raw/modis/2026-12-12_h20v03_qc_day.tif",
+            "data/raw/modis/2026-12-12_h20v03_qc_night.tif"
           ]
         ]
       }
