@@ -530,6 +530,19 @@ def _select_dates(products, bbox, target: dt.date, keep: int) -> list:
     full = [rec for rec in ordered if rec["coverage"] >= 0.9]
     return full[:keep] if full else ordered[:1]
 
+def _expected_bytes(props: dict, file_name: str) -> int | None:
+    """Ожидаемый размер файла: точный из CMR (bytes по имени) или оценка по sizeMB."""
+    entries = props.get("bytes")
+    if isinstance(entries, dict):
+        info = entries.get(file_name)
+        if isinstance(info, dict) and info.get("bytes"):
+            return int(info["bytes"])
+    size_mb = props.get("sizeMB")
+    if size_mb:
+        return int(float(size_mb) * 1_000_000)
+    return None
+
+
 def _download_products(records: list[dict], folder: Path, session, logger) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     for rec in records:
@@ -537,11 +550,21 @@ def _download_products(records: list[dict], folder: Path, session, logger) -> No
         file_name = props.get("fileName") or Path(str(props.get("url", "")).split("?")[0]).name
         path = folder / file_name
         rec["file"] = str(path.relative_to(kc.ROOT)).replace("\\", "/")
-        rec["size_mb"] = props.get("sizeMB")
-        if path.exists() and path.stat().st_size > 1_000_000:
-            logger.info("Уже скачан: %s", rec["file"])
-            rec["downloaded"] = True
-            continue
+        expected = _expected_bytes(props, file_name)
+        rec["size_mb"] = round(expected / 1_000_000) if expected else props.get("sizeMB")
+        if path.exists():
+            size = path.stat().st_size
+            if expected is None and size > 1_000_000:
+                logger.info("Уже скачан: %s", rec["file"])
+                rec["downloaded"] = True
+                continue
+            if expected is not None and size == expected:
+                logger.info("Уже скачан: %s (%d байт)", rec["file"], size)
+                rec["downloaded"] = True
+                continue
+            logger.warning("Файл %s неполный (%d из %d байт) — удаляю и качаю заново",
+                           rec["file"], size, expected)
+            path.unlink()
         if rec["size_mb"] is None:
             try:
                 head = session.head(str(props.get("url")), allow_redirects=True, timeout=60)
@@ -555,6 +578,9 @@ def _download_products(records: list[dict], folder: Path, session, logger) -> No
         rec["downloaded"] = path.exists()
         if not rec["downloaded"]:
             raise RuntimeError(f"Файл {file_name} не сохранился в {folder}")
+        if expected is not None and path.stat().st_size != expected:
+            raise RuntimeError(f"Файл {file_name} скачан не полностью: "
+                               f"{path.stat().st_size} из {expected} байт")
 
 
 def _public_record(rec: dict) -> dict:

@@ -5,7 +5,7 @@
 project:
   name: kama_ice_monitor
   # Целевая дата анализа (ГГГГ-ММ-ДД); null — текущая дата.
-  target_date: "2026-12-05"
+  target_date: "2026-12-17"
 
 auth:
   # Файл в корне проекта с токеном NASA Earthdata (одна строка) либо логин/пароль

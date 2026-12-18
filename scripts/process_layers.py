@@ -859,6 +859,36 @@ def nisar_noise_floor(h5, freq: str = "frequencyA") -> dict:
     return result
 
 
+NISAR_NOISE_LIMIT_DB = -18.0  # порог NEB: выше — frequencyA (20 м) шумовой
+
+
+def choose_nisar_frequency(h5, logger, name: str) -> str:
+    """Выбор частотного блока GCOV по шумовому порогу NEB.
+
+    Правило: если в frequencyA (20 м) NEB выше порога, берём frequencyB (80 м),
+    когда порог там ниже. Возвращает "frequencyA" или "frequencyB".
+    """
+    noise_a = nisar_noise_floor(h5, "frequencyA")
+    if noise_a:
+        logger.info("NISAR: шумовой порог (NEB) frequencyA: %s",
+                    ", ".join(f"{pol} {value:.1f} дБ" for pol, value in noise_a.items()))
+    if noise_a and max(noise_a.values()) <= NISAR_NOISE_LIMIT_DB:
+        return "frequencyA"
+    if "science/LSAR/GCOV/grids/frequencyB" in h5:
+        noise_b = nisar_noise_floor(h5, "frequencyB")
+        if noise_b:
+            logger.info("NISAR: шумовой порог (NEB) frequencyB: %s",
+                        ", ".join(f"{pol} {value:.1f} дБ" for pol, value in noise_b.items()))
+            if not noise_a or max(noise_b.values()) < max(noise_a.values()):
+                logger.warning("NISAR: высокий NEB в frequencyA (%s) — беру frequencyB (80 м)",
+                               name)
+                return "frequencyB"
+    if noise_a and max(noise_a.values()) > NISAR_NOISE_LIMIT_DB:
+        logger.warning("NISAR: высокий NEB в frequencyA (%s), frequencyB не лучше — оставляю "
+                       "frequencyA", name)
+    return "frequencyA"
+
+
 def process_nisar(cfg: dict, grid: dict, inventory: dict, water: np.ndarray | None, logger, layers: list) -> None:
     """Чтение NISAR GCOV по датам: единая сетка, слои HH (дБ), HV (дБ), Dual-Pol RGB на каждый пролёт."""
     import h5py
@@ -886,7 +916,8 @@ def process_nisar(cfg: dict, grid: dict, inventory: dict, water: np.ndarray | No
             path = kc.ROOT / item["file"]
             logger.info("NISAR: обработка %s", path.name)
             with h5py.File(path, "r") as h5:
-                group = h5["science/LSAR/GCOV/grids/frequencyA"]
+                freq = choose_nisar_frequency(h5, logger, path.name)
+                group = h5[f"science/LSAR/GCOV/grids/{freq}"]
                 datasets = list(group.keys())
                 if "HHHH" in datasets:
                     co_ds, cross_ds, pol_names = "HHHH", "HVHV", ["HH", "HV"]
@@ -894,13 +925,6 @@ def process_nisar(cfg: dict, grid: dict, inventory: dict, water: np.ndarray | No
                     co_ds, cross_ds, pol_names = "VVVV", "HVHV", ["VV", "VH"]
                 else:
                     raise RuntimeError(f"В {path.name} нет слоёв HHHH/VVVV: {datasets}")
-                noise = nisar_noise_floor(h5)
-                if noise:
-                    logger.info("NISAR: шумовой порог (NEB) frequencyA: %s",
-                                ", ".join(f"{pol} {value:.1f} дБ" for pol, value in noise.items()))
-                    if max(noise.values()) > -18.0:
-                        logger.warning("NISAR: высокий шумовой порог в frequencyA (%s) — слои могут быть "
-                                       "шумовыми, проверьте frequencyB", path.name)
                 crs = nisar_epsg(group)
                 x = np.asarray(group["xCoordinates"], dtype="float64")
                 y = np.asarray(group["yCoordinates"], dtype="float64")
@@ -916,8 +940,9 @@ def process_nisar(cfg: dict, grid: dict, inventory: dict, water: np.ndarray | No
                     ys = ys[::-1]
                 co_slab = read_gcov_slab(group[co_ds], rows, cols)
                 cross_slab = read_gcov_slab(group[cross_ds], rows, cols)
-                logger.info("NISAR: сетка %s, шаг %.0f м, фрагмент %d x %d пикселей",
-                            crs, float(np.median(np.abs(np.diff(xs)))), co_slab.shape[1], co_slab.shape[0])
+                logger.info("NISAR: частота %s, сетка %s, шаг %.0f м, фрагмент %d x %d пикселей",
+                            freq, crs, float(np.median(np.abs(np.diff(xs)))), co_slab.shape[1],
+                            co_slab.shape[0])
 
             def to_source(gx, gy, xs=xs, ys=ys, crs=crs):
                 if crs != grid["crs"]:

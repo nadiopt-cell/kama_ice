@@ -74,6 +74,37 @@ def main() -> None:
     plt.close(fig)
     print(f"Сохранено: {out.relative_to(kc.ROOT)}")
 
+    # Увеличения опасных участков, попавших в оба снимка
+    from rasterio.warp import transform as warp_transform
+
+    sites = [site for site in cfg.get("key_sites", []) if site.get("zone")]
+    if not sites:
+        return
+    fig, axes = plt.subplots(2, len(sites), figsize=(4.6 * len(sites), 9.0), dpi=120, squeeze=False)
+    for column, site in enumerate(sites):
+        lon, lat = warp_transform("EPSG:4326", grid["crs"], [site["lon"]], [site["lat"]])
+        col = int((lon[0] - tf.c) / tf.a)
+        row = int((tf.f - lat[0]) / tf.a)
+        half = int(3000.0 / abs(tf.a))
+        r0, r1 = max(row - half, 0), min(row + half, grid["height"])
+        c0, c1 = max(col - half, 0), min(col + half, grid["width"])
+        zext = (c0 * tf.a / 1000.0, c1 * tf.a / 1000.0,
+                (tf.f - r1 * tf.a) / 1000.0, (tf.f - r0 * tf.a) / 1000.0)
+        for index, (label, data) in enumerate(((Path(args.a).stem[-8:], a), (Path(args.b).stem[-8:], b))):
+            ax = axes[index][column]
+            ax.imshow(data[r0:r1, c0:c1], cmap="gray", vmin=lo, vmax=hi, extent=zext, origin="upper",
+                      interpolation="nearest")
+            ax.contour(water[r0:r1, c0:c1], levels=[0.5], colors="cyan", linewidths=0.5,
+                       extent=zext, origin="upper")
+            ax.set_title(f"{label} — {site['name']}", fontsize=8)
+            ax.tick_params(labelsize=6)
+    fig.suptitle("NISAR HH: опасные участки, сравнение дат", fontsize=11)
+    fig.tight_layout()
+    out2 = (kc.ROOT / args.out).with_name(Path(args.out).stem + "_sites.png")
+    fig.savefig(out2)
+    plt.close(fig)
+    print(f"Сохранено: {out2.relative_to(kc.ROOT)}")
+
 
 if __name__ == "__main__":
     main()
